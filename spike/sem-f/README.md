@@ -25,6 +25,8 @@ Medians with the range across runs. iPhone: 5 or 6 runs per setting, interleaved
    | off / on | 335 MB [334–336] | 243 MB [242–244] |
    | off / off | 323 MB [323–325] | 243 MB [242–246] |
 
+   These are lifetime peaks, so they include the reload at the end of each run. On the iPhone, a reload after release stacks on memory the release kept, which is why arena on / pattern on peaks at 304 MB while its highest sample during the 300 pages was 295 MB. On Android the peak comes from the load itself: `VmHWM` is 20 to 70 MB above the highest sample taken between pages.
+
    Arena on with the memory pattern off is lowest on the iPhone; on Android the settings do not differ. Page times did not differ between settings beyond run-to-run spread (iPhone p50 medians 104 to 116 ms, range 92 to 139 ms, rising with thermal state). The emulator's 243 MB is under the plan's 250 MB line by 7 MB. `VmHWM` leaves out pages in swap, and the emulator swaps, so it can understate.
 
    **After release:** on Android, resident memory falls back to 41 to 48 MB above the baseline. On the iPhone it does not: 2 s after release, 159 to 210 MB stays above the baseline, and a reload and second release leave 243 to 303 MB. Releasing the session after 2 idle minutes would free memory on Android only. Reload cost: iPhone 120 to 128 ms plus 80 ms for the first page.
