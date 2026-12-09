@@ -247,51 +247,54 @@ final class Bench {
       }
       ballast.add(p);
     }
-    final pages = _ids(_tokens()['pages']);
-    final memory = <String, Object?>{'beforeLoad': await _memory()};
-    _writeMarker();
-    log(
-      'loading with ${_available(memory['beforeLoad']! as Map)} MB available',
-    );
-    final session = E5Session.load(
-      '$_assets/model_quantized.onnx',
-      arena: true,
-      pattern: false,
-    );
-    memory['modelLoaded'] = await _memory();
-    log('loaded ${jsonEncode(memory['modelLoaded'])}');
-    final pageMs = <double>[];
-    var lowest = 1 << 30;
-    for (final ids in pages) {
-      final w = Stopwatch()..start();
-      session.embed(ids);
-      pageMs.add(_ms(w));
-      if (pageMs.length % 50 == 0) {
-        final m = await _memory();
-        lowest = math.min(lowest, _available(m));
-        log('page ${pageMs.length} ${jsonEncode(m)}');
+    try {
+      final pages = _ids(_tokens()['pages']);
+      final memory = <String, Object?>{'beforeLoad': await _memory()};
+      _writeMarker();
+      log(
+        'loading with ${_available(memory['beforeLoad']! as Map)} MB available',
+      );
+      final session = E5Session.load(
+        '$_assets/model_quantized.onnx',
+        arena: true,
+        pattern: false,
+      );
+      memory['modelLoaded'] = await _memory();
+      log('loaded ${jsonEncode(memory['modelLoaded'])}');
+      final pageMs = <double>[];
+      int? lowest;
+      for (final ids in pages) {
+        final w = Stopwatch()..start();
+        session.embed(ids);
+        pageMs.add(_ms(w));
+        if (pageMs.length % 50 == 0 || pageMs.length == pages.length) {
+          final m = await _memory();
+          lowest = math.min(lowest ?? _available(m), _available(m));
+          log('page ${pageMs.length} ${jsonEncode(m)}');
+        }
       }
+      _marker.deleteSync();
+      memory
+        ..['afterPages'] = await _memory()
+        ..['lowestAvailableDuringPagesMb'] = lowest;
+      session.release();
+      memory.addAll(await _releaseSamples());
+      log('oom outcome survived');
+      return {
+        'mode': 'oom',
+        'targetMb': targetMb,
+        'arena': true,
+        'memPattern': false,
+        'outcome': 'survived',
+        'pages': pageMs.length,
+        'pageMs': _pcts(pageMs),
+        'steps': steps,
+        'memory': memory,
+        'end': await _memory(),
+      };
+    } finally {
+      ballast.forEach(malloc.free);
     }
-    _marker.deleteSync();
-    memory
-      ..['afterPages'] = await _memory()
-      ..['lowestAvailableDuringPagesMb'] = lowest;
-    session.release();
-    memory.addAll(await _releaseSamples());
-    ballast.forEach(malloc.free);
-    log('oom outcome survived');
-    return {
-      'mode': 'oom',
-      'targetMb': targetMb,
-      'arena': true,
-      'memPattern': false,
-      'outcome': 'survived',
-      'pages': pageMs.length,
-      'pageMs': _pcts(pageMs),
-      'steps': steps,
-      'memory': memory,
-      'end': await _memory(),
-    };
   }
 
   /// Memory 0, 2, 10 and 30 s after a release.

@@ -1,0 +1,17 @@
+Captured from the Nothing A142 with `adb logcat -d -b all` and
+`/proc/meminfo` during the follow-up sweep on 2026-12-09. The log had
+rotated before the other kills could be read, so this covers one kill: the
+first 300 MB run (pid 24979, killed during the release samples).
+
+/proc/meminfo at 22:47, during the first 400 MB run:
+SwapTotal:       4194300 kB
+SwapFree:              0 kB
+MemAvailable:     149424 kB
+
+logcat:
+12-09 22:48:45.136  1882  2082 I am_proc_died: [0,19840,com.jasonholtdigital.semfbenchtest,0,2]
+12-09 22:51:11.306     0     0 E         : [T730100] mali 13000000.mali: OOM notifier: tsk 1.raster  tgid (24979)  pid (25005) 16192 kB
+12-09 22:51:11.306     0     0 E         : [T730100] mali 13000000.mali: OOM notifier: tsk RenderThread  tgid (24979)  pid (24996) 4144 kB
+12-09 22:51:11.378     0     0 E         : [T730100] Out of memory: Killed process 24979 (l.semfbenchtest) total-vm:25625108kB, anon-rss:1383808kB, file-rss:22824kB, shmem-rss:5644kB, UID:10069 pgtables:11324kB oom_score_adj:0
+12-09 22:51:13.222  1882  2982 I ActivityManager: Process com.jasonholtdigital.semfbenchtest (pid 24979) has died: fg  TOP 
+12-09 22:51:13.223  1882  2982 I am_proc_died: [0,24979,com.jasonholtdigital.semfbenchtest,0,2]

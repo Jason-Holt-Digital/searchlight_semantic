@@ -47,11 +47,11 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
    | iPhone 14 Pro (`phys_footprint`) | 21, first pass | +159 to +210 MB at 2 s | not measured |
 
    On Android the memory comes back at once and stays back, so releasing the session after 2 idle minutes pays. On the Mac, memory kept falling after the 2 s sample, so a single 2 s sample cannot tell retained memory from memory that is released slowly. The iPhone figure is therefore unresolved: it may be slow release, not retention. The iPhone 10 and 30 s samples are `NOT_RUN`. Reload cost: iPhone 120 to 128 ms plus 80 ms for the first page; A142 374 ms [334–385] plus 269 ms [216–285].
-3. **Tokenizer as flat typed arrays.** The compact file is 6,678,544 bytes (the JSON is 17,082,730). iPhone: loads in 1 ms and adds 6 MB, against 159 ms and 161 MB for `jsonDecode` of `tokenizer.json`. Emulator: 19 ms and 7 MB, against 1,276 ms and 77 MB. Nothing A142: 4 ms for the compact file (1 run; the JSON side was not run). The prototype Viterbi without the `Precompiled` normalizer gives Hugging Face's exact ids on 284 of 300 pages (p50 0.43 ms per page on the iPhone). All 16 mismatches come from the missing normalizer ([`results/tokenizer-mismatches.txt`](results/tokenizer-mismatches.txt), from `tool/tokenizer_diff.dart`):
+3. **Tokenizer as flat typed arrays.** The compact file is 6,678,544 bytes (the JSON is 17,082,730). iPhone: loads in 1 ms and adds 6 MB, against 159 ms and 161 MB for `jsonDecode` of `tokenizer.json`. Emulator: 19 ms and 7 MB, against 1,276 ms and 77 MB. Nothing A142: 4 ms for the compact file (1 run; the JSON side was not run). The prototype Viterbi without the `Precompiled` normalizer gives Hugging Face's exact ids on 284 of 300 pages (p50 0.43 ms per page on the iPhone). On all 16 mismatching pages, the first divergence comes from the missing normalizer ([`results/tokenizer-mismatches.txt`](results/tokenizer-mismatches.txt), from `tool/tokenizer_diff.dart`, which records only the first divergence per page):
    - 15 pages contain the ellipsis character U+2026. NFKC turns it into three periods, which Hugging Face then tokenizes; the prototype emits `<unk>`.
    - 1 page has a decomposed accent (a letter followed by U+0301, the combining acute). NFKC composes it into one character (U+00ED, U+0161 in Hugging Face's tokens); the prototype tokenizes the combining mark separately.
 
-   Exact parity is SEM-3's job.
+   Whether the normalizer removes every later difference on those pages is not measured; exact parity is SEM-3's job.
 4. **Universal macOS build.** Fails. fonnx's build hook stops with `Unsupported operation: No ORT input for macos-x64. Intel Apple targets are not supported.` Adding `ARCHS = arm64` to `macos/Runner/Configs/Release.xcconfig` builds and runs (`lipo -archs`: `arm64`). Tome Keeper builds universal today, so adding fonnx means an arm64-only Tome Keeper: Intel Macs lose the whole app, not only semantic search. Jason decided to drop Intel Mac support (see the plan).
 5. **Cosine agreement, same token ids.** Every platform runs the same ONNX Runtime build: `GetVersionString` returns `1.31.1` and `GetBuildInfoString` returns `git-commit-id=41d4d61` on the A142 (Microsoft's `onnxruntime-android` 1.31.1 AAR) and the Mac (fonnx's `onnxruntime-osx-arm64-1.31.1`). The iPhone library is fonnx's own 1.31.1 build (`fonnx-ios-arm64-ort-1.31.1.zip`, per fonnx's pinned `native_artifacts/upstream_ort.json`); its version string was not read at runtime, because the iPhone was withdrawn.
 
@@ -66,7 +66,7 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
    - **2 GB emulator (first pass).** Never killed, down to 49 MB available, in 9 out-of-memory runs (the first version of this file said 10; 9 are committed).
    - **Nothing A142 (follow-up).** 16 runs with the committed code: random ballast in 32 MB blocks inside the app until `ActivityManager.MemoryInfo.availMem` reached the level, then a load at arena on / pattern off, 300 pages, and release samples at 2, 10 and 30 s with the ballast still held ([`results/android-a142/oom-sweep.txt`](results/android-a142/oom-sweep.txt)):
 
-     | `availMem` at load | Runs | Survived |
+     | `availMem` at load | Runs | Survived (the rest died) |
      | --- | --- | --- |
      | 578 to 806 MB (levels 600, 700, 800) | 6 | 6 |
      | 481 to 491 MB | 2 | 1 |
@@ -75,18 +75,18 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
      | 185 to 203 MB | 2 | 1 |
      | 73 to 97 MB | 2 | 0 |
 
-     The kills came from the kernel's out-of-memory killer, not from `lmkd`: `Out of memory: Killed process … (l.semfbenchtest) … oom_score_adj:0` in the kernel log, with the app in the foreground. The phone has 4 GB of zram swap, which was full (`SwapFree: 0`). Below about 500 MB the outcome is noisy, because it depends on how much of the ballast has been swapped out. `availMem` and `MemAvailable` agreed within 33 MB across 1,154 samples; `threshold` was 216 MB, and `lowMemory` was on at every sample from 136 to 212 MB and off at every sample from 223 MB up. The ballast lives in the app's own process, which makes the app the kernel's largest target. Memory pressure from other apps would instead be met by `lmkd` killing those apps first, so this sweep is a conservative case.
-   - The marker written before the load survived both the iOS kill and `kill -9` during a load loop on the iPhone and the emulator, and the next launch saw it. On the A142, the next launch found the marker after all 6 kills that happened before the 300 pages finished, and did not find it after the 2 kills during the release samples, where the marker had already been removed as designed.
+     "Not survived" means the process died before writing a result and the worker logged no error. For the one death whose kernel log was captured before the log rotated (the first 300 MB run), the kernel's out-of-memory killer ended the foreground app: `Out of memory: Killed process 24979 (l.semfbenchtest) … oom_score_adj:0` ([`results/android-a142/kernel-oom.txt`](results/android-a142/kernel-oom.txt)). The cause of the other 7 deaths was not captured. The phone has 4 GB of swap (`SwapTotal: 4194300 kB`), which was full during the first 400 MB run (`SwapFree: 0 kB`, same file). Below about 500 MB the outcome is noisy, because it depends on how much of the ballast has been swapped out. `availMem` and `MemAvailable` agreed within 33 MB across 1,154 samples; `threshold` was 216 MB, and `lowMemory` was on at every sample from 136 to 212 MB and off at every sample from 223 MB up. The ballast lives in the app's own process, which makes the app the kernel's largest target. Memory pressure from other apps would instead be met by `lmkd` killing those apps first, so this sweep is a conservative case.
+   - The marker written before the load survived both the iOS kill and `kill -9` during a load loop on the iPhone and the emulator, and the next launch saw it. On the A142, the next launch found the marker after all 6 deaths that happened before the 300 pages finished, and did not find it after the 2 deaths during the release samples, where the marker had already been removed as designed.
 
 ## What this changes in the plan
 
 - `SemanticCapability`, iOS: require `os_proc_available_memory` of at least 450 MB. This is a judgement, not a measured boundary: the iPhone survived at about 300 MB (2 of 2) and was killed at about 140 MB (2 of 2), with ORT's default memory setting and 1 page. The next check is an iPhone sweep at 200, 250, 300, 350, 400 and 450 MB with the recommended setting and 300 pages, which is `NOT_RUN`.
-- `SemanticCapability`, Android: require `ActivityManager.MemoryInfo.availMem` of at least 600 MB and `lowMemory` false. 600 MB is the lowest level with no kill in this sweep (6 of 6 survived at 578 to 806 MB). Measured on one phone; the margin over the 236 MB peak is large because a full zram swap makes `availMem` overstate what is really free.
+- `SemanticCapability`, Android: require `ActivityManager.MemoryInfo.availMem` of at least 600 MB and `lowMemory` false. 600 MB is the lowest level with no death in this sweep (6 of 6 survived at 578 to 806 MB). Measured on one phone; the margin over the 236 MB peak is large because a full zram swap makes `availMem` overstate what is really free.
 - Keep the 3 GB total memory minimum: no 2 or 3 GB phone has run.
 - Use arena on, memory pattern off.
 - Keep the 2-minute idle release on Android. On iOS, keep the session loaded for now, and measure the iPhone at 2, 10 and 30 s after release in SEM-4 before deciding.
 - SEM-4's 0.999 cosine check must compare vectors from the same ONNX Runtime version and the same kernel path. A Python reference on the M4 Mac must set `mlas.disable_kleidiai=1` to match phones. `VectorSpec` records the ONNX Runtime version, so vectors are rebuilt when it changes.
-- The compact tokenizer format (flat typed arrays) stands; SEM-3 adds the `Precompiled` normalizer, which accounts for every mismatch here.
+- The compact tokenizer format (flat typed arrays) stands; SEM-3 adds the `Precompiled` normalizer, which causes the first divergence on every mismatching page here.
 - Tome Keeper's macOS build becomes arm64-only in TK-S1, the PR that adds fonnx (Jason's decision).
 
 ## Not run
@@ -106,9 +106,9 @@ From `example/`, with the corpus in `CORPUS` and the model in `/tmp/semf/models`
 	dart run tool/compact_tokenizer.dart /tmp/semf/models/tokenizer.json /tmp/semf/bench/tokenizer.bin
 	uv run --no-project --python 3.12 --with onnxruntime==1.31.1 --with tokenizers==0.22.1 --with numpy python tool/prepare.py /tmp/semf/models /tmp/semf/pages.jsonl tool/questions.json /tmp/semf/bench
 	flutter build ios --release && tool/run_ios.sh UDID /tmp/semf/ios bench 1 0
-	flutter build apk --release --target-platform android-arm64 && adb install build/app/outputs/flutter-apk/app-release.apk && tool/run_android.sh SERIAL push && tool/run_android.sh SERIAL /tmp/semf/phone bench 1 0
+	flutter build apk --release --target-platform android-arm64 && adb -s SERIAL install build/app/outputs/flutter-apk/app-release.apk && tool/run_android.sh SERIAL push && tool/run_android.sh SERIAL /tmp/semf/phone bench 1 0
 	tool/oom_sweep_android.sh SERIAL /tmp/semf/phone 800 700 600 500 400 300 200 100
-	adb exec-out run-as com.jasonholtdigital.semfbenchtest cat files/progress.log > /tmp/semf/progress.log && python3 tool/oom_sweep_summary.py /tmp/semf/progress.log
+	adb -s SERIAL exec-out run-as com.jasonholtdigital.semfbenchtest cat files/progress.log > /tmp/semf/progress.log && python3 tool/oom_sweep_summary.py /tmp/semf/progress.log
 	uv run --no-project --python 3.12 --with numpy python tool/aggregate.py /tmp/semf/bench/reference.json RESULTS...
 	for v in 1.23.2 1.31.1; do uv run --no-project --python 3.12 --with onnxruntime==$v --with numpy python tool/ort_versions.py /tmp/semf/models/model_quantized.onnx /tmp/semf/bench/tokens.json /tmp/semf/ortv; done
 	uv run --no-project --python 3.12 --with onnxruntime==1.31.1 --with numpy python tool/ort_versions.py /tmp/semf/models/model_quantized.onnx /tmp/semf/bench/tokens.json /tmp/semf/ortv mlas.disable_kleidiai=1
