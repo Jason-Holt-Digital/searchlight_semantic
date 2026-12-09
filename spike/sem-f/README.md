@@ -47,7 +47,7 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
    | iPhone 14 Pro (`phys_footprint`) | 21, first pass | +159 to +210 MB at 2 s | not measured |
 
    On Android the memory comes back at once and stays back, so releasing the session after 2 idle minutes pays. On the Mac, memory kept falling after the 2 s sample, so a single 2 s sample cannot tell retained memory from memory that is released slowly. The iPhone figure is therefore unresolved: it may be slow release, not retention. The iPhone 10 and 30 s samples are `NOT_RUN`. Reload cost: iPhone 120 to 128 ms plus 80 ms for the first page; A142 374 ms [334–385] plus 269 ms [216–285].
-3. **Tokenizer as flat typed arrays.** The compact file is 6,678,544 bytes (the JSON is 17,082,730). iPhone: loads in 1 ms and adds 6 MB, against 159 ms and 161 MB for `jsonDecode` of `tokenizer.json`. Emulator: 19 ms and 7 MB, against 1,276 ms and 77 MB. The prototype Viterbi without the `Precompiled` normalizer gives Hugging Face's exact ids on 284 of 300 pages (p50 0.43 ms per page on the iPhone). All 16 mismatches come from the missing normalizer ([`results/tokenizer-mismatches.txt`](results/tokenizer-mismatches.txt), from `tool/tokenizer_diff.dart`):
+3. **Tokenizer as flat typed arrays.** The compact file is 6,678,544 bytes (the JSON is 17,082,730). iPhone: loads in 1 ms and adds 6 MB, against 159 ms and 161 MB for `jsonDecode` of `tokenizer.json`. Emulator: 19 ms and 7 MB, against 1,276 ms and 77 MB. Nothing A142: 4 ms for the compact file (1 run; the JSON side was not run). The prototype Viterbi without the `Precompiled` normalizer gives Hugging Face's exact ids on 284 of 300 pages (p50 0.43 ms per page on the iPhone). All 16 mismatches come from the missing normalizer ([`results/tokenizer-mismatches.txt`](results/tokenizer-mismatches.txt), from `tool/tokenizer_diff.dart`):
    - 15 pages contain the ellipsis character U+2026. NFKC turns it into three periods, which Hugging Face then tokenizes; the prototype emits `<unk>`.
    - 1 page has a decomposed accent (a letter followed by U+0301, the combining acute). NFKC composes it into one character (U+00ED, U+0161 in Hugging Face's tokens); the prototype tokenizes the combining mark separately.
 
@@ -93,7 +93,7 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
 
 - iPhone sweep at 200 to 450 MB available, with arena on / pattern off and 300 pages: the iPhone was withdrawn after the first pass.
 - iPhone memory 10 and 30 s after release, and the iPhone's runtime ORT version string.
-- A142 with the other three memory settings, the tokenizer comparison, and the `kill -9` marker test (the phone is unrooted, so the shell cannot signal the app).
+- A142 with the other three memory settings, the JSON side of the tokenizer comparison, and the `kill -9` marker test (the phone is unrooted, so the shell cannot signal the app).
 - Wacom DTHA116: `NOT_RUN`. Tried once more in the follow-up over Wi-Fi adb: no adb mDNS service and no `_adb-tls-connect` service on the LAN, and no USB device.
 - macOS timing: one run per pass. Only its vectors and release samples are used.
 - Emulator timing is not a phone measurement: the emulator ran on the Mac mini's cores under load.
