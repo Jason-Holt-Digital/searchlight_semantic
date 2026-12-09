@@ -1,0 +1,22 @@
+[
+  {"id": 1, "question": "can a player give up a fight before their character is beaten", "keywords": "concession", "expect": "Fate Core: conceding a conflict"},
+  {"id": 2, "question": "what happens when a character runs out of hit points in Daggerheart", "keywords": "death move", "expect": "Daggerheart: death moves"},
+  {"id": 3, "question": "how does the oracle decide whether the answer to my question is yes or no", "keywords": "fate chart", "expect": "Mythic GME: fate questions, fate chart or fate check"},
+  {"id": 4, "question": "how do I decide what an NPC does when I'm playing solo without a GM", "keywords": "NPC behavior", "expect": "Mythic GME or Mythic Variations: NPC behavior; Adventure Crafter characters"},
+  {"id": 5, "question": "what do I roll when my character does something risky in Ironsworn", "keywords": "action roll", "expect": "Ironsworn: action roll and challenge dice"},
+  {"id": 6, "question": "what can go wrong while the company travels across the wilderness", "keywords": "journey event", "expect": "The One Ring: journeys and journey events"},
+  {"id": 7, "question": "how do I make a boss fight get harder as the villain loses health", "keywords": "villain phases", "expect": "Fabula Ultima: villains, multi-phase fights, Ultima points; similar boss rules elsewhere"},
+  {"id": 8, "question": "rules for sneaking past guards without being seen", "keywords": "stealth", "expect": "Any system's stealth or sneaking rules"},
+  {"id": 9, "question": "what can a spellcaster do after running out of magic points", "keywords": "magic points", "expect": "Any system's rules for spending or running out of MP or mana"},
+  {"id": 10, "question": "how do characters recover after a fight", "keywords": "rest recover", "expect": "Any system's resting and recovery rules"},
+  {"id": 11, "question": "how do I tempt players into making trouble for their own characters", "keywords": "compel", "expect": "Fate Core: compels"},
+  {"id": 12, "question": "what should I do when the players are stuck and don't know where to go next", "keywords": "stuck", "expect": "GM advice about stalled players or clues"},
+  {"id": 13, "question": "how does despair and darkness slowly corrupt the heroes", "keywords": "shadow points", "expect": "The One Ring: Shadow, Shadow points, Miserable"},
+  {"id": 14, "question": "how do I balance a combat encounter for a bigger group of players", "keywords": "encounter balance", "expect": "Encounter building or scaling guidance, e.g. Nimble GM guide, Daggerheart, Fabula Ultima"},
+  {"id": 15, "question": "what do I do when the chaos factor gets too high", "keywords": "chaos factor", "expect": "Mythic GME: chaos factor rules"},
+  {"id": 16, "question": "how do I track a long quest my character swore to complete", "keywords": "vow progress", "expect": "Ironsworn: iron vows and progress tracks"},
+  {"id": 17, "question": "can my character use things in the room to get an advantage in a fight", "keywords": "create an advantage", "expect": "Fate Core: create an advantage, situation aspects; or similar"},
+  {"id": 18, "question": "how do I randomly generate what is in the next room of a dungeon", "keywords": "random room", "expect": "Random dungeon or room tables, e.g. Mythic Magazine dungeon crawling"},
+  {"id": 19, "question": "how much damage does someone take falling from a great height", "keywords": "falling damage", "expect": "Any system's falling rules"},
+  {"id": 20, "question": "how should I reward players at the end of a session", "keywords": "experience points", "expect": "End-of-session XP or advancement rules"}
+]
