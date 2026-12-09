@@ -1,28 +1,29 @@
 #!/bin/sh
-# Runs one bench mode on a rooted Android emulator and pulls the results.
-# The app reads and writes its internal files directory, which only root
-# can reach from adb. Push the assets once with `tool/run_android.sh SERIAL
-# push`.
+# Runs one bench mode on an Android device or emulator and pulls the results.
+# The app reads and writes its internal files directory, which adb reaches
+# with run-as because the release build is debuggable. Push the assets once
+# with `tool/run_android.sh SERIAL push`.
 # tool/run_android.sh SERIAL OUT_DIR MODE [PARAMS...]
-# With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch.
+# With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch (needs a
+# rooted emulator).
 set -eu
 serial=$1
 app=com.jasonholtdigital.semfbenchtest
-dir=/data/data/$app/files
-adb -s "$serial" root >/dev/null
-adb -s "$serial" wait-for-device
+as() { adb -s "$serial" shell run-as $app "$@"; }
 if [ "$2" = push ]; then
-  adb -s "$serial" shell mkdir -p $dir/bench
+  tmp=/data/local/tmp/semf
+  adb -s "$serial" shell mkdir -p $tmp
+  as mkdir -p files/bench
   for f in model_quantized.onnx tokenizer.bin tokenizer.json tokens.json texts.json srd-5.1.pdf; do
-    adb -s "$serial" push "/tmp/semf/bench/$f" $dir/bench/ >/dev/null
+    adb -s "$serial" push "/tmp/semf/bench/$f" $tmp/ >/dev/null
+    as cp $tmp/$f files/bench/
   done
-  owner=$(adb -s "$serial" shell stat -c %u:%g /data/data/$app)
-  adb -s "$serial" shell chown -R "$owner" $dir
+  adb -s "$serial" shell rm -r $tmp
   exit 0
 fi
 out=$2
 shift 2
-count() { adb -s "$serial" shell "ls $dir/results 2>/dev/null" | grep -c '\.json' || true; }
+count() { as ls files/results 2>/dev/null | grep -c '\.json' || true; }
 before=$(count)
 adb -s "$serial" shell am force-stop $app
 adb -s "$serial" shell am start -n $app/com.jasonholtdigital.semf_bench.MainActivity --es semf "'$*'" >/dev/null
@@ -41,6 +42,6 @@ while [ "$(count)" -le "$before" ] && [ $i -lt 240 ]; do
     break
   fi
 done
-mkdir -p "$out"
-adb -s "$serial" pull $dir/results "$out" >/dev/null 2>&1 || true
+mkdir -p "$out/results"
+adb -s "$serial" exec-out run-as $app tar -cf - -C files results | tar -xf - -C "$out"
 echo "$*: $(find "$out" -name '*.json' | wc -l | tr -d ' ') result files in $out"

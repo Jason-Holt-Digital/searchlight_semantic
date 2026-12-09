@@ -26,7 +26,8 @@ for path in sys.argv[2:]:
         print(f"   memory MB: app start {r['appStart']['currentMb']}, pdf {r.get('pdfOpen', {}).get('currentMb')}, "
               f"worker start {m['start']['currentMb']}, tokenizer {base}, model {m['modelLoaded']['currentMb']}, "
               f"highest during pages {m['highestCurrentDuringPagesMb']}, after pages {m['afterPages']['currentMb']}, "
-              f"released {m['released']['currentMb']}, +2 s {m['released2s']['currentMb']}, reloaded {m['reloaded']['currentMb']}, "
+              f"released {m['released']['currentMb']}, +2 s {m['released2s']['currentMb']}, "
+              f"+10 s {m.get('released10s', {}).get('currentMb')}, +30 s {m.get('released30s', {}).get('currentMb')}, reloaded {m['reloaded']['currentMb']}, "
               f"released again {m['releasedAgain']['currentMb']}")
         print(f"   peak (lifetime) {m['releasedAgain']['peakMb']} MB; added peak over tokenizer-loaded baseline "
               f"{m['releasedAgain']['peakMb'] - base} MB; available at start {m['start']['availableMb']}")
@@ -37,8 +38,18 @@ for path in sys.argv[2:]:
             print(f"   encode ms {w['encodeMs']}, exact HF matches {w['exactMatches']}/{w['texts']}")
     elif w['mode'] == 'oom':
         s = w['steps'][-1]
+        am = s.get('activityManager') or {}
         print(f"   target {w['targetMb']} MB: {w['outcome']}; ballast {s['ballastMb']} MB, available at load "
-              f"{s['availableMb']} MB, current {s['currentMb']} MB; end {w['end']}")
+              f"{s['availableMb']} MB (ActivityManager {am.get('availMemMb')}, threshold {am.get('thresholdMb')}, "
+              f"low {am.get('lowMemory')}), current {s['currentMb']} MB")
+        m = w.get('memory')
+        if m:
+            print(f"   pages {w['pages']}, page ms {w['pageMs']}, lowest available during pages "
+                  f"{m['lowestAvailableDuringPagesMb']} MB")
+            print('   current MB: before load', m['beforeLoad']['currentMb'], '| loaded', m['modelLoaded']['currentMb'],
+                  '| after pages', m['afterPages']['currentMb'], '| released', m['released']['currentMb'],
+                  '| +2 s', m['released2s']['currentMb'], '| +10 s', m['released10s']['currentMb'],
+                  '| +30 s', m['released30s']['currentMb'], '| peak', m['released30s']['peakMb'])
     elif w['mode'] == 'status':
         print(f"   marker present: {w['markerPresent']} ({w['marker']})")
         for line in w['progressTail'][-6:]:

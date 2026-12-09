@@ -1,0 +1,8 @@
+== android bench arena=1 pattern=0: 6 runs
+   page p50 ms 260 [221-261] | p90 320 [236-324] | query p50 6.5
+   load ms 349 [312-474] | reload ms 374 [334-385] | first embed after reload 269 [216-285]
+   baseline (pdf+tokenizer) MB 260 [255-287] | lifetime peak MB 496 [494-520] | added peak MB 236 [231-240]
+   model loaded + 149 [149-151] | highest during pages + 190 [185-196] | 2 s after release + 38 [33-43] | after second release + 37 [32-43]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 300 vectors
+   ui max gap ms 21 [21-25] | gaps > 50 ms [0, 0, 0, 0, 0, 0]
+   start {'battery': 8, 'charging': True, 'lowPower': False, 'totalMemMb': 7412, 'availMemMb': 3705, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 256, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a,armeabi-v7a,armeabi', 'model': 'Nothing A142', 'sdk': 36, 'thermal': 0} | end of last {'battery': 23, 'charging': True, 'lowPower': False, 'totalMemMb': 7412, 'availMemMb': 4318, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 256, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a,armeabi-v7a,armeabi', 'model': 'Nothing A142', 'sdk': 36, 'thermal': 1}

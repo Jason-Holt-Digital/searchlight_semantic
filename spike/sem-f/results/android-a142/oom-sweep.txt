@@ -1,0 +1,16 @@
+oom 800: survived               ballast 3616 MB, availMem at load  799, min availMem in ballast 793, pages done 300, availMem during pages [827, 849, 858, 857, 853, 861] | 2026-12-09T22:44:03
+oom 500: KILLED during pages    ballast 4704 MB, availMem at load  491, min availMem in ballast 492, pages done 50, availMem during pages [184] | 2026-12-09T22:45:43
+oom 400: KILLED during pages    ballast 4640 MB, availMem at load  373, min availMem in ballast 376, pages done 200, availMem during pages [249, 240, 226, 272] | 2026-12-09T22:46:51
+oom 300: KILLED during release samples ballast 4704 MB, availMem at load  280, min availMem in ballast 282, pages done 300, availMem during pages [394, 265, 317, 212, 141, 223] | 2026-12-09T22:48:54
+oom 200: KILLED during pages    ballast 4928 MB, availMem at load  185, min availMem in ballast 190, pages done 0, availMem during pages [] | 2026-12-09T22:51:21
+oom 100: KILLED during load     ballast 5216 MB, availMem at load   73, min availMem in ballast 73, pages done 0, availMem during pages [] | 2026-12-09T22:51:49
+oom 800: survived               ballast 3840 MB, availMem at load  806, min availMem in ballast 795, pages done 300, availMem during pages [941, 907, 884, 887, 918, 914] | 2026-12-09T22:52:14
+oom 500: survived               ballast 4576 MB, availMem at load  481, min availMem in ballast 483, pages done 300, availMem during pages [395, 442, 419, 259, 237, 172] | 2026-12-09T22:54:14
+oom 400: KILLED during release samples ballast 4672 MB, availMem at load  396, min availMem in ballast 397, pages done 300, availMem during pages [312, 278, 248, 136, 262, 151] | 2026-12-09T22:56:22
+oom 300: KILLED during pages    ballast 4832 MB, availMem at load  305, min availMem in ballast 287, pages done 0, availMem during pages [] | 2026-12-09T22:59:05
+oom 200: survived               ballast 4704 MB, availMem at load  203, min availMem in ballast 200, pages done 300, availMem during pages [169, 235, 208, 145, 157, 194] | 2026-12-09T22:59:33
+oom 100: KILLED during pages    ballast 5024 MB, availMem at load   97, min availMem in ballast 99, pages done 0, availMem during pages [] | 2026-12-09T23:03:32
+oom 700: survived               ballast 4032 MB, availMem at load  667, min availMem in ballast 671, pages done 300, availMem during pages [729, 694, 711, 719, 774, 756] | 2026-12-09T23:04:08
+oom 600: survived               ballast 4544 MB, availMem at load  584, min availMem in ballast 586, pages done 300, availMem during pages [314, 294, 364, 236, 188, 152] | 2026-12-09T23:06:14
+oom 700: survived               ballast 4448 MB, availMem at load  689, min availMem in ballast 692, pages done 300, availMem during pages [283, 291, 357, 206, 245, 298] | 2026-12-09T23:09:03
+oom 600: survived               ballast 4352 MB, availMem at load  578, min availMem in ballast 577, pages done 300, availMem during pages [462, 558, 558, 558, 580, 520] | 2026-12-09T23:11:51

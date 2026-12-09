@@ -1,5 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Debuggable so tool/run_android.sh can reach the app's files with
+         run-as on an unrooted phone. Dart stays AOT-compiled and ORT is
+         native, so the measured code paths do not change. -->
     <application
+        android:debuggable="true"
+        tools:ignore="HardcodedDebugMode"
         android:label="SEM-F Bench Test"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

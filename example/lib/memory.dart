@@ -2,11 +2,14 @@ import 'dart:ffi';
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 
 /// Process memory in MB, read the way the plan names it: `phys_footprint`
 /// (and the kernel's lifetime peak of it) on Apple platforms, `VmRSS` and
 /// `VmHWM` on Android. `availableMb` is what the OS says this process can
 /// still use: `os_proc_available_memory` on iOS, `MemAvailable` on Android.
+/// On Android, [androidMemoryInfo] adds `ActivityManager.MemoryInfo`, the
+/// figure the plan's capability check reads.
 final class Memory {
   const Memory({
     required this.currentMb,
@@ -28,6 +31,15 @@ final class Memory {
     'availableMb': availableMb,
     'totalMb': totalMb,
   };
+
+  /// `ActivityManager.MemoryInfo` (availMem, threshold, lowMemory) from
+  /// the platform side; null off Android.
+  static Future<Map<String, Object?>?> androidMemoryInfo() async {
+    if (!Platform.isAndroid) return null;
+    return (await _device.invokeMapMethod<String, Object?>('memInfo'))!;
+  }
+
+  static const _device = MethodChannel('semf/device');
 
   static Memory _android() {
     int field(String text, String name) => int.parse(
@@ -57,7 +69,7 @@ final class Memory {
       : null;
 
   // task_vm_info_data_t: phys_footprint at byte 144 (rev 1),
-  // ledger_phys_footprint_peak at byte 168 (rev 3).
+  // ledger_phys_footprint_peak at byte 168 (rev 2).
   static const _taskVmInfo = 22;
 
   static Memory _apple() {
