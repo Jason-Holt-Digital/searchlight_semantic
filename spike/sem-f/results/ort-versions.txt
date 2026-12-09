@@ -1,0 +1,45 @@
+Each Python version against the previous one:
+  1.23.2 -> 1.23.2+mlas.disable_kleidiai: min 1.000000 mean 1.000000 identical 50/50
+  1.23.2+mlas.disable_kleidiai -> 1.24.1: min 0.991621 mean 0.995656 identical 0/50
+  1.24.1 -> 1.24.4: min 1.000000 mean 1.000000 identical 50/50
+  1.24.4 -> 1.25.0: min 1.000000 mean 1.000000 identical 50/50
+  1.25.0 -> 1.26.0: min 1.000000 mean 1.000000 identical 50/50
+  1.26.0 -> 1.27.0: min 0.999351 mean 0.999739 identical 0/50
+  1.27.0 -> 1.28.0: min 1.000000 mean 1.000000 identical 50/50
+  1.28.0 -> 1.29.0: min 1.000000 mean 1.000000 identical 50/50
+  1.29.0 -> 1.30.0: min 1.000000 mean 1.000000 identical 50/50
+  1.30.0 -> 1.31.0: min 1.000000 mean 1.000000 identical 50/50
+  1.31.0 -> 1.31.1: min 1.000000 mean 1.000000 identical 50/50
+  1.31.1 -> 1.31.1+mlas.disable_kleidiai: min 0.991417 mean 0.995808 identical 0/50
+  1.31.1+mlas.disable_kleidiai -> 1.32.0: min 0.991417 mean 0.995808 identical 0/50
+phone:
+  vs Python 1.23.2: min 0.997512 mean 0.998741 identical 0/50
+  vs Python 1.23.2+mlas.disable_kleidiai: min 0.997512 mean 0.998741 identical 0/50
+  vs Python 1.24.1: min 0.991539 mean 0.995817 identical 0/50
+  vs Python 1.24.4: min 0.991539 mean 0.995817 identical 0/50
+  vs Python 1.25.0: min 0.991539 mean 0.995817 identical 0/50
+  vs Python 1.26.0: min 0.991539 mean 0.995817 identical 0/50
+  vs Python 1.27.0: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.28.0: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.29.0: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.30.0: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.31.0: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.31.1: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.31.1+mlas.disable_kleidiai: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.32.0: min 0.991417 mean 0.995808 identical 0/50
+macos:
+  vs Python 1.23.2: min 0.991258 mean 0.995639 identical 0/50
+  vs Python 1.23.2+mlas.disable_kleidiai: min 0.991258 mean 0.995639 identical 0/50
+  vs Python 1.24.1: min 0.999351 mean 0.999739 identical 0/50
+  vs Python 1.24.4: min 0.999351 mean 0.999739 identical 0/50
+  vs Python 1.25.0: min 0.999351 mean 0.999739 identical 0/50
+  vs Python 1.26.0: min 0.999351 mean 0.999739 identical 0/50
+  vs Python 1.27.0: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.28.0: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.29.0: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.30.0: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.31.0: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.31.1: min 1.000000 mean 1.000000 identical 0/50
+  vs Python 1.31.1+mlas.disable_kleidiai: min 0.991417 mean 0.995808 identical 0/50
+  vs Python 1.32.0: min 1.000000 mean 1.000000 identical 0/50
+phone vs macos: min 0.991417 mean 0.995808 identical 0/50

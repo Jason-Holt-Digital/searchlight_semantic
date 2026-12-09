@@ -2,20 +2,25 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/services.dart';
 import 'package:semf_bench/compact_tokenizer.dart';
 import 'package:semf_bench/e5_session.dart';
 import 'package:semf_bench/memory.dart';
 
 /// Entry point of the worker isolate started with `Isolate.spawn`.
-/// Message: [SendPort, directory, mode, ...params]. Sends progress lines as
-/// strings and the result as one map.
+/// Message: [SendPort, RootIsolateToken, directory, mode, ...params]. Sends
+/// progress lines as strings and the result as one map.
 Future<void> benchWorker(List<Object?> message) async {
   final port = message[0]! as SendPort;
-  final dir = message[1]! as String;
-  final mode = message[2]! as String;
-  final params = message.skip(3).cast<String>().toList();
+  BackgroundIsolateBinaryMessenger.ensureInitialized(
+    message[1]! as RootIsolateToken,
+  );
+  final dir = message[2]! as String;
+  final mode = message[3]! as String;
+  final params = message.skip(4).cast<String>().toList();
   final progress = File('$dir/progress.log');
   void log(String line) {
     progress.writeAsStringSync(
@@ -35,12 +40,12 @@ Future<void> benchWorker(List<Object?> message) async {
         pattern: params[1] == '1',
       ),
       'tok' => bench.tokenizer(json: params[0] == 'json'),
-      'oom' => bench.outOfMemory(int.parse(params[0])),
+      'oom' => await bench.outOfMemory(int.parse(params[0])),
       'killtest' => await bench.killTest(),
       'status' => bench.status(),
       _ => throw ArgumentError('unknown mode $mode'),
     };
-    port.send(result);
+    port.send({...result, 'runtime': E5Session.runtime()});
   } on Object catch (e, s) {
     log('error $e');
     port.send({'error': '$e', 'stack': '$s'});
@@ -76,8 +81,8 @@ final class Bench {
       _marker.writeAsStringSync(DateTime.now().toIso8601String(), flush: true);
 
   /// SEM-F questions 1, 2, 5 and the release half of 6: one session with
-  /// the given memory options, 300 pages one per call, 40 queries, release,
-  /// and a reload.
+  /// the given memory options, 300 pages one per call, 40 queries, release
+  /// with samples 2, 10 and 30 s later, and a reload.
   Future<Map<String, Object?>> embed({
     required bool arena,
     required bool pattern,
@@ -85,11 +90,11 @@ final class Bench {
     final tokens = _tokens();
     final pages = _ids(tokens['pages']);
     final queries = _ids(tokens['queries']);
-    final memory = <String, Object?>{'start': Memory.read().toJson()};
+    final memory = <String, Object?>{'start': await _memory()};
     final tokenizer = CompactTokenizer.read(
       File('$_assets/tokenizer.bin').readAsBytesSync(),
     );
-    memory['tokenizerLoaded'] = Memory.read().toJson();
+    memory['tokenizerLoaded'] = await _memory();
     _writeMarker();
     var w = Stopwatch()..start();
     final session = E5Session.load(
@@ -98,7 +103,7 @@ final class Bench {
       pattern: pattern,
     );
     final loadMs = _ms(w);
-    memory['modelLoaded'] = Memory.read().toJson();
+    memory['modelLoaded'] = await _memory();
     log('loaded in ${loadMs.round()} ms');
     session.embed(pages.first);
     _marker.deleteSync();
@@ -114,7 +119,7 @@ final class Bench {
       if (m.currentMb > highest) highest = m.currentMb;
       if (pageMs.length % 50 == 0) log('page ${pageMs.length}');
     }
-    memory['afterPages'] = Memory.read().toJson();
+    memory['afterPages'] = await _memory();
     memory['highestCurrentDuringPagesMb'] = highest;
     final queryMs = <double>[];
     for (final ids in queries) {
@@ -123,9 +128,7 @@ final class Bench {
       queryMs.add(_ms(w));
     }
     session.release();
-    memory['released'] = Memory.read().toJson();
-    await Future<void>.delayed(const Duration(seconds: 2));
-    memory['released2s'] = Memory.read().toJson();
+    memory.addAll(await _releaseSamples());
     w = Stopwatch()..start();
     final again = E5Session.load(
       '$_assets/model_quantized.onnx',
@@ -136,9 +139,9 @@ final class Bench {
     w = Stopwatch()..start();
     again.embed(pages.first);
     final firstEmbedAfterReloadMs = _ms(w);
-    memory['reloaded'] = Memory.read().toJson();
+    memory['reloaded'] = await _memory();
     again.release();
-    memory['releasedAgain'] = Memory.read().toJson();
+    memory['releasedAgain'] = await _memory();
     return {
       'mode': 'bench',
       'arena': arena,
@@ -212,21 +215,26 @@ final class Bench {
     return true;
   }
 
-  /// SEM-F question 6: fill memory until the OS reports at most [targetMb]
-  /// available, then load the model and embed one page under the marker.
-  Map<String, Object?> outOfMemory(int targetMb) {
+  /// SEM-F question 6: fill memory with incompressible ballast until the OS
+  /// reports at most [targetMb] available (ActivityManager's availMem on
+  /// Android, `os_proc_available_memory` on iOS), then load the model with
+  /// the recommended options (arena on, memory pattern off), embed every
+  /// page under the marker, release, and sample memory 2, 10 and 30 s later
+  /// with the ballast still held.
+  Future<Map<String, Object?>> outOfMemory(int targetMb) async {
     const chunk = 32 << 20;
     final ballast = <Pointer<Uint64>>[];
     var seed = 0x9E3779B97F4A7C15;
     final steps = <Map<String, Object?>>[];
     while (true) {
-      final m = Memory.read();
-      steps.add({'ballastMb': ballast.length * 32, ...m.toJson()});
+      final m = await _memory();
+      steps.add({'ballastMb': ballast.length * 32, ...m});
+      final available = _available(m);
       log(
-        'ballast ${ballast.length * 32} MB available ${m.availableMb} '
-        'current ${m.currentMb}',
+        'ballast ${ballast.length * 32} MB available $available '
+        'current ${m['currentMb']}',
       );
-      if (m.availableMb! <= targetMb) break;
+      if (available <= targetMb) break;
       // Random bytes, so Android's zram and the iOS memory compressor
       // cannot shrink the ballast.
       final p = malloc<Uint64>(chunk ~/ 8);
@@ -239,35 +247,76 @@ final class Bench {
       }
       ballast.add(p);
     }
-    _writeMarker();
-    log('loading with ${Memory.read().availableMb} MB available');
-    String outcome;
     try {
+      final pages = _ids(_tokens()['pages']);
+      final memory = <String, Object?>{'beforeLoad': await _memory()};
+      _writeMarker();
+      log(
+        'loading with ${_available(memory['beforeLoad']! as Map)} MB available',
+      );
       final session = E5Session.load(
         '$_assets/model_quantized.onnx',
         arena: true,
-        pattern: true,
+        pattern: false,
       );
-      log('loaded ${jsonEncode(Memory.read().toJson())}');
-      final tokens = _ids(_tokens()['pages']);
-      session.embed(tokens.first);
-      log('embedded ${jsonEncode(Memory.read().toJson())}');
+      memory['modelLoaded'] = await _memory();
+      log('loaded ${jsonEncode(memory['modelLoaded'])}');
+      final pageMs = <double>[];
+      int? lowest;
+      for (final ids in pages) {
+        final w = Stopwatch()..start();
+        session.embed(ids);
+        pageMs.add(_ms(w));
+        if (pageMs.length % 50 == 0 || pageMs.length == pages.length) {
+          final m = await _memory();
+          lowest = math.min(lowest ?? _available(m), _available(m));
+          log('page ${pageMs.length} ${jsonEncode(m)}');
+        }
+      }
       _marker.deleteSync();
+      memory
+        ..['afterPages'] = await _memory()
+        ..['lowestAvailableDuringPagesMb'] = lowest;
       session.release();
-      outcome = 'survived';
-    } on Object catch (e) {
-      log('ort error $e');
-      outcome = 'error: $e';
+      memory.addAll(await _releaseSamples());
+      log('oom outcome survived');
+      return {
+        'mode': 'oom',
+        'targetMb': targetMb,
+        'arena': true,
+        'memPattern': false,
+        'outcome': 'survived',
+        'pages': pageMs.length,
+        'pageMs': _pcts(pageMs),
+        'steps': steps,
+        'memory': memory,
+        'end': await _memory(),
+      };
+    } finally {
+      ballast.forEach(malloc.free);
     }
-    ballast.forEach(malloc.free);
-    log('oom outcome $outcome');
-    return {
-      'mode': 'oom',
-      'targetMb': targetMb,
-      'outcome': outcome,
-      'steps': steps,
-      'end': Memory.read().toJson(),
-    };
+  }
+
+  /// Memory 0, 2, 10 and 30 s after a release.
+  Future<Map<String, Object?>> _releaseSamples() async {
+    final samples = <String, Object?>{'released': await _memory()};
+    var waited = 0;
+    for (final s in const [2, 10, 30]) {
+      await Future<void>.delayed(Duration(seconds: s - waited));
+      waited = s;
+      samples['released${s}s'] = await _memory();
+    }
+    return samples;
+  }
+
+  Future<Map<String, Object?>> _memory() async => {
+    ...Memory.read().toJson(),
+    'activityManager': await Memory.androidMemoryInfo(),
+  };
+
+  static int _available(Map<Object?, Object?> m) {
+    final am = m['activityManager'] as Map?;
+    return (am?['availMemMb'] ?? m['availableMb'])! as int;
   }
 
   /// Loads and releases the model in a loop under the marker, for an

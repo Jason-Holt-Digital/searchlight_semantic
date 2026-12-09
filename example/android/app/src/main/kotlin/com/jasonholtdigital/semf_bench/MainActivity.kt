@@ -17,6 +17,16 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "args" -> result.success(intent.getStringExtra("semf")?.split(" ")?.filter { it.isNotEmpty() } ?: listOf<String>())
                 "dir" -> result.success(filesDir.path)
+                "memInfo" -> {
+                    val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                    val info = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+                    result.success(mapOf(
+                        "availMemMb" to (info.availMem shr 20),
+                        "thresholdMb" to (info.threshold shr 20),
+                        "lowMemory" to info.lowMemory,
+                        "totalMemMb" to (info.totalMem shr 20),
+                    ))
+                }
                 "keepAwake" -> {
                     if (call.arguments as Boolean) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

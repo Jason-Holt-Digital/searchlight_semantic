@@ -109,7 +109,7 @@ class _BenchPageState extends State<BenchPage> {
     });
     await Isolate.spawn(
       benchWorker,
-      [port.sendPort, dir, ...command],
+      [port.sendPort, RootIsolateToken.instance!, dir, ...command],
       onError: errors.sendPort,
       debugName: 'semf-worker',
     );

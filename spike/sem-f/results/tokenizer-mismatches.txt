@@ -1,0 +1,17 @@
+page 46 token 252: hf [other ascii ascii] U+201D,U+2581 | prototype [<unk> other ascii] U+201D,U+2581
+page 58 token 265: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 65 token 262: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 71 token 106: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 81 token 19: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 106 token 384: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 109 token 371: hf [ascii other ascii] U+2581,U+2022 | prototype [<unk> ascii other] U+2581,U+2022
+page 113 token 445: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 118 token 313: hf [other other ascii] U+201D,U+2581,U+201C | prototype [<unk> other other] U+201D,U+2581,U+201C
+page 124 token 468: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 125 token 51: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 151 token 125: hf [ascii ascii ascii] U+2581 | prototype [<unk> ascii ascii] U+2581
+page 159 token 302: hf [ascii ascii ascii] U+2581 | prototype [ascii <unk> ascii] U+2581
+page 276 token 194: hf [ascii ascii ascii] U+2581 | prototype [ascii <unk> ascii] U+2581
+page 277 token 382: hf [ascii ascii ascii] U+2581 | prototype [ascii <unk> ascii] U+2581
+page 288 token 81: hf [other other ascii] U+00ED,U+0161 | prototype [ascii other ascii] U+0301
+16 of 300 pages differ

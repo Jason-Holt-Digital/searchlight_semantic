@@ -67,6 +67,20 @@ final class E5Session {
     }
   }
 
+  /// The linked ONNX Runtime's version and build string.
+  static Map<String, String> runtime() {
+    final base = OrtGetApiBase().ref;
+    final api = base.GetApi.asFunction<Pointer<OrtApi> Function(int)>()(
+      ORT_API_VERSION,
+    ).ref;
+    String read(Pointer<NativeFunction<Pointer<Char> Function()>> f) =>
+        f.asFunction<Pointer<Char> Function()>()().cast<Utf8>().toDartString();
+    return {
+      'version': read(base.GetVersionString),
+      'buildInfo': read(api.GetBuildInfoString),
+    };
+  }
+
   static const dims = 384;
   static const _inputs = ['input_ids', 'attention_mask', 'token_type_ids'];
 
