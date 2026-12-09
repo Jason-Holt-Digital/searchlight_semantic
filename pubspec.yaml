@@ -1,0 +1,16 @@
+name: searchlight_semantic
+description: Meaning-based search for Searchlight with multilingual-e5-small.
+version: 0.1.0
+publish_to: none
+homepage: https://github.com/Jason-Holt-Digital/searchlight_semantic
+repository: https://github.com/Jason-Holt-Digital/searchlight_semantic
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  characters: ^1.4.1
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
