@@ -1,0 +1,4 @@
+#include "../../Flutter/Flutter-Release.xcconfig"
+#include "Warnings.xcconfig"
+// fonnx 1.4.0 has no macOS x64 library; a universal build fails in its build hook.
+ARCHS = arm64

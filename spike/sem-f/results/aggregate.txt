@@ -1,0 +1,85 @@
+== android bench arena=0 pattern=0: 3 runs
+   page p50 ms 129 [125-218] | p90 173 [168-472] | query p50 2.3
+   load ms 749 [573-813] | reload ms 394 [343-4679] | first embed after reload 161 [134-436]
+   baseline (pdf+tokenizer) MB 168 [166-168] | lifetime peak MB 411 [410-412] | added peak MB 243 [242-246]
+   model loaded + 152 [151-152] | highest during pages + 173 [173-174] | 2 s after release + 41 [40-44] | after second release + 41 [40-43]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 150 vectors
+   ui max gap ms 40 [37-338] | gaps > 50 ms [0, 23, 0]
+   start {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 998, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0} | end of last {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 878, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0}
+== android bench arena=0 pattern=1: 3 runs
+   page p50 ms 127 [95-263] | p90 224 [167-870] | query p50 4.2
+   load ms 460 [335-1333] | reload ms 1463 [314-3630] | first embed after reload 158 [126-1164]
+   baseline (pdf+tokenizer) MB 167 [167-170] | lifetime peak MB 411 [409-413] | added peak MB 243 [242-244]
+   model loaded + 151 [151-152] | highest during pages + 171 [169-171] | 2 s after release + 44 [43-45] | after second release + 40 [39-41]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 150 vectors
+   ui max gap ms 60 [43-379] | gaps > 50 ms [161, 0, 1]
+   start {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 972, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0} | end of last {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 935, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0}
+== android bench arena=1 pattern=0: 3 runs
+   page p50 ms 85 [79-100] | p90 125 [91-145] | query p50 2.4
+   load ms 495 [427-729] | reload ms 474 [244-512] | first embed after reload 94 [87-97]
+   baseline (pdf+tokenizer) MB 167 [167-168] | lifetime peak MB 409 [409-410] | added peak MB 242 [241-243]
+   model loaded + 152 [151-152] | highest during pages + 196 [196-197] | 2 s after release + 46 [45-47] | after second release + 41 [40-42]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 150 vectors
+   ui max gap ms 44 [31-85] | gaps > 50 ms [1, 0, 0]
+   start {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 967, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0} | end of last {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 925, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0}
+== android bench arena=1 pattern=1: 4 runs
+   page p50 ms 108 [84-200] | p90 216 [141-696] | query p50 3.3
+   load ms 1050 [728-2171] | reload ms 603 [471-4201] | first embed after reload 82 [75-236]
+   baseline (pdf+tokenizer) MB 168 [167-170] | lifetime peak MB 411 [411-412] | added peak MB 244 [241-244]
+   model loaded + 152 [151-153] | highest during pages + 224 [221-228] | 2 s after release + 48 [45-48] | after second release + 41 [39-42]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 200 vectors
+   ui max gap ms 217 [47-318] | gaps > 50 ms [11, 41, 0, 3]
+   start {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 993, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0} | end of last {'battery': 100, 'charging': True, 'lowPower': False, 'totalMemMb': 1965, 'availMemMb': 938, 'lowMemory': False, 'thresholdMb': 216, 'memoryClassMb': 192, 'largeMemoryClassMb': 512, 'abi': 'arm64-v8a', 'model': 'Google sdk_gphone64_arm64', 'sdk': 33, 'thermal': 0}
+== android tok compact: 3 runs
+   load ms 19 [10-32] | memory added MB 7 [7-8]
+   encode p50 ms [1.34, 0.68, 0.94] p99 [62.0, 7.91, 30.48] | exact HF matches ['284/300', '284/300', '284/300']
+== android tok json: 3 runs
+   load ms 1276 [580-2230] | memory added MB 77 [76-77]
+== ios bench arena=0 pattern=0: 5 runs
+   page p50 ms 111 [99-134] | p90 136 [102-149] | query p50 2.5
+   load ms 110 [105-117] | reload ms 120 [119-124] | first embed after reload 80 [79-81]
+   baseline (pdf+tokenizer) MB 135 [134-138] | lifetime peak MB 459 [458-461] | added peak MB 323 [323-325]
+   model loaded + 264 [264-265] | highest during pages + 323 [323-325] | 2 s after release + 156 [133-168] | after second release + 243 [239-253]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 250 vectors
+   ui max gap ms 19 [18-21] | gaps > 50 ms [0, 0, 0, 0, 0]
+   start {'physicalMemoryMb': 5663, 'thermal': 'nominal', 'battery': 1.0, 'charging': True, 'lowPower': False} | end of last {'battery': 1.0, 'lowPower': False, 'charging': True, 'thermal': 'nominal', 'physicalMemoryMb': 5663}
+== ios bench arena=0 pattern=1: 5 runs
+   page p50 ms 110 [103-126] | p90 134 [133-152] | query p50 2.6
+   load ms 108 [99-116] | reload ms 128 [124-160] | first embed after reload 81 [79-81]
+   baseline (pdf+tokenizer) MB 134 [134-135] | lifetime peak MB 469 [469-470] | added peak MB 335 [334-336]
+   model loaded + 265 [264-265] | highest during pages + 335 [334-336] | 2 s after release + 163 [125-173] | after second release + 267 [240-292]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 250 vectors
+   ui max gap ms 20 [19-22] | gaps > 50 ms [0, 0, 0, 0, 0]
+   start {'lowPower': False, 'physicalMemoryMb': 5663, 'thermal': 'nominal', 'battery': 1.0, 'charging': True} | end of last {'battery': 1.0, 'physicalMemoryMb': 5663, 'lowPower': False, 'thermal': 'fair', 'charging': True}
+== ios bench arena=1 pattern=0: 5 runs
+   page p50 ms 116 [99-132] | p90 133 [105-149] | query p50 2.5
+   load ms 112 [104-120] | reload ms 123 [118-153] | first embed after reload 78 [78-80]
+   baseline (pdf+tokenizer) MB 135 [134-135] | lifetime peak MB 429 [429-430] | added peak MB 294 [294-295]
+   model loaded + 264 [264-265] | highest during pages + 294 [294-295] | 2 s after release + 159 [159-161] | after second release + 254 [253-255]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 250 vectors
+   ui max gap ms 21 [18-8372] | gaps > 50 ms [4, 0, 0, 0, 0]
+   start {'charging': True, 'battery': 1.0, 'thermal': 'fair', 'lowPower': False, 'physicalMemoryMb': 5663} | end of last {'charging': True, 'battery': 1.0, 'thermal': 'fair', 'lowPower': False, 'physicalMemoryMb': 5663}
+== ios bench arena=1 pattern=1: 6 runs
+   page p50 ms 104 [92-139] | p90 132 [95-150] | query p50 2.6
+   load ms 113 [109-211] | reload ms 123 [119-133] | first embed after reload 79 [78-80]
+   baseline (pdf+tokenizer) MB 135 [134-139] | lifetime peak MB 438 [436-439] | added peak MB 304 [297-304]
+   model loaded + 264 [264-265] | highest during pages + 295 [295-296] | 2 s after release + 210 [205-211] | after second release + 303 [297-304]
+   cosine vs Python ORT 1.31.1: min 0.9914 mean 0.9958 over 300 vectors
+   ui max gap ms 18 [18-75] | gaps > 50 ms [0, 0, 0, 0, 0, 1]
+   start {'lowPower': False, 'charging': True, 'thermal': 'fair', 'physicalMemoryMb': 5663, 'battery': 1.0} | end of last {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False, 'physicalMemoryMb': 5663}
+== ios tok compact: 3 runs
+   load ms 1 [1-1] | memory added MB 6 [6-6]
+   encode p50 ms [0.43, 0.43, 0.44] p99 [1.51, 1.41, 1.39] | exact HF matches ['284/300', '284/300', '284/300']
+== ios tok json: 3 runs
+   load ms 159 [156-162] | memory added MB 161 [138-163]
+== macos bench arena=1 pattern=1: 1 runs
+   page p50 ms 70 [70-70] | p90 102 [102-102] | query p50 2.0
+   load ms 271 [271-271] | reload ms 146 [146-146] | first embed after reload 57 [57-57]
+   baseline (pdf+tokenizer) MB 179 [179-179] | lifetime peak MB 503 [503-503] | added peak MB 324 [324-324]
+   model loaded + 271 [271-271] | highest during pages + 324 [324-324] | 2 s after release + 131 [131-131] | after second release + 229 [229-229]
+   cosine vs Python ORT 1.31.1: min 1.0000 mean 1.0000 over 50 vectors
+   ui max gap ms 40 [40-40] | gaps > 50 ms [0]
+   start {'thermal': 'nominal', 'physicalMemoryMb': 16384} | end of last {'physicalMemoryMb': 16384, 'thermal': 'nominal'}
+cosine android vs ios: min 1.0000 mean 1.0000
+cosine android vs macos: min 0.9914 mean 0.9958
+cosine ios vs macos: min 0.9914 mean 0.9958
