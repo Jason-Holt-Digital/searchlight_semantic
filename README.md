@@ -16,7 +16,8 @@ The text includes the `query: ` or `passage: ` prefix the model expects. `read` 
 Build the file from `tokenizer.json` (it refuses any other tokenizer pipeline):
 
 ```bash
-dart run tool/tokenizer/compact.dart tokenizer.json tokenizer.e5tk
+tool/parity/fetch_tokenizer.sh   # pinned tokenizer.json into test/parity/.cache
+dart run tool/tokenizer/compact.dart test/parity/.cache/tokenizer.json tokenizer.e5tk
 ```
 
 ## Parity
@@ -32,10 +33,12 @@ uv run --no-project --python 3.12 --with tokenizers==0.22.1 \
   python tool/parity/generate.py fixtures test/parity/.cache/tokenizer.json \
   CORPUS_DIR QUESTIONS_JSON test/parity/fixtures.json.gz
 
-# Compare against other pages without committing them; prints counts and timings, never text
+# Compare against other pages without committing them; prints counts and timings, never text.
+# ids.jsonl holds the page text (owner-only file): delete it afterwards.
 uv run --no-project --python 3.12 --with tokenizers==0.22.1 \
-  python tool/parity/generate.py pages test/parity/.cache/tokenizer.json PAGES_JSONL /tmp/ids.jsonl
-dart run tool/parity/compare.dart tokenizer.e5tk /tmp/ids.jsonl
+  python tool/parity/generate.py pages test/parity/.cache/tokenizer.json PAGES_JSONL ids.jsonl
+dart run tool/parity/compare.dart tokenizer.e5tk ids.jsonl
+rm ids.jsonl
 ```
 
 ## Layout

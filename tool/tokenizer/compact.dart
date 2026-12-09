@@ -112,6 +112,17 @@ String _precompiledMap(Map<String, Object?> tokenizer) {
       as String;
 }
 
+/// Deep equality of decoded JSON, ignoring map key order.
+bool _same(Object? a, Object? b) => switch ((a, b)) {
+  (final Map a, final Map b) =>
+    a.length == b.length &&
+        a.keys.every((k) => b.containsKey(k) && _same(a[k], b[k])),
+  (final List a, final List b) =>
+    a.length == b.length &&
+        Iterable.generate(a.length).every((i) => _same(a[i], b[i])),
+  _ => a == b,
+};
+
 void _checkPipeline(Map<String, Object?> tokenizer) {
   void expect(bool ok, String what) {
     if (!ok) throw FormatException('unsupported tokenizer.json: $what');
@@ -137,12 +148,11 @@ void _checkPipeline(Map<String, Object?> tokenizer) {
         normalizer['type'] == 'Sequence' &&
         normalizer['normalizers'] is List &&
         (normalizer['normalizers'] as List).length == 2 &&
-        jsonEncode((normalizer['normalizers'] as List)[1]) ==
-            jsonEncode({
-              'type': 'Replace',
-              'pattern': {'Regex': ' {2,}'},
-              'content': ' ',
-            }) &&
+        _same((normalizer['normalizers'] as List)[1], {
+          'type': 'Replace',
+          'pattern': {'Regex': ' {2,}'},
+          'content': ' ',
+        }) &&
         ((normalizer['normalizers'] as List)[0] as Map)['type'] ==
             'Precompiled',
     'normalizer',
@@ -152,8 +162,8 @@ void _checkPipeline(Map<String, Object?> tokenizer) {
     pre is Map &&
         pre['type'] == 'Metaspace' &&
         pre['replacement'] == '\u2581' &&
-        (pre['add_prefix_space'] == true ||
-            pre['prepend_scheme'] == 'always') &&
+        pre['add_prefix_space'] != false &&
+        (pre['prepend_scheme'] ?? 'always') == 'always' &&
         pre['split'] != false,
     'pre-tokenizer',
   );
@@ -161,18 +171,19 @@ void _checkPipeline(Map<String, Object?> tokenizer) {
   expect(
     post is Map &&
         post['type'] == 'TemplateProcessing' &&
-        jsonEncode(post['single']) ==
-            jsonEncode([
-              {
-                'SpecialToken': {'id': '<s>', 'type_id': 0},
-              },
-              {
-                'Sequence': {'id': 'A', 'type_id': 0},
-              },
-              {
-                'SpecialToken': {'id': '</s>', 'type_id': 0},
-              },
-            ]),
+        _same(post['single'], [
+          {
+            'SpecialToken': {'id': '<s>', 'type_id': 0},
+          },
+          {
+            'Sequence': {'id': 'A', 'type_id': 0},
+          },
+          {
+            'SpecialToken': {'id': '</s>', 'type_id': 0},
+          },
+        ]) &&
+        _same((post['special_tokens'] as Map?)?['<s>']?['ids'], [0]) &&
+        _same((post['special_tokens'] as Map?)?['</s>']?['ids'], [2]),
     'post-processor',
   );
   final model = tokenizer['model'];

@@ -3,3 +3,5 @@
 .worktrees/
 pubspec.lock
 test/parity/.cache/
+*.e5tk
+ids.jsonl

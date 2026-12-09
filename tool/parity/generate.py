@@ -22,6 +22,7 @@ repository.
 import gzip
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -264,9 +265,12 @@ def pages(tokenizer_path, pages_path, out):
     tok = Tokenizer.from_file(tokenizer_path)
     tok.enable_truncation(512)
     count = 0
+    # The output holds page text: readable by the owner only.
+    target_fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.fchmod(target_fd, 0o600)
     with (
         open(pages_path, encoding="utf-8") as source,
-        open(out, "w", encoding="utf-8") as target,
+        open(target_fd, "w", encoding="utf-8") as target,
     ):
         for line in source:
             text = "passage: " + json.loads(line)["text"]

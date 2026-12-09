@@ -78,6 +78,18 @@ void main() {
     }
   });
 
+  test('the converter ignores JSON key order', () {
+    final reordered = jsonDecode(jsonEncode(json)) as Map<String, Object?>;
+    final normalizers =
+        (reordered['normalizer']! as Map)['normalizers'] as List;
+    normalizers[1] = {
+      'content': ' ',
+      'pattern': {'Regex': ' {2,}'},
+      'type': 'Replace',
+    };
+    expect(writeCompact(reordered), compact);
+  });
+
   test('the converter refuses a different pipeline', () {
     Map<String, Object?> copy() =>
         jsonDecode(jsonEncode(json)) as Map<String, Object?>;
@@ -86,7 +98,20 @@ void main() {
     (noPrefix['pre_tokenizer']! as Map)['add_prefix_space'] = false;
     final byteFallback = copy();
     (byteFallback['model']! as Map)['byte_fallback'] = true;
-    for (final tokenizer in [lowercase, noPrefix, byteFallback]) {
+    final firstOnly = copy();
+    (firstOnly['pre_tokenizer']! as Map)['prepend_scheme'] = 'first';
+    final otherBos = copy();
+    ((otherBos['post_processor']! as Map)['special_tokens']
+        as Map)['<s>']['ids'] = [
+      1,
+    ];
+    for (final tokenizer in [
+      lowercase,
+      noPrefix,
+      byteFallback,
+      firstOnly,
+      otherBos,
+    ]) {
       expect(() => writeCompact(tokenizer), throwsFormatException);
     }
   });
