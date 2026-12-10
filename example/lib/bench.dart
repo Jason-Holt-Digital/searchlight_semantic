@@ -740,11 +740,14 @@ final class Bench {
         );
       }
     });
-    final ask = Timer.periodic(const Duration(seconds: 15), (_) async {
+    Future<void>? asking;
+    final ask = Timer.periodic(const Duration(seconds: 15), (_) {
       if (pauses.isNotEmpty && pauses.last['endS'] == null) return;
       final w = Stopwatch()..start();
-      vectors.search(await worker.query(queries[queryMs.length % 40]));
-      queryMs.add(_ms(w));
+      asking = worker.query(queries[queryMs.length % 40]).then((v) {
+        vectors.search(v);
+        queryMs.add(_ms(w));
+      });
     });
     final stop = Future<void>.delayed(deadline);
     var finished = false;
@@ -772,6 +775,7 @@ final class Bench {
     } finally {
       poll.cancel();
       ask.cancel();
+      await asking;
     }
     if (pauses.isNotEmpty && pauses.last['endS'] == null) {
       pauses.last['endS'] = at();
