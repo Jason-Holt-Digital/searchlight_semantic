@@ -1,0 +1,2168 @@
+{
+  "command": "index-corpus",
+  "date": "2026-12-10T10:16:33.019406Z",
+  "machine": {
+    "os": "Version 27.2.1 (Build 26B131)",
+    "cores": 10,
+    "dart": "3.14.2 (stable) (Tue Dec 1 00:07:37 2026 -0800) on \"macos_arm64\""
+  },
+  "runtime": "1.31.1+41d4d61",
+  "threads": 2,
+  "load1": {
+    "start": 9.96,
+    "end": 8.56
+  },
+  "books": 229,
+  "pages": 10619,
+  "embedded": 10619,
+  "seconds": 668.357,
+  "pagesPerSecond": 15.8882154297778,
+  "rssMb": {
+    "start": 410,
+    "afterFirstBook": 493,
+    "min": 134,
+    "max": 493,
+    "last": 218
+  },
+  "top5Matched": 124,
+  "top5Places": 200,
+  "mismatches": [
+    {
+      "question": 1,
+      "form": "question",
+      "rank": 3,
+      "expected": "gmg-2-0-3-pages:43",
+      "got": "daggerheart-core-set:175"
+    },
+    {
+      "question": 1,
+      "form": "question",
+      "rank": 4,
+      "expected": "daggerheart-core-set:175",
+      "got": "gmg-2-0-3-pages:43"
+    },
+    {
+      "question": 1,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "mythic-magazine-044:11",
+      "got": "mythic-magazine-compilation-1:124"
+    },
+    {
+      "question": 2,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "daggerheart-core-set:107",
+      "got": "daggerheart-srd:22"
+    },
+    {
+      "question": 2,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "daggerheart-srd:22",
+      "got": "daggerheart-core-set:107"
+    },
+    {
+      "question": 3,
+      "form": "question",
+      "rank": 5,
+      "expected": "ironsworn-rulebook:120",
+      "got": "ironsworn-rulebook:118"
+    },
+    {
+      "question": 4,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "mythic-variations-2:26",
+      "got": "mythic-magazine-compilation-7:159"
+    },
+    {
+      "question": 4,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "mythic-magazine-compilation-7:159",
+      "got": "mythic-variations-2:26"
+    },
+    {
+      "question": 5,
+      "form": "question",
+      "rank": 1,
+      "expected": "ironsworn-rulebook:12",
+      "got": "ironsworn-rulebook:60"
+    },
+    {
+      "question": 5,
+      "form": "question",
+      "rank": 2,
+      "expected": "ironsworn-rulebook:60",
+      "got": "ironsworn-rulebook:12"
+    },
+    {
+      "question": 5,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "the-one-ring-core-rules-2401-third-printing:21",
+      "got": "daggerheart-core-set:98"
+    },
+    {
+      "question": 5,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "daggerheart-core-set:98",
+      "got": "the-one-ring-core-rules-2401-third-printing:21"
+    },
+    {
+      "question": 5,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "tor-starter-set-the-rules-2202:11",
+      "got": "daggerheart-core-set:149"
+    },
+    {
+      "question": 6,
+      "form": "question",
+      "rank": 2,
+      "expected": "the-one-ring-core-rules-2401-third-printing:113",
+      "got": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:238"
+    },
+    {
+      "question": 6,
+      "form": "question",
+      "rank": 3,
+      "expected": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:238",
+      "got": "the-one-ring-core-rules-2401-third-printing:113"
+    },
+    {
+      "question": 6,
+      "form": "question",
+      "rank": 5,
+      "expected": "gmg-2-0-3-spreads:49",
+      "got": "gmg-2-0-3-pages:96"
+    },
+    {
+      "question": 6,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "tor-starter-set-stance-and-journey-card-2202:6",
+      "got": "the-one-ring-core-rules-2401-third-printing:244"
+    },
+    {
+      "question": 7,
+      "form": "question",
+      "rank": 3,
+      "expected": "legend-in-the-mist-ttrpg-core-rules:281",
+      "got": "ironsworn-rulebook:261"
+    },
+    {
+      "question": 7,
+      "form": "question",
+      "rank": 4,
+      "expected": "ironsworn-rulebook-spreads:130",
+      "got": "legend-in-the-mist-ttrpg-core-rules:281"
+    },
+    {
+      "question": 7,
+      "form": "question",
+      "rank": 5,
+      "expected": "ironsworn-rulebook:261",
+      "got": "ironsworn-rulebook-spreads:130"
+    },
+    {
+      "question": 7,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "fate-core:48",
+      "got": "mythic-magazine-069:20"
+    },
+    {
+      "question": 7,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "mythic-magazine-069:20",
+      "got": "mythic-magazine-069:3"
+    },
+    {
+      "question": 7,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "mythic-magazine-069:3",
+      "got": "fate-core:48"
+    },
+    {
+      "question": 8,
+      "form": "question",
+      "rank": 3,
+      "expected": "legend-in-the-mist-learn-to-play-comic-book-adventure:18",
+      "got": "legend-in-the-mist-ttrpg-core-rules:18"
+    },
+    {
+      "question": 8,
+      "form": "question",
+      "rank": 4,
+      "expected": "legend-in-the-mist-ttrpg-core-rules:18",
+      "got": "legend-in-the-mist-learn-to-play-comic-book-adventure:18"
+    },
+    {
+      "question": 8,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "the-one-ring-core-rules-2401-third-printing:69",
+      "got": "the-cheat-update-v0-1:2"
+    },
+    {
+      "question": 8,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "the-cheat-update-v0-1:2",
+      "got": "the-one-ring-core-rules-2401-third-printing:69"
+    },
+    {
+      "question": 9,
+      "form": "question",
+      "rank": 3,
+      "expected": "daggerheart-core-set:334",
+      "got": "daggerheart-core-set:341"
+    },
+    {
+      "question": 9,
+      "form": "question",
+      "rank": 4,
+      "expected": "daggerheart-core-set:341",
+      "got": "daggerheart-core-set:334"
+    },
+    {
+      "question": 10,
+      "form": "question",
+      "rank": 3,
+      "expected": "mythic-magazine-compilation-5:42",
+      "got": "mythic-magazine-compilation-6:86"
+    },
+    {
+      "question": 10,
+      "form": "question",
+      "rank": 4,
+      "expected": "mythic-magazine-compilation-6:86",
+      "got": "mythic-magazine-compilation-5:42"
+    },
+    {
+      "question": 11,
+      "form": "question",
+      "rank": 5,
+      "expected": "mythic-game-master-emulator-second-edition:144",
+      "got": "mythic-magazine-066:26"
+    },
+    {
+      "question": 11,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "fate-core:80",
+      "got": "mythic-magazine-compilation-2:154"
+    },
+    {
+      "question": 12,
+      "form": "question",
+      "rank": 4,
+      "expected": "fate-core:35",
+      "got": "gmg-2-0-3-spreads:4"
+    },
+    {
+      "question": 12,
+      "form": "question",
+      "rank": 5,
+      "expected": "gmg-2-0-3-spreads:4",
+      "got": "mythic-magazine-compilation-4:179"
+    },
+    {
+      "question": 12,
+      "form": "keywords",
+      "rank": 1,
+      "expected": "core-rules-2-0-3-printer-friendly:32",
+      "got": "core-rules-2-0-3-pages:32"
+    },
+    {
+      "question": 12,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "core-rules-2-0-3-pages:32",
+      "got": "core-rules-2-0-3-printer-friendly:32"
+    },
+    {
+      "question": 13,
+      "form": "question",
+      "rank": 1,
+      "expected": "legend-in-the-mist-ttrpg-core-rules:30",
+      "got": "legend-in-the-mist-learn-to-play-comic-book-adventure:30"
+    },
+    {
+      "question": 13,
+      "form": "question",
+      "rank": 3,
+      "expected": "legend-in-the-mist-learn-to-play-comic-book-adventure:30",
+      "got": "legend-in-the-mist-ttrpg-core-rules:30"
+    },
+    {
+      "question": 13,
+      "form": "question",
+      "rank": 4,
+      "expected": "gmg-2-0-3-printer-friendly:73",
+      "got": "gmg-2-0-3-pages:73"
+    },
+    {
+      "question": 13,
+      "form": "question",
+      "rank": 5,
+      "expected": "gmg-2-0-3-pages:73",
+      "got": "gmg-2-0-3-printer-friendly:73"
+    },
+    {
+      "question": 13,
+      "form": "keywords",
+      "rank": 1,
+      "expected": "tor-ss2-rules-booklet-2506:14",
+      "got": "the-one-ring-core-rules-2401-third-printing:143"
+    },
+    {
+      "question": 13,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "the-one-ring-core-rules-2401-third-printing:143",
+      "got": "tor-ss2-rules-booklet-2506:14"
+    },
+    {
+      "question": 14,
+      "form": "question",
+      "rank": 1,
+      "expected": "gmg-2-0-3-printer-friendly:26",
+      "got": "gmg-2-0-3-spreads:14"
+    },
+    {
+      "question": 14,
+      "form": "question",
+      "rank": 3,
+      "expected": "gmg-2-0-3-spreads:14",
+      "got": "gmg-2-0-3-printer-friendly:26"
+    },
+    {
+      "question": 14,
+      "form": "question",
+      "rank": 4,
+      "expected": "daggerheart-core-set:270",
+      "got": "daggerheart-core-set:198"
+    },
+    {
+      "question": 14,
+      "form": "question",
+      "rank": 5,
+      "expected": "daggerheart-core-set:198",
+      "got": "daggerheart-core-set:270"
+    },
+    {
+      "question": 14,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "gmg-2-0-3-printer-friendly:28",
+      "got": "gmg-2-0-3-pages:28"
+    },
+    {
+      "question": 14,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "gmg-2-0-3-pages:28",
+      "got": "gmg-2-0-3-printer-friendly:28"
+    },
+    {
+      "question": 14,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "gmg-2-0-3-printer-friendly:26",
+      "got": "TBE-Starter-Set-Rulebook---High-Resolution:55"
+    },
+    {
+      "question": 15,
+      "form": "question",
+      "rank": 5,
+      "expected": "mythic-magazine-068:13",
+      "got": "mythic-magazine-compilation-3:122"
+    },
+    {
+      "question": 15,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "mythic-game-master-emulator-second-edition:148",
+      "got": "mythic-magazine-compilation-7:158"
+    },
+    {
+      "question": 15,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "mythic-magazine-compilation-7:158",
+      "got": "mythic-magazine-compilation-3:121"
+    },
+    {
+      "question": 16,
+      "form": "question",
+      "rank": 4,
+      "expected": "mythic-magazine-compilation-4:60",
+      "got": "ironsworn-rulebook-spreads:55"
+    },
+    {
+      "question": 16,
+      "form": "question",
+      "rank": 5,
+      "expected": "ironsworn-rulebook:108",
+      "got": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:75"
+    },
+    {
+      "question": 16,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "ironsworn-rulebook:25",
+      "got": "ironsworn-rulebook-spreads:13"
+    },
+    {
+      "question": 16,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "ironsworn-rulebook-spreads:13",
+      "got": "ironsworn-rulebook:25"
+    },
+    {
+      "question": 17,
+      "form": "question",
+      "rank": 1,
+      "expected": "fate-core:178",
+      "got": "fabula-ultima-game-masters-toolkit:15"
+    },
+    {
+      "question": 17,
+      "form": "question",
+      "rank": 2,
+      "expected": "fabula-ultima-game-masters-toolkit:15",
+      "got": "fate-core:178"
+    },
+    {
+      "question": 17,
+      "form": "question",
+      "rank": 3,
+      "expected": "fate-core:146",
+      "got": "fate-core:289"
+    },
+    {
+      "question": 17,
+      "form": "question",
+      "rank": 4,
+      "expected": "fate-core:289",
+      "got": "fate-core:146"
+    },
+    {
+      "question": 17,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "fate-core:146",
+      "got": "fate-core:178"
+    },
+    {
+      "question": 17,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "fate-core:178",
+      "got": "fate-core:146"
+    },
+    {
+      "question": 18,
+      "form": "question",
+      "rank": 1,
+      "expected": "mythic-magazine-044:25",
+      "got": "mythic-magazine-044:19"
+    },
+    {
+      "question": 18,
+      "form": "question",
+      "rank": 2,
+      "expected": "mythic-magazine-044:19",
+      "got": "mythic-magazine-044:25"
+    },
+    {
+      "question": 18,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "mythic-game-master-emulator-second-edition:43",
+      "got": "mythic-magazine-compilation-2:148"
+    },
+    {
+      "question": 18,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "mythic-magazine-compilation-2:148",
+      "got": "mythic-game-master-emulator-second-edition:43"
+    },
+    {
+      "question": 18,
+      "form": "keywords",
+      "rank": 4,
+      "expected": "mythic-game-master-emulator-second-edition:58",
+      "got": "mythic-magazine-compilation-2:179"
+    },
+    {
+      "question": 18,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "mythic-magazine-compilation-2:179",
+      "got": "mythic-game-master-emulator-second-edition:58"
+    },
+    {
+      "question": 19,
+      "form": "question",
+      "rank": 4,
+      "expected": "the-one-ring-core-rules-2401-third-printing:138",
+      "got": "fabula-ultima-atlas-natural-fantasy:159"
+    },
+    {
+      "question": 19,
+      "form": "question",
+      "rank": 5,
+      "expected": "mythic-magazine-compilation-3:94",
+      "got": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:452"
+    },
+    {
+      "question": 19,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "mythic-magazine-059:20",
+      "got": "TBE-Starter-Set-Rulebook---High-Resolution:42"
+    },
+    {
+      "question": 19,
+      "form": "keywords",
+      "rank": 3,
+      "expected": "TBE-Starter-Set-Rulebook---High-Resolution:42",
+      "got": "mythic-magazine-059:20"
+    },
+    {
+      "question": 19,
+      "form": "keywords",
+      "rank": 5,
+      "expected": "mythic-magazine-059:46",
+      "got": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:156"
+    },
+    {
+      "question": 20,
+      "form": "keywords",
+      "rank": 1,
+      "expected": "Copy-of-Buffy-the-Vampire-Slayer-RPG---Core-Rulebook-Revised--OEF-:153",
+      "got": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:124"
+    },
+    {
+      "question": 20,
+      "form": "keywords",
+      "rank": 2,
+      "expected": "TBE-RPG-Core-Rulebook-PDF-09-04-2026:124",
+      "got": "Copy-of-Buffy-the-Vampire-Slayer-RPG---Core-Rulebook-Revised--OEF-:153"
+    }
+  ],
+  "perBook": [
+    {
+      "book": "Broken-Empires-Third-Party-Creator-Guide-v2-1-FINAL",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 471,
+      "rssMb": 493
+    },
+    {
+      "book": "Broken-Empires-Third-Party-Creator-License-v2-1-FINAL",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 486,
+      "rssMb": 411
+    },
+    {
+      "book": "Copy-of-Buffy-the-Vampire-Slayer-RPG---Core-Rulebook-Revised--OEF-",
+      "pages": 277,
+      "embedded": 277,
+      "ms": 26742,
+      "rssMb": 153
+    },
+    {
+      "book": "Copy-of-Force-and-Destiny---Core-Rulebook--SWF02-",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 3,
+      "rssMb": 154
+    },
+    {
+      "book": "Form-Fillable-TBE-RPG-Character-Sheet-B-W-090426",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 227,
+      "rssMb": 134
+    },
+    {
+      "book": "Form-Fillable-TBE-RPG-Character-Sheet-COLOR-09-11-2026",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 132,
+      "rssMb": 137
+    },
+    {
+      "book": "TBE-Night-Sky-05-05-2026-png",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 1,
+      "rssMb": 138
+    },
+    {
+      "book": "TBE-RPG-Character-Sheet-plus-ALT-082526",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 500,
+      "rssMb": 150
+    },
+    {
+      "book": "TBE-RPG-Core-Rulebook-PDF-09-04-2026",
+      "pages": 659,
+      "embedded": 659,
+      "ms": 54693,
+      "rssMb": 239
+    },
+    {
+      "book": "TBE-Starter-Set-Adventure---A-Smoldering-Ember---High-Resolution",
+      "pages": 65,
+      "embedded": 65,
+      "ms": 4448,
+      "rssMb": 243
+    },
+    {
+      "book": "TBE-Starter-Set-Pregenerated-Characters---High-Resolution",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 521,
+      "rssMb": 243
+    },
+    {
+      "book": "TBE-Starter-Set-Rulebook---High-Resolution",
+      "pages": 82,
+      "embedded": 82,
+      "ms": 5462,
+      "rssMb": 245
+    },
+    {
+      "book": "artificer-1-3",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 490,
+      "rssMb": 246
+    },
+    {
+      "book": "artificer-1-7",
+      "pages": 7,
+      "embedded": 7,
+      "ms": 442,
+      "rssMb": 246
+    },
+    {
+      "book": "berserker-update-v0-1",
+      "pages": 9,
+      "embedded": 9,
+      "ms": 464,
+      "rssMb": 246
+    },
+    {
+      "book": "borin",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 41,
+      "rssMb": 248
+    },
+    {
+      "book": "campaign-frame-materials-tile",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 216,
+      "rssMb": 254
+    },
+    {
+      "book": "character-sheet-full-form-fillable",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 3,
+      "rssMb": 254
+    },
+    {
+      "book": "character-sheet-half-form-fillable",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 1,
+      "rssMb": 254
+    },
+    {
+      "book": "character-sheets",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 1,
+      "rssMb": 255
+    },
+    {
+      "book": "commander-update-v0-1",
+      "pages": 9,
+      "embedded": 9,
+      "ms": 451,
+      "rssMb": 255
+    },
+    {
+      "book": "companions1-0",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 129,
+      "rssMb": 255
+    },
+    {
+      "book": "core-rules-2-0-3-pages",
+      "pages": 57,
+      "embedded": 57,
+      "ms": 3057,
+      "rssMb": 257
+    },
+    {
+      "book": "core-rules-2-0-3-printer-friendly",
+      "pages": 57,
+      "embedded": 57,
+      "ms": 2996,
+      "rssMb": 257
+    },
+    {
+      "book": "core-rules-2-0-3-spreads",
+      "pages": 29,
+      "embedded": 29,
+      "ms": 2220,
+      "rssMb": 257
+    },
+    {
+      "book": "creatorskit1-2",
+      "pages": 26,
+      "embedded": 26,
+      "ms": 1509,
+      "rssMb": 258
+    },
+    {
+      "book": "cyberdark-pregen-characters",
+      "pages": 8,
+      "embedded": 8,
+      "ms": 250,
+      "rssMb": 258
+    },
+    {
+      "book": "cyberdark-quickstart-the-halo",
+      "pages": 67,
+      "embedded": 67,
+      "ms": 2634,
+      "rssMb": 260
+    },
+    {
+      "book": "daggerheart-additional-sheets",
+      "pages": 17,
+      "embedded": 17,
+      "ms": 604,
+      "rssMb": 261
+    },
+    {
+      "book": "daggerheart-blank-maps",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 1,
+      "rssMb": 265
+    },
+    {
+      "book": "daggerheart-campaign-frame-materials",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 68,
+      "rssMb": 261
+    },
+    {
+      "book": "daggerheart-cards-printer-friendly",
+      "pages": 30,
+      "embedded": 30,
+      "ms": 43,
+      "rssMb": 261
+    },
+    {
+      "book": "daggerheart-character-sheets-and-guides",
+      "pages": 22,
+      "embedded": 22,
+      "ms": 1364,
+      "rssMb": 261
+    },
+    {
+      "book": "daggerheart-core-set",
+      "pages": 396,
+      "embedded": 396,
+      "ms": 25389,
+      "rssMb": 249
+    },
+    {
+      "book": "daggerheart-errata",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 308,
+      "rssMb": 240
+    },
+    {
+      "book": "daggerheart-homebrew-kit-v1-0",
+      "pages": 26,
+      "embedded": 26,
+      "ms": 2566,
+      "rssMb": 233
+    },
+    {
+      "book": "daggerheart-quickstart-adventure",
+      "pages": 39,
+      "embedded": 39,
+      "ms": 3735,
+      "rssMb": 227
+    },
+    {
+      "book": "daggerheart-srd",
+      "pages": 68,
+      "embedded": 68,
+      "ms": 7008,
+      "rssMb": 222
+    },
+    {
+      "book": "death-knights",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 256,
+      "rssMb": 223
+    },
+    {
+      "book": "drow",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 115,
+      "rssMb": 223
+    },
+    {
+      "book": "dungeoneering-draft",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 221,
+      "rssMb": 225
+    },
+    {
+      "book": "elowen-dawn",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 265,
+      "rssMb": 225
+    },
+    {
+      "book": "eradan",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 84,
+      "rssMb": 225
+    },
+    {
+      "book": "eriador-map",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 8,
+      "rssMb": 225
+    },
+    {
+      "book": "fabula-ultima-atlas-high-fantasy",
+      "pages": 202,
+      "embedded": 202,
+      "ms": 13790,
+      "rssMb": 233
+    },
+    {
+      "book": "fabula-ultima-atlas-natural-fantasy",
+      "pages": 211,
+      "embedded": 211,
+      "ms": 10781,
+      "rssMb": 247
+    },
+    {
+      "book": "fabula-ultima-atlas-techno-fantasy",
+      "pages": 218,
+      "embedded": 218,
+      "ms": 11522,
+      "rssMb": 253
+    },
+    {
+      "book": "fabula-ultima-character-sheet-quirks-and-optional-rules",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 85,
+      "rssMb": 255
+    },
+    {
+      "book": "fabula-ultima-core-rulebook",
+      "pages": 362,
+      "embedded": 362,
+      "ms": 17640,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-game-masters-toolkit",
+      "pages": 36,
+      "embedded": 36,
+      "ms": 1935,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-hoplosphere-card",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 4,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-hoplosphere-cards-printer-friendly",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 17,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-mnemosphere-sheet",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 7,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-mnemosphere-sheet-printer-friendly",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 10,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-press-start-editable-pregens",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 258,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-press-start-kit-mako-eng",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 249,
+      "rssMb": 257
+    },
+    {
+      "book": "fabula-ultima-press-start-v1-1",
+      "pages": 52,
+      "embedded": 52,
+      "ms": 2632,
+      "rssMb": 258
+    },
+    {
+      "book": "fabula-ultima-techno-maps",
+      "pages": 7,
+      "embedded": 7,
+      "ms": 39,
+      "rssMb": 258
+    },
+    {
+      "book": "fate-core",
+      "pages": 298,
+      "embedded": 298,
+      "ms": 15435,
+      "rssMb": 260
+    },
+    {
+      "book": "fear-and-hope",
+      "pages": 198,
+      "embedded": 198,
+      "ms": 13809,
+      "rssMb": 261
+    },
+    {
+      "book": "fey",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 312,
+      "rssMb": 261
+    },
+    {
+      "book": "fiends",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 206,
+      "rssMb": 261
+    },
+    {
+      "book": "fred-document",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 62,
+      "rssMb": 261
+    },
+    {
+      "book": "giant-bugs",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 182,
+      "rssMb": 261
+    },
+    {
+      "book": "giants1-0",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 207,
+      "rssMb": 261
+    },
+    {
+      "book": "gm-screen-printer-friendly",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 1,
+      "rssMb": 261
+    },
+    {
+      "book": "gm-screen-wrap",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 2,
+      "rssMb": 261
+    },
+    {
+      "book": "gmg-2-0-3-pages",
+      "pages": 114,
+      "embedded": 114,
+      "ms": 6091,
+      "rssMb": 262
+    },
+    {
+      "book": "gmg-2-0-3-printer-friendly",
+      "pages": 114,
+      "embedded": 114,
+      "ms": 6195,
+      "rssMb": 262
+    },
+    {
+      "book": "gmg-2-0-3-spreads",
+      "pages": 58,
+      "embedded": 58,
+      "ms": 3702,
+      "rssMb": 267
+    },
+    {
+      "book": "goblins-1-1",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 281,
+      "rssMb": 267
+    },
+    {
+      "book": "goblins1-1",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 243,
+      "rssMb": 267
+    },
+    {
+      "book": "grimadoc-crebain",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 40,
+      "rssMb": 267
+    },
+    {
+      "book": "grondar-revised-the-reasonably-impressive-warrior",
+      "pages": 235,
+      "embedded": 235,
+      "ms": 13585,
+      "rssMb": 268
+    },
+    {
+      "book": "harry",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 54,
+      "rssMb": 268
+    },
+    {
+      "book": "heroes-2-0-3-pages",
+      "pages": 83,
+      "embedded": 83,
+      "ms": 3466,
+      "rssMb": 268
+    },
+    {
+      "book": "heroes-2-0-3-printer-friendly",
+      "pages": 83,
+      "embedded": 83,
+      "ms": 4030,
+      "rssMb": 268
+    },
+    {
+      "book": "heroes-2-0-3-spreads",
+      "pages": 42,
+      "embedded": 42,
+      "ms": 2685,
+      "rssMb": 266
+    },
+    {
+      "book": "hexbinder-1-8",
+      "pages": 12,
+      "embedded": 12,
+      "ms": 445,
+      "rssMb": 266
+    },
+    {
+      "book": "hexbinder1-8",
+      "pages": 12,
+      "embedded": 12,
+      "ms": 443,
+      "rssMb": 266
+    },
+    {
+      "book": "hunter-update-0-1",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 698,
+      "rssMb": 263
+    },
+    {
+      "book": "iconkey",
+      "pages": 26,
+      "embedded": 26,
+      "ms": 1374,
+      "rssMb": 247
+    },
+    {
+      "book": "ironsworn-assets-master-set",
+      "pages": 19,
+      "embedded": 19,
+      "ms": 1013,
+      "rssMb": 236
+    },
+    {
+      "book": "ironsworn-playkit",
+      "pages": 11,
+      "embedded": 11,
+      "ms": 770,
+      "rssMb": 217
+    },
+    {
+      "book": "ironsworn-rulebook",
+      "pages": 271,
+      "embedded": 271,
+      "ms": 16975,
+      "rssMb": 160
+    },
+    {
+      "book": "ironsworn-rulebook-spreads",
+      "pages": 136,
+      "embedded": 136,
+      "ms": 10267,
+      "rssMb": 215
+    },
+    {
+      "book": "ironsworn-world-workbook",
+      "pages": 7,
+      "embedded": 7,
+      "ms": 375,
+      "rssMb": 216
+    },
+    {
+      "book": "journey-to-horizon-campaign-frame",
+      "pages": 22,
+      "embedded": 22,
+      "ms": 1530,
+      "rssMb": 221
+    },
+    {
+      "book": "journey-to-horizon-doom-track",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 73,
+      "rssMb": 221
+    },
+    {
+      "book": "journey-to-horizon-map",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 3,
+      "rssMb": 221
+    },
+    {
+      "book": "journey-to-horizon-map-tiles",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 2,
+      "rssMb": 221
+    },
+    {
+      "book": "journey-to-horizon-materials",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 70,
+      "rssMb": 221
+    },
+    {
+      "book": "kid-nimble",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 102,
+      "rssMb": 222
+    },
+    {
+      "book": "last-song-of-the-cloud-whales",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 152,
+      "rssMb": 222
+    },
+    {
+      "book": "legend-in-the-mist-learn-to-play-comic-book-adventure",
+      "pages": 54,
+      "embedded": 54,
+      "ms": 1305,
+      "rssMb": 231
+    },
+    {
+      "book": "legend-in-the-mist-ttrpg-core-rules",
+      "pages": 498,
+      "embedded": 498,
+      "ms": 29235,
+      "rssMb": 249
+    },
+    {
+      "book": "lizardfolk",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 113,
+      "rssMb": 249
+    },
+    {
+      "book": "mage-update-0-1",
+      "pages": 9,
+      "embedded": 9,
+      "ms": 531,
+      "rssMb": 249
+    },
+    {
+      "book": "magical-treasure-index-fillable",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 19,
+      "rssMb": 249
+    },
+    {
+      "book": "mana-constructs",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 137,
+      "rssMb": 249
+    },
+    {
+      "book": "mimics",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 70,
+      "rssMb": 249
+    },
+    {
+      "book": "monster-cards",
+      "pages": 16,
+      "embedded": 16,
+      "ms": 481,
+      "rssMb": 249
+    },
+    {
+      "book": "monster-cards-printer-friendly",
+      "pages": 16,
+      "embedded": 16,
+      "ms": 445,
+      "rssMb": 249
+    },
+    {
+      "book": "monsters-and-more-drop-1",
+      "pages": 5,
+      "embedded": 5,
+      "ms": 235,
+      "rssMb": 249
+    },
+    {
+      "book": "monsters-and-more-drop-2",
+      "pages": 5,
+      "embedded": 5,
+      "ms": 321,
+      "rssMb": 250
+    },
+    {
+      "book": "mu-mu-the-happy-bobasaur",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 2,
+      "rssMb": 250
+    },
+    {
+      "book": "mythic-adventure-lists-illustrated",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 28,
+      "rssMb": 250
+    },
+    {
+      "book": "mythic-game-master-emulator-second-edition",
+      "pages": 229,
+      "embedded": 229,
+      "ms": 16663,
+      "rssMb": 241
+    },
+    {
+      "book": "mythic-gme-2e-quick-reference",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 24,
+      "rssMb": 241
+    },
+    {
+      "book": "mythic-magazine-043",
+      "pages": 45,
+      "embedded": 45,
+      "ms": 3343,
+      "rssMb": 229
+    },
+    {
+      "book": "mythic-magazine-044",
+      "pages": 79,
+      "embedded": 79,
+      "ms": 6267,
+      "rssMb": 204
+    },
+    {
+      "book": "mythic-magazine-045",
+      "pages": 68,
+      "embedded": 68,
+      "ms": 4720,
+      "rssMb": 211
+    },
+    {
+      "book": "mythic-magazine-046",
+      "pages": 93,
+      "embedded": 93,
+      "ms": 5606,
+      "rssMb": 221
+    },
+    {
+      "book": "mythic-magazine-047",
+      "pages": 44,
+      "embedded": 44,
+      "ms": 2248,
+      "rssMb": 223
+    },
+    {
+      "book": "mythic-magazine-048",
+      "pages": 45,
+      "embedded": 45,
+      "ms": 2326,
+      "rssMb": 225
+    },
+    {
+      "book": "mythic-magazine-049",
+      "pages": 64,
+      "embedded": 64,
+      "ms": 3597,
+      "rssMb": 227
+    },
+    {
+      "book": "mythic-magazine-050",
+      "pages": 40,
+      "embedded": 40,
+      "ms": 2438,
+      "rssMb": 229
+    },
+    {
+      "book": "mythic-magazine-051",
+      "pages": 59,
+      "embedded": 59,
+      "ms": 4263,
+      "rssMb": 230
+    },
+    {
+      "book": "mythic-magazine-052",
+      "pages": 52,
+      "embedded": 52,
+      "ms": 3590,
+      "rssMb": 231
+    },
+    {
+      "book": "mythic-magazine-053",
+      "pages": 44,
+      "embedded": 44,
+      "ms": 2478,
+      "rssMb": 232
+    },
+    {
+      "book": "mythic-magazine-054",
+      "pages": 51,
+      "embedded": 51,
+      "ms": 3216,
+      "rssMb": 233
+    },
+    {
+      "book": "mythic-magazine-055",
+      "pages": 69,
+      "embedded": 69,
+      "ms": 3871,
+      "rssMb": 235
+    },
+    {
+      "book": "mythic-magazine-056",
+      "pages": 30,
+      "embedded": 30,
+      "ms": 1627,
+      "rssMb": 235
+    },
+    {
+      "book": "mythic-magazine-057",
+      "pages": 48,
+      "embedded": 48,
+      "ms": 2856,
+      "rssMb": 236
+    },
+    {
+      "book": "mythic-magazine-058",
+      "pages": 54,
+      "embedded": 54,
+      "ms": 3191,
+      "rssMb": 237
+    },
+    {
+      "book": "mythic-magazine-059",
+      "pages": 59,
+      "embedded": 59,
+      "ms": 4230,
+      "rssMb": 237
+    },
+    {
+      "book": "mythic-magazine-060",
+      "pages": 49,
+      "embedded": 49,
+      "ms": 3524,
+      "rssMb": 229
+    },
+    {
+      "book": "mythic-magazine-061",
+      "pages": 39,
+      "embedded": 39,
+      "ms": 2764,
+      "rssMb": 230
+    },
+    {
+      "book": "mythic-magazine-062",
+      "pages": 52,
+      "embedded": 52,
+      "ms": 3899,
+      "rssMb": 230
+    },
+    {
+      "book": "mythic-magazine-063",
+      "pages": 47,
+      "embedded": 47,
+      "ms": 3901,
+      "rssMb": 222
+    },
+    {
+      "book": "mythic-magazine-064",
+      "pages": 32,
+      "embedded": 32,
+      "ms": 2263,
+      "rssMb": 222
+    },
+    {
+      "book": "mythic-magazine-065",
+      "pages": 40,
+      "embedded": 40,
+      "ms": 3077,
+      "rssMb": 224
+    },
+    {
+      "book": "mythic-magazine-066",
+      "pages": 46,
+      "embedded": 46,
+      "ms": 3154,
+      "rssMb": 223
+    },
+    {
+      "book": "mythic-magazine-067",
+      "pages": 38,
+      "embedded": 38,
+      "ms": 1933,
+      "rssMb": 225
+    },
+    {
+      "book": "mythic-magazine-068",
+      "pages": 34,
+      "embedded": 34,
+      "ms": 2055,
+      "rssMb": 226
+    },
+    {
+      "book": "mythic-magazine-069",
+      "pages": 37,
+      "embedded": 37,
+      "ms": 2134,
+      "rssMb": 227
+    },
+    {
+      "book": "mythic-magazine-070",
+      "pages": 38,
+      "embedded": 38,
+      "ms": 2129,
+      "rssMb": 229
+    },
+    {
+      "book": "mythic-magazine-071",
+      "pages": 34,
+      "embedded": 34,
+      "ms": 1560,
+      "rssMb": 230
+    },
+    {
+      "book": "mythic-magazine-compilation-1",
+      "pages": 161,
+      "embedded": 161,
+      "ms": 8405,
+      "rssMb": 232
+    },
+    {
+      "book": "mythic-magazine-compilation-2",
+      "pages": 183,
+      "embedded": 183,
+      "ms": 9880,
+      "rssMb": 235
+    },
+    {
+      "book": "mythic-magazine-compilation-3",
+      "pages": 176,
+      "embedded": 176,
+      "ms": 9410,
+      "rssMb": 237
+    },
+    {
+      "book": "mythic-magazine-compilation-4",
+      "pages": 275,
+      "embedded": 275,
+      "ms": 14396,
+      "rssMb": 240
+    },
+    {
+      "book": "mythic-magazine-compilation-5",
+      "pages": 219,
+      "embedded": 219,
+      "ms": 12107,
+      "rssMb": 239
+    },
+    {
+      "book": "mythic-magazine-compilation-6",
+      "pages": 203,
+      "embedded": 203,
+      "ms": 11716,
+      "rssMb": 241
+    },
+    {
+      "book": "mythic-magazine-compilation-7",
+      "pages": 214,
+      "embedded": 214,
+      "ms": 11953,
+      "rssMb": 242
+    },
+    {
+      "book": "mythic-magazine-compilation-9",
+      "pages": 289,
+      "embedded": 289,
+      "ms": 15998,
+      "rssMb": 244
+    },
+    {
+      "book": "mythic-magazine-index",
+      "pages": 7,
+      "embedded": 7,
+      "ms": 348,
+      "rssMb": 244
+    },
+    {
+      "book": "mythic-variations-1",
+      "pages": 43,
+      "embedded": 43,
+      "ms": 2327,
+      "rssMb": 244
+    },
+    {
+      "book": "mythic-variations-2",
+      "pages": 53,
+      "embedded": 53,
+      "ms": 3306,
+      "rssMb": 250
+    },
+    {
+      "book": "mythicmagazine72",
+      "pages": 42,
+      "embedded": 42,
+      "ms": 2676,
+      "rssMb": 246
+    },
+    {
+      "book": "nimble-basic-rules",
+      "pages": 15,
+      "embedded": 15,
+      "ms": 1279,
+      "rssMb": 241
+    },
+    {
+      "book": "nimble-basic-rules-prior",
+      "pages": 15,
+      "embedded": 15,
+      "ms": 1269,
+      "rssMb": 239
+    },
+    {
+      "book": "nimble-orcs",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 194,
+      "rssMb": 238
+    },
+    {
+      "book": "oathsworn-update-0-1",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 631,
+      "rssMb": 237
+    },
+    {
+      "book": "one-page-mythic-gme",
+      "pages": 11,
+      "embedded": 11,
+      "ms": 979,
+      "rssMb": 237
+    },
+    {
+      "book": "patreon-update-jun",
+      "pages": 9,
+      "embedded": 9,
+      "ms": 866,
+      "rssMb": 238
+    },
+    {
+      "book": "premade-characters",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 5,
+      "rssMb": 238
+    },
+    {
+      "book": "psion-0-1",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 166,
+      "rssMb": 238
+    },
+    {
+      "book": "quickstart-reference-printer-friendly",
+      "pages": 11,
+      "embedded": 11,
+      "ms": 731,
+      "rssMb": 237
+    },
+    {
+      "book": "return-to-daggerworld",
+      "pages": 35,
+      "embedded": 35,
+      "ms": 2787,
+      "rssMb": 201
+    },
+    {
+      "book": "revenant-v0-2-patreon",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 292,
+      "rssMb": 197
+    },
+    {
+      "book": "sablewood",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 949,
+      "rssMb": 192
+    },
+    {
+      "book": "shadowmancer-update-0-1",
+      "pages": 8,
+      "embedded": 8,
+      "ms": 672,
+      "rssMb": 187
+    },
+    {
+      "book": "spell-and-item-cards-printer-friendly",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 5,
+      "rssMb": 187
+    },
+    {
+      "book": "spell-cards",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 31,
+      "rssMb": 188
+    },
+    {
+      "book": "sww-character-sheet",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 25,
+      "rssMb": 180
+    },
+    {
+      "book": "tales-from-the-loop-starterset-characters",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 358,
+      "rssMb": 165
+    },
+    {
+      "book": "tales-from-the-loop-starterset-map",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 184,
+      "rssMb": 174
+    },
+    {
+      "book": "tales-from-the-loop-starterset-rules",
+      "pages": 33,
+      "embedded": 33,
+      "ms": 2133,
+      "rssMb": 184
+    },
+    {
+      "book": "tales-from-the-loop-starterset-scenario",
+      "pages": 17,
+      "embedded": 17,
+      "ms": 976,
+      "rssMb": 199
+    },
+    {
+      "book": "tears-of-a-parched-god",
+      "pages": 4,
+      "embedded": 4,
+      "ms": 245,
+      "rssMb": 193
+    },
+    {
+      "book": "terramancy-alpha-1-1",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 82,
+      "rssMb": 191
+    },
+    {
+      "book": "the-adventure-crafter",
+      "pages": 124,
+      "embedded": 124,
+      "ms": 9612,
+      "rssMb": 163
+    },
+    {
+      "book": "the-adventure-crafter-deck-cards",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 5,
+      "rssMb": 166
+    },
+    {
+      "book": "the-adventure-crafter-deck-manual",
+      "pages": 24,
+      "embedded": 24,
+      "ms": 1534,
+      "rssMb": 176
+    },
+    {
+      "book": "the-adventure-crafter-deck-print-and-play-a4",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 4,
+      "rssMb": 179
+    },
+    {
+      "book": "the-adventure-crafter-deck-print-and-play-a4-duplex",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 4,
+      "rssMb": 182
+    },
+    {
+      "book": "the-adventure-crafter-deck-print-and-play-lettersize-duplex",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 4,
+      "rssMb": 183
+    },
+    {
+      "book": "the-cheat-update-v0-1",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 599,
+      "rssMb": 162
+    },
+    {
+      "book": "the-creature-crafter",
+      "pages": 32,
+      "embedded": 32,
+      "ms": 2410,
+      "rssMb": 170
+    },
+    {
+      "book": "the-emerald-vow",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 164,
+      "rssMb": 179
+    },
+    {
+      "book": "the-little-booklet-to-acquire-french",
+      "pages": 47,
+      "embedded": 47,
+      "ms": 677,
+      "rssMb": 167
+    },
+    {
+      "book": "the-location-crafter",
+      "pages": 20,
+      "embedded": 20,
+      "ms": 1396,
+      "rssMb": 167
+    },
+    {
+      "book": "the-one-ring-core-rules-2401-third-printing",
+      "pages": 248,
+      "embedded": 248,
+      "ms": 14380,
+      "rssMb": 220
+    },
+    {
+      "book": "the-one-ring-ruins-of-the-north-maps",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 55,
+      "rssMb": 220
+    },
+    {
+      "book": "the-one-ring-tales-from-the-lone-lands-v1",
+      "pages": 120,
+      "embedded": 120,
+      "ms": 7834,
+      "rssMb": 228
+    },
+    {
+      "book": "the-tarrasque",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 108,
+      "rssMb": 228
+    },
+    {
+      "book": "titans-alpha",
+      "pages": 3,
+      "embedded": 3,
+      "ms": 323,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-character-lifepaths-2205",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 869,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-elf-character-sheet-v2",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 44,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-hobbit-character-sheet-v2",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 36,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-journey-log",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 14,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-journey-log-fillable",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 15,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-loremaster-map-of-eriador",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 98,
+      "rssMb": 228
+    },
+    {
+      "book": "tor-loremaster-map-of-eriador-tor-2e-jan-20",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 99,
+      "rssMb": 229
+    },
+    {
+      "book": "tor-loremasters-screen-2202",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 427,
+      "rssMb": 229
+    },
+    {
+      "book": "tor-men-character-sheet-v2",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 33,
+      "rssMb": 229
+    },
+    {
+      "book": "tor-moria-ally-cards-2412",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 28,
+      "rssMb": 229
+    },
+    {
+      "book": "tor-moria-mission-worksheet-2412",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 18,
+      "rssMb": 229
+    },
+    {
+      "book": "tor-peoples-of-wilderland-2205",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 977,
+      "rssMb": 226
+    },
+    {
+      "book": "tor-player-map-of-eriador",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 7,
+      "rssMb": 226
+    },
+    {
+      "book": "tor-pregens",
+      "pages": 12,
+      "embedded": 12,
+      "ms": 448,
+      "rssMb": 224
+    },
+    {
+      "book": "tor-realms-of-the-three-rings-2501",
+      "pages": 140,
+      "embedded": 140,
+      "ms": 14127,
+      "rssMb": 149
+    },
+    {
+      "book": "tor-rivendell-2202",
+      "pages": 16,
+      "embedded": 16,
+      "ms": 1204,
+      "rssMb": 155
+    },
+    {
+      "book": "tor-ruins-of-the-lost-realm-2205",
+      "pages": 128,
+      "embedded": 128,
+      "ms": 12171,
+      "rssMb": 144
+    },
+    {
+      "book": "tor-ss2-adventure-booklet-2506",
+      "pages": 20,
+      "embedded": 20,
+      "ms": 1624,
+      "rssMb": 162
+    },
+    {
+      "book": "tor-ss2-combat-diagram-2506",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 13,
+      "rssMb": 166
+    },
+    {
+      "book": "tor-ss2-getting-started-sheet-2506",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 56,
+      "rssMb": 168
+    },
+    {
+      "book": "tor-ss2-handout-2506",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 41,
+      "rssMb": 172
+    },
+    {
+      "book": "tor-ss2-journey-log-sheet-2506",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 19,
+      "rssMb": 177
+    },
+    {
+      "book": "tor-ss2-map-of-eriador-2506",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 11,
+      "rssMb": 182
+    },
+    {
+      "book": "tor-ss2-pre-generated-player-heroes-2506",
+      "pages": 10,
+      "embedded": 10,
+      "ms": 463,
+      "rssMb": 163
+    },
+    {
+      "book": "tor-ss2-rules-booklet-2506",
+      "pages": 28,
+      "embedded": 28,
+      "ms": 2886,
+      "rssMb": 150
+    },
+    {
+      "book": "tor-ss2-stand-up-figures-2506",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 22,
+      "rssMb": 155
+    },
+    {
+      "book": "tor-starter-set-map-of-eriador",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 16,
+      "rssMb": 159
+    },
+    {
+      "book": "tor-starter-set-map-of-the-shire",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 14,
+      "rssMb": 164
+    },
+    {
+      "book": "tor-starter-set-pre-generated-characters-2202",
+      "pages": 16,
+      "embedded": 16,
+      "ms": 529,
+      "rssMb": 153
+    },
+    {
+      "book": "tor-starter-set-stance-and-journey-card-2202",
+      "pages": 8,
+      "embedded": 8,
+      "ms": 157,
+      "rssMb": 161
+    },
+    {
+      "book": "tor-starter-set-the-adventures-2202",
+      "pages": 36,
+      "embedded": 36,
+      "ms": 3106,
+      "rssMb": 155
+    },
+    {
+      "book": "tor-starter-set-the-rules-2202",
+      "pages": 28,
+      "embedded": 28,
+      "ms": 1682,
+      "rssMb": 192
+    },
+    {
+      "book": "tor-starter-set-the-shire-2202",
+      "pages": 56,
+      "embedded": 56,
+      "ms": 3430,
+      "rssMb": 203
+    },
+    {
+      "book": "tor-starter-set-war-gear-cards-2202",
+      "pages": 46,
+      "embedded": 46,
+      "ms": 365,
+      "rssMb": 205
+    },
+    {
+      "book": "tor-strider-mode-2205",
+      "pages": 28,
+      "embedded": 28,
+      "ms": 2158,
+      "rssMb": 211
+    },
+    {
+      "book": "troglodytes",
+      "pages": 2,
+      "embedded": 2,
+      "ms": 100,
+      "rssMb": 212
+    },
+    {
+      "book": "une-the-universal-npc-emulator",
+      "pages": 18,
+      "embedded": 18,
+      "ms": 1390,
+      "rssMb": 216
+    },
+    {
+      "book": "vampires-1-1",
+      "pages": 6,
+      "embedded": 6,
+      "ms": 367,
+      "rssMb": 217
+    },
+    {
+      "book": "wilderfeast-quickstart-guide-v1-6",
+      "pages": 85,
+      "embedded": 85,
+      "ms": 6038,
+      "rssMb": 217
+    },
+    {
+      "book": "wilderland-lore-master-map",
+      "pages": 1,
+      "embedded": 1,
+      "ms": 113,
+      "rssMb": 218
+    },
+    {
+      "book": "wyrmslayer-playtest-v4",
+      "pages": 0,
+      "embedded": 0,
+      "ms": 6,
+      "rssMb": 218
+    }
+  ]
+}

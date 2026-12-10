@@ -13,7 +13,20 @@ dependencies:
   crypto: ^3.0.8
   ffi: ^2.2.0
   fonnx: ^1.4.0
+  searchlight: ^0.4.2
 
 dev_dependencies:
   lints: ^6.0.0
+  searchlight_pdf:
+    git:
+      url: https://github.com/Jason-Holt-Digital/searchlight_pdf.git
+      ref: caaea5b88c1a6c12e48f1f1e3df78b0f69b569fb
   test: ^1.26.0
+
+# searchlight 0.4.2 (VectorCollection) is on main but not yet published;
+# remove this override once it is.
+dependency_overrides:
+  searchlight:
+    git:
+      url: https://github.com/Jason-Holt-Digital/searchlight.git
+      ref: 75a71b888c8bd5c38462fe86663561435a611808

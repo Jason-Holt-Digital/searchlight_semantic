@@ -13,3 +13,5 @@ export 'src/semantic_capability.dart'
         DevicePlatform,
         SemanticCapability;
 export 'src/semantic_load_guard.dart' show LoadGuardState, SemanticLoadGuard;
+export 'src/semantic_page_index.dart'
+    show PageBatchReader, SemanticPageIndex, SemanticProgress;
