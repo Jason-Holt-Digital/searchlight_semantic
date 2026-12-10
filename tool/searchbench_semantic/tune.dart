@@ -90,15 +90,24 @@ final class _Bench {
     String modelDir,
     String evalDir,
   ) async {
+    final pdf = PdfPageIndex.disk(pagesDir);
     final worker = await EmbedWorker.start(E5Model(modelDir));
     final vectors = VectorCollection.open(
       vectorsDir,
       spec: SemanticPageIndex.spec(worker.runtime),
     );
-    if (vectors.needsRebuild || vectors.groups.values.any((g) => !g.complete)) {
-      throw StateError('$vectorsDir is not complete');
+    final missing = [
+      for (final book in pdf.bookIds)
+        if (vectors.groups[book]?.complete != true) book,
+    ];
+    if (pdf.bookIds.isEmpty || vectors.needsRebuild || missing.isNotEmpty) {
+      await worker.close();
+      throw StateError(
+        '$vectorsDir does not hold complete vectors for every book in '
+        '$pagesDir; missing: ${missing.take(5).join(', ')}',
+      );
     }
-    return _Bench._(PdfPageIndex.disk(pagesDir), vectors, worker, evalDir);
+    return _Bench._(pdf, vectors, worker, evalDir);
   }
 
   final PdfPageIndex pdf;
