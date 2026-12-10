@@ -26,4 +26,4 @@ dependency_overrides:
   searchlight:
     git:
       url: https://github.com/Jason-Holt-Digital/searchlight.git
-      ref: 75a71b888c8bd5c38462fe86663561435a611808
+      ref: 6ad874553d961d40d4368c160c8ae426b3d718d7

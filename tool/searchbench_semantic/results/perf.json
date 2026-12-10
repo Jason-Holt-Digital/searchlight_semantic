@@ -1,0 +1,14 @@
+{
+  "command": "hybrid-perf",
+  "date": "2026-12-10T10:39:57.950855Z",
+  "machine": {
+    "os": "Version 27.2.1 (Build 26B131)",
+    "cores": 10
+  },
+  "setting": "w1.0-p5-mnone",
+  "vectors": 10619,
+  "queries": 200,
+  "p50Ms": 8.997,
+  "p90Ms": 11.92,
+  "maxMs": 14.924
+}

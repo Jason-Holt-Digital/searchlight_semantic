@@ -1,0 +1,191 @@
+{
+  "command": "heldout",
+  "date": "2026-12-10T10:42:33.785610Z",
+  "setting": "w1.0-p5-mnone",
+  "better": 11,
+  "same": 9,
+  "worse": 0,
+  "noAnswerWithVectorOnly": 9,
+  "rows": [
+    {
+      "id": 101,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 102,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 103,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 104,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 105,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 106,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 107,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 108,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 109,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 110,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 111,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 112,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 113,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 114,
+      "form": "en",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 115,
+      "form": "en",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 116,
+      "form": "fr",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 117,
+      "form": "fr",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 118,
+      "form": "it",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 119,
+      "form": "it",
+      "verdict": "better",
+      "unjudged": []
+    },
+    {
+      "id": 120,
+      "form": "pt",
+      "verdict": "same",
+      "unjudged": []
+    },
+    {
+      "id": 201,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 202,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 203,
+      "form": "none",
+      "vectorOnlyInTop5": 0,
+      "unjudged": []
+    },
+    {
+      "id": 204,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 205,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 206,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 207,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 208,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    },
+    {
+      "id": 209,
+      "form": "none",
+      "vectorOnlyInTop5": 4,
+      "unjudged": []
+    },
+    {
+      "id": 210,
+      "form": "none",
+      "vectorOnlyInTop5": 5,
+      "unjudged": []
+    }
+  ]
+}
