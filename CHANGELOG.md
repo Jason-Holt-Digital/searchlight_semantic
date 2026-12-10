@@ -16,3 +16,7 @@
   before a download and before every load.
 - `SemanticLoadGuard`: a marker that turns semantic search off after a
   load that killed the process.
+- `SemanticPageIndex`: one vector per page in a searchlight
+  `VectorCollection`, one book at a time in 32-page batches that resume
+  after a crash or cancel, with `pause` and `resume` after the current page.
+  `SemanticPageIndex.spec` is the `VectorSpec` for this model and runtime.

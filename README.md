@@ -62,6 +62,34 @@ dart test
 ```
 
 On an Apple silicon Mac with SME, compare Mac against Mac as above; to compare phone vectors, add `mlas.disable_kleidiai=1` to the reference command.
+
+## Indexing books
+
+`SemanticPageIndex` adds one vector per page to a searchlight `VectorCollection`, one group per book, in batches of 32 pages. Each batch is committed as soon as it is embedded, so a run that stops early resumes from the committed batches and loses at most the batch in progress. `pause` holds every run after the page it is embedding; `resume` continues. Cancelling the stream stops after the current page.
+
+```dart
+final worker = await EmbedWorker.start(model);
+final vectors = VectorCollection.open(
+  vectorsDirectory,
+  spec: SemanticPageIndex.spec(worker.runtime),
+);
+final indexer = SemanticPageIndex(vectors, worker.passage);
+for (final bookId in pdfIndex.bookIds) {
+  await for (final progress in indexer.index(
+    bookId,
+    pdfIndex.pages(bookId),
+    (pages) => pdfIndex.readPages(bookId, pages),
+  )) {
+    print('${progress.pagesDone} of ${progress.pageCount}');
+  }
+}
+vectors.finishRebuild(); // clears needsRebuild once every book is written again
+```
+
+A vector directory written with another model, tokenizer or ONNX Runtime build opens empty with `needsRebuild` true. Index every book again, then call `finishRebuild`; until a book is complete again, search it with text alone.
+
+`tool/index_corpus.dart` indexes a folder of `pdftotext` books through `PdfPageIndex.disk` and checks the vector top 5 against expected page ids; see its doc comment.
+
 ## Parity
 
 `test/parity/fixtures.json.gz` holds 14,651 texts with the ids `tokenizers` 0.22.1 gives them with each prefix: every page and paragraph of the public corpus, the Universal Declaration of Human Rights in 54 languages, the evaluation questions, edge cases, and a 7,265-token text. Sources and licenses: [`test/parity/ATTRIBUTION.md`](test/parity/ATTRIBUTION.md).

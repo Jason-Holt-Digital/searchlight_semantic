@@ -510,13 +510,14 @@ packages:
     source: hosted
     version: "0.28.0"
   searchlight:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: searchlight
-      sha256: cfdf751b96a7108f2dc1106ef239e91965b01449b5840136f5e6d61eec57c6b9
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.0"
+      path: "."
+      ref: "75a71b888c8bd5c38462fe86663561435a611808"
+      resolved-ref: "75a71b888c8bd5c38462fe86663561435a611808"
+      url: "https://github.com/Jason-Holt-Digital/searchlight.git"
+    source: git
+    version: "0.4.1"
   searchlight_pdf:
     dependency: "direct dev"
     description:

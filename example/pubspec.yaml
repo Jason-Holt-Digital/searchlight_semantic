@@ -19,3 +19,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   searchlight_pdf: ^0.2.0
+
+# searchlight_semantic needs searchlight 0.4.2, which is on main but not yet
+# published; remove this override once it is.
+dependency_overrides:
+  searchlight:
+    git:
+      url: https://github.com/Jason-Holt-Digital/searchlight.git
+      ref: 75a71b888c8bd5c38462fe86663561435a611808
