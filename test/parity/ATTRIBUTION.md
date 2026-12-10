@@ -39,5 +39,6 @@ should make reference to this website as a source by providing a link."
 The XML files come from the UDHR in XML project (formerly UDHR in Unicode,
 https://github.com/eric-muller/udhr, commit
 `e6a1b6f8cb048fba115d6b81bab47875a4eca0d8`), distributed under the Unicode
-license (https://www.unicode.org/license.txt). The text of every `title` and
-`para` element of 54 translations is used unchanged.
+license (https://www.unicode.org/license.txt), whose full copyright and
+permission notice is in `LICENSE-UNICODE` next to this file. The text of
+every `title` and `para` element of 54 translations is used unchanged.

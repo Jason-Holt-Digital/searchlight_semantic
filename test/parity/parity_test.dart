@@ -4,6 +4,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:searchlight_semantic/searchlight_semantic.dart';
 import 'package:test/test.dart';
 
@@ -30,6 +31,13 @@ void main() {
         gzip.decode(File('test/parity/fixtures.json.gz').readAsBytesSync()),
       ),
     ) as Map<String, Object?>;
+  });
+
+  test('the fixtures were generated from the tokenizer file loaded here', () {
+    expect(
+      sha256.convert(tokenizerJson.readAsBytesSync()).toString(),
+      fixtures['tokenizerSha256'],
+    );
   });
 
   test('ids equal Hugging Face tokenizers on every fixture text', () {
