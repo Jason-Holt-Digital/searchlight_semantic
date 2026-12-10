@@ -93,11 +93,12 @@ final class E5Model {
       (modelPath, modelBytes),
       (tokenizerPath, tokenizerBytes),
     ]) {
-      final file = File(path);
-      if (!file.existsSync()) {
+      final int length;
+      try {
+        length = File(path).lengthSync();
+      } on FileSystemException {
         throw EmbedException(EmbedFailure.missingFile, 'missing $path');
       }
-      final length = file.lengthSync();
       if (length != bytes) {
         throw EmbedException(
           EmbedFailure.wrongSize,

@@ -27,7 +27,7 @@ SEM-4 of the [semantic search plan](https://github.com/Jason-Holt-Digital/search
 How each number was taken:
 
 - **Page time** is the gap between consecutive page completions with all 300 pages queued at once, which includes tokenizing in the worker and the isolate hop; gaps that also served a query are left out (292 of 299 counted on the iPhone, 282 on the A142). The limiter is the 2 ORT threads on the CPU: the worker runs one ONNX call at a time and the UI isolate never waited. The iPhone is faster than in SEM-F (104 to 116 ms there) and ran thermal nominal throughout; SEM-F's runs went to fair and serious.
-- **Queries during indexing** were sent every 3 s while pages were queued. Each waited for at most the page already running, as designed.
+- **Queries during indexing** were sent every 3 s while pages were queued. Each waited for at most the page already running, as designed. In the recorded runs the loop could send its last query just after the final page finished; that can only lower the p50, not raise the worst case, and the bench now checks again after the 3 s wait.
 - **Added peak memory** is the lifetime peak at the end of the run (after the reload) minus the memory before the first load. It is higher than SEM-F's 294 MB on the iPhone because SEM-F's baseline already held the tokenizer, and the worker now loads its own copy (about 10 MB) on its isolate.
 - **Release** samples are taken after `close()`, which ends the worker isolate and releases the session. On the iPhone the memory comes back between 2 and 30 s, unevenly: three of five runs were at +29 to +44 MB by 10 s; at 30 s those three held +26 to +29 MB and the other two +79 and +83 MB, down from +175 and +184 MB. The A142 returns memory at once and keeps about 53 MB, as in SEM-F.
 - **Cosine**: Python runs the same int8 file with `mlas.disable_kleidiai=1`, which on the M4 Mac selects the int8 kernels phones use. Both phones matched to 6 decimals on all 300 pages in all 5 runs.
@@ -68,8 +68,10 @@ The committed ballast code fills the app's own process with random 32 MB blocks 
 From `example/`, with the corpus in `CORPUS` and the pinned files in `/tmp/sem4/models` (`tool/embed/fetch_model.sh` at the repository root writes them to `test/.cache/model`; add `tokenizer.json` from `test/parity/.cache`):
 
 	dart run tool/sample_pages.dart CORPUS /tmp/sem4/pages.jsonl
+	mkdir -p /tmp/sem4/bench
 	uv run --no-project --python 3.12 --with onnxruntime==1.31.1 --with tokenizers==0.22.1 --with numpy python tool/prepare.py /tmp/sem4/models /tmp/sem4/pages.jsonl tool/questions.json /tmp/sem4/bench
-	cp /tmp/sem4/models/model_quantized.onnx /tmp/sem4/models/tokenizer.e5tk /tmp/sem4/models/tokenizer.json SRD_PDF /tmp/sem4/bench/
+	cp /tmp/sem4/models/model_quantized.onnx /tmp/sem4/models/tokenizer.e5tk /tmp/sem4/models/tokenizer.json /tmp/sem4/bench/
+	cp SRD_PDF /tmp/sem4/bench/srd-5.1.pdf
 	flutter build ios --release && xcrun devicectl device install app --device UDID build/ios/iphoneos/Runner.app && tool/run_ios.sh UDID push
 	tool/run_ios.sh UDID /tmp/sem4/ios bench        # also: tok compact, tok json, oom LEVEL, status
 	flutter build apk --release --target-platform android-arm64 && adb -s SERIAL install build/app/outputs/flutter-apk/app-release.apk && tool/run_android.sh SERIAL push

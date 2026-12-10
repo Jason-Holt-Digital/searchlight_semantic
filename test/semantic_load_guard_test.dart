@@ -57,8 +57,16 @@ void main() {
     expect(relaunch().state, LoadGuardState.blocked);
   });
 
-  test('an unreadable marker counts as one interrupted load', () {
+  test('an unparsable marker counts as one interrupted load', () {
     File('${dir.path}/${SemanticLoadGuard.markerName}').writeAsStringSync('');
+    expect(relaunch().state, LoadGuardState.interrupted);
+  });
+
+  test('a marker that cannot be read counts as one interrupted load', () {
+    final marker = File('${dir.path}/${SemanticLoadGuard.markerName}')
+      ..writeAsStringSync('2');
+    Process.runSync('chmod', ['000', marker.path]);
+    addTearDown(() => Process.runSync('chmod', ['600', marker.path]));
     expect(relaunch().state, LoadGuardState.interrupted);
   });
 }

@@ -67,6 +67,10 @@ final class SemanticLoadGuard {
   int _read() {
     if (!_file.existsSync()) return 0;
     // An unreadable marker still means a load died.
-    return int.tryParse(_file.readAsStringSync().trim()) ?? 1;
+    try {
+      return int.tryParse(_file.readAsStringSync().trim()) ?? 1;
+    } on FileSystemException {
+      return 1;
+    }
   }
 }

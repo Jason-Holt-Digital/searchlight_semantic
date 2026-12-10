@@ -26,7 +26,7 @@ The model is two files in one directory, pinned by `E5Model`: the int8 ONNX expo
 
 ```dart
 const model = E5Model('/path/to/model');
-final ok = await model.verifyHashes(); // once, after download
+if (!await model.verifyHashes()) return deleteAndRetryDownload(); // once, after download
 
 final capability = SemanticCapability.check(facts); // before download and before every load
 if (!capability.isSupported) return showReason(capability.reason!);
@@ -36,8 +36,12 @@ if (guard.state != LoadGuardState.clear) return; // a load died; ask before retr
 guard.begin();
 try {
   final worker = await EmbedWorker.start(model);
-  final vector = await worker.query('how far can a character jump');
-  guard.succeeded();
+  try {
+    final vector = await worker.query('how far can a character jump');
+    guard.succeeded();
+  } finally {
+    await worker.close();
+  }
 } on EmbedException catch (e) {
   // e.failure says why; text search keeps working.
 }

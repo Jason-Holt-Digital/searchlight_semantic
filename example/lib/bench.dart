@@ -112,15 +112,17 @@ final class Bench {
     final duringMs = <double>[];
     final queryDone = <double>[];
     var q = 0;
+    var indexMs = 0.0;
+    unawaited(all.then((_) => indexMs = _ms(clock)));
     while (completions.length < pages.length - 5) {
       await Future<void>.delayed(const Duration(seconds: 3));
+      if (completions.length == pages.length) break;
       final t = Stopwatch()..start();
       await worker.query(queries[q++ % queries.length]);
       duringMs.add(_ms(t));
       queryDone.add(_ms(clock));
     }
     await all;
-    final indexMs = _ms(clock);
     memory['afterPages'] = await _memory();
     memory['highestCurrentDuringPagesMb'] = highest;
     final pageMs = <double>[];

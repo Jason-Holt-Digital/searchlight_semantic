@@ -60,7 +60,9 @@ for key in sorted(groups):
             w = r['worker']
             mem = w['memory']
             b = mem['beforeLoad']['currentMb']
-            print(f"   oom {w['targetMb']}: available at load {mem['beforeLoad'].get('availableMb')}, "
+            before = mem['beforeLoad']
+            available = (before.get('activityManager') or {}).get('availMemMb', before.get('availableMb'))
+            print(f"   oom {w['targetMb']}: available at load {available}, "
                   f"lowest during pages {mem['lowestAvailableDuringPagesMb']}, page p50 {w['pageMs']['p50']:.0f} ms, "
                   f"release +{mem['released']['currentMb'] - b}/+{mem['released2s']['currentMb'] - b}/"
                   f"+{mem['released10s']['currentMb'] - b}/+{mem['released30s']['currentMb'] - b} MB")

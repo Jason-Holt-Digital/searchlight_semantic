@@ -126,6 +126,7 @@ void main() {
             ? await worker.query(text)
             : await worker.passage(text);
         final c = _cosine(v, (row['vector']! as List).cast<num>());
+        expect(c.isFinite, isTrue, reason: '${row['source']}');
         if (c < lowest) {
           lowest = c;
           lowestSource = row['source']! as String;
