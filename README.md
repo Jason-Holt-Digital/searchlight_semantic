@@ -320,7 +320,7 @@ Future<void> indexAndSearch({
 
 ### `EmbedWorker` contracts
 
-- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, memory pattern disabled, and spin-waiting off (`spinning: true` turns it on). On the Nothing A142, 2 threads embed a page in about half the time of 1 thread for the same CPU time per page, and spin-waiting made no measurable difference to page time or CPU time.
+- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, memory pattern disabled, and spin-waiting off (`spinning: true` turns it on). On the Nothing A142, 2 threads embed a page in about half the time of 1 thread for the same CPU time per page. On the iPhone 14 Pro, 2 threads take 0.6 times as long as 1 thread and use about 18% more CPU time per page. Spin-waiting made no measurable difference on either phone.
 - **Query priority.** Only one ONNX call executes at a time. Waiting `query()` calls always run before waiting `passage()` calls, so a user search during background indexing waits at most for the single page currently executing.
 - **Prefixes, truncation, and vectors.** `query(text)` prepends `'query: '` and `passage(text)` prepends `'passage: '`. Inputs longer than 512 tokens (including `<s>`, `</s>`, and the prefix) are truncated. Each call returns a mean-pooled, L2-normalized `Float32List` of length `E5Model.dims` (`384`).
 - **Failures.** Every error completes the returned `Future` with `EmbedException(failure, message)` where `failure` is one of `EmbedFailure.missingFile`, `wrongSize`, `runtime`, `workerExited`, or `closed`.
@@ -432,30 +432,132 @@ tool/parity/fetch_tokenizer.sh
 dart run tool/tokenizer/compact.dart test/parity/.cache/tokenizer.json tokenizer.e5tk
 ```
 
-## Device measurements
+## Performance
 
-Measured on 2026-12-10 with `fonnx` 1.4.0, release builds of the repository's device bench (`example/`), the pinned int8 model, and 300 real book pages (181 at the 512-token limit), 5 runs per phone on the charger at 100% battery. Full methodology and raw logs: [`spike/sem-4/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/README.md) and [`spike/sem-f/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-f/README.md).
+Every number below comes from a committed result file, linked from its row. Phones ran release builds of this repository's bench app (`example/`) with `fonnx` 1.4.0 and ONNX Runtime 1.31.1, on the charger, with the screen kept on by the app. Result files hold timings, memory, book slugs and page counts only, never book text. The private library is 10,619 pages from 229 PDFs. "Estimate" marks a number that was computed, not run.
 
-| Metric | iPhone 14 Pro (iOS 27.2.1, thermal nominal) | Nothing A142 (Android 16, thermal light) |
+Not run:
+
+- **Battery cost per 1,000 pages:** every phone stayed on its charger for every run.
+- **Windows and Linux devices:** no machine was used. Linux x64 runs the unit tests in CI only.
+- **Intel Macs:** unsupported, because `fonnx` ships no `macos-x64` library.
+- **Anything on battery**, the Wacom DTHA116 tablet, and the 2 GB emulator after SEM-F.
+
+### Indexing time for large libraries
+
+Tell readers that large libraries may take several hours. Paced by `IndexingPacer` over 40 minutes with the app in front, the phones indexed the pages per hour below. At those rates a 10,000-page library takes 45 minutes to an hour on the charger (estimate); background time on a phone is shorter and comes in pieces, so plan for several hours.
+
+| Device | Start | Pages per hour | Pauses for heat | Peak heat | Result |
+| --- | --- | --- | --- | --- | --- |
+| iPhone 14 Pro, iOS 27.2.1 | nominal, after 20 min idle; first pause at 4.2 min | 13,734 (41,190 while running) | 9, 2.8 to 3.2 min each, 26.7 of 40 min | fair | [paced, cold](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/paced-40-2-mythic-magazine-066-1796941987434.json) |
+| iPhone 14 Pro, iOS 27.2.1 | nominal, after 17 min of other runs | 9,680 (42,231 while running) | 10, 2.8 to 3.3 min each, 30.8 of 40 min | fair | [paced, warm](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/paced-40-2-mythic-magazine-066-1796938357438.json) |
+| Nothing A142, Android 16 | status light | 13,734 (14,780 while running) | 1, 2.8 min | moderate for 1 min, light otherwise | [paced](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/a142/paced-40-2-mythic-magazine-066-1796909946958.json) |
+
+### Model choice (SL-5 trial)
+
+Five embedding models over the private library; `me5-small` (multilingual-e5-small) was chosen for no worse question as typed, cross-language hits and a phone-sized model. Better / same / worse compares the hybrid top 5 with text search's top 5 on 20 questions. Mac mini M4: Python ONNX Runtime, 300 pages, 1 run, host load 12 to 27 on 10 cores. iPhone 14 Pro, iOS 27.2.1: 300 pre-tokenized pages, 1 run per model, on the charger at 100%, thermal nominal (the `gemma` and `arctic-m2` run ended fair).
+
+| Model | Mac page p50 | iPhone page p50 | As typed | Keyword form | German / Spanish hit in vector top 5 |
+| --- | --- | --- | --- | --- | --- |
+| `me5-small` (shipped) | 49.5 ms | 98.1 ms | 12 / 8 / 0 | 8 / 8 / 4 | 9 / 11 of 20 |
+| `arctic-xs` (snowflake-arctic-embed-xs) | 23.0 ms | 48.9 ms | 11 / 6 / 3 | 8 / 10 / 2 | 1 / 1 |
+| `potion-ml` (potion-multilingual-128M) | 0.42 ms | not run | 8 / 9 / 3 | 6 / 8 / 6 | 5 / 9 |
+| `gemma` | 168.4 ms | 1,064.6 ms | 14 / 6 / 0 | 10 / 7 / 3 | 17 / 17 |
+| `arctic-m2` | 125.7 ms | 493.6 ms | 12 / 7 / 1 | 9 / 9 / 2 | 14 / 18 |
+
+Results: [Mac](https://github.com/Jason-Holt-Digital/searchlight/blob/406c752eddc5abd0188bf4d91a233a3c542deebb/spike/sl5/results/models-macmini.json), [iPhone](https://github.com/Jason-Holt-Digital/searchlight/blob/406c752eddc5abd0188bf4d91a233a3c542deebb/spike/sl5/results/iphone14pro.json). The iPhone `me5-small` run went from 111 to a 425 MB peak (+314 MB) without the tokenizer loaded.
+
+### Memory and out-of-memory thresholds (SEM-F, SEM-4)
+
+These set the thresholds in `SemanticCapability`. Added peak is over a baseline with a PDF open; iOS reads `phys_footprint`, Android `VmHWM`, so do not compare the columns.
+
+| Device | Runs and conditions | Added peak, arena on / pattern off | Survived load at | Killed at | Result |
+| --- | --- | --- | --- | --- | --- |
+| iPhone 14 Pro, iOS 27.2.1 | 5 runs; charger 100%; nominal to fair | 294 MB (range 294 to 295) | about 300 MB available (2 of 2) | about 140 MB (2 of 2) | [aggregate](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-f/results/aggregate.txt) |
+| iPhone 14 Pro, iOS 27.2.1 (SEM-4 sweep, 300 pages) | 12 runs from 450 down to 200 MB; charger 100%; nominal to serious | 311 MB (range 310 to 312; 5 bench runs) | 230 to 426 MB (10 of 10) | 170 and 196 MB (2 of 2) | [sweep](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/results/iphone/oom/oom-sweep.txt) |
+| Nothing A142, Android 16 | 6 bench and 16 sweep runs; charger 8 to 23%; thermal none to light | 236 MB (range 231 to 240) | `availMem` 578 to 806 MB (6 of 6) | 8 of 10 runs between 73 and 491 MB | [sweep](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-f/results/android-a142/oom-sweep.txt) |
+| 2 GB emulator, API 33 | 3 runs; host load 8 to 19 on 10 cores | 242 MB (range 241 to 243) | down to 49 MB (9 of 9) | never | [aggregate](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-f/results/aggregate.txt) |
+
+### Tokenizer parity and speed (SEM-3)
+
+`E5Tokenizer` gives Hugging Face `tokenizers` 0.22.1's exact ids on every text checked.
+
+| Device | Runs and conditions | Exact ids | Load | Encode per page | Result |
+| --- | --- | --- | --- | --- | --- |
+| Mac mini M4, macOS 27.2.1 | 5 AOT runs; host load 3.0 to 3.5 on 10 cores | 10,619 of 10,619 private pages, each run | 3.06 ms | p50 0.281 ms, p99 0.799 ms | [sem3](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/parity/results/sem3-macmini-2026-12-10.json) |
+| CI, Linux x64 | every push | 14,651 public texts, 29,302 encodings | — | — | [fixtures](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/test/parity/parity_test.dart) |
+| iPhone 14 Pro, iOS 27.2.1 | 3 runs; charger 100%; nominal | 300 of 300 pages | 14.5 ms, +10 MB | p50 0.4 ms | [aggregate](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/results/aggregate.txt) |
+| Nothing A142, Android 16 | 3 runs; charger 100%; light | 300 of 300 pages | 22.2 ms, +11 MB | p50 1.0 ms | [aggregate](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/results/aggregate.txt) |
+
+### `EmbedWorker` on phones (SEM-4)
+
+300 pages queued at once, 5 runs per phone, on the charger at 100%.
+
+| Metric | iPhone 14 Pro, iOS 27.2.1, nominal | Nothing A142, Android 16, light |
 | --- | --- | --- |
-| Page embed p50 / p90 (300 pages, 5 runs) | 90.8 / 97.0 ms | 225.5 / 241.0 ms |
-| Idle query embed p50 | 2.5 ms | 5.2 ms |
-| Query during indexing (median of per-run maxima) | 80 ms (range 64–88 ms) | 237 ms (range 208–247 ms) |
+| Page embed p50 / p90 | 90.8 / 97.0 ms | 225.5 / 241.0 ms |
+| Query sent during indexing, median of per-run maxima | 80 ms (range 64 to 88) | 237 ms (range 208 to 247) |
+| Idle query p50 | 2.5 ms | 5.2 ms |
 | Worker load / first embed | 159 / 86 ms | 357 / 209 ms |
-| Added peak memory over open-PDF baseline | 311 MB (`phys_footprint`) | 244 MB (`VmHWM`) |
-| Memory above baseline after `close()` at 0 / 10 / 30 s | +183 / +44 / +29 MB (30 s range +26 to +83 MB; within 2 s under pressure) | +56 / +53 / +53 MB |
-| Compact tokenizer load (3 runs) | 14.5 ms, +10 MB | 22.2 ms, +11 MB |
-| `tokenizer.json` via `jsonDecode` (3 runs) | 170 ms, +140 MB | 505 ms, +100 MB |
-| Longest UI isolate gap (16 ms timer) | 21.6 ms (none over 50 ms) | 26.8 ms (none over 50 ms) |
-| Cosine vs Python ORT 1.31.1 (`mlas.disable_kleidiai=1`, 1,500 vectors) | min 1.000000 (`1.31.1+6af1a93`) | min 1.000000 (`1.31.1+41d4d61f1`) |
+| Memory above baseline after `close()`, 0 / 10 / 30 s | +183 / +44 / +29 MB | +56 / +53 / +53 MB |
+| Cosine against Python ONNX Runtime with KleidiAI off, 1,500 vectors | min 1.000000 | min 1.000000 |
+| Longest UI isolate gap | 21.6 ms | 26.8 ms |
 
-Over the whole 10,619-page library ([`spike/sem-ex/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/README.md), on the charger), the iPhone 14 Pro indexed every page in 19 to 21 minutes. It reached thermal state serious after about 11 minutes, and page time rose from p50 94 ms (nominal) and 105 ms (fair) to 144 ms (serious); peak memory over the opened page index was 379 MB. Query embedding plus a scan of 10,619 vectors took p50 10 to 11 ms. Plan background indexing around thermal state on phones.
+Result: [aggregate](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/results/aggregate.txt) and the [SEM-4 notes](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-4/README.md).
 
-Paced with `IndexingPacer` ([`spike/throttled/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/README.md), on the charger), the Nothing A142 indexed a 46-page book in 9.3 s from a cold start and 9,159 pages in 40 minutes (13,734 pages per hour) without passing thermal status light on its own. With moderate injected for 60 s, it paused within one page and resumed 2 minutes after the first light reading.
+### Indexing on the Mac (SEM-5)
 
-Do not compare the two peak-memory columns directly: iOS `phys_footprint` counts compressed memory against the app, while Android `VmHWM` counts resident pages only and excludes zram swap.
+`tool/index_corpus.dart`, 2 threads, ONNX Runtime `1.31.1+41d4d61`.
 
-On an M4 Mac mini over 10,619 stored page vectors (200 queries, query embedding plus `SearchIndex.search` with default `HybridMerge`), hybrid search latency measured p50 **9.0 ms**, p90 **11.9 ms**, max **14.9 ms**.
+| Device | Runs and conditions | Pages | Time | Pages per second | RSS | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mac mini M4, macOS 27.2.1 | 1 run; host load 8.6 to 10.0 on 10 cores, so close to inconclusive | 10,619 | 668 s | 15.9 | 134 to 493 MB | [index](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/embed/results/sem5-macmini-index-2026-12-10.json) |
+
+The vectors' top 5 matched a one-page-per-call Python reference in 200 of 200 places ([check](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/embed/results/sem5-macmini-check-2026-12-10.json)).
+
+### Quality against text search (SEM-6)
+
+The shipped `HybridMerge` defaults (`vectorWeight` 1, `protectTop` 5, no floor) against text search alone, over vectors built on the Mac mini. Text search's MRR is 0.583; the default's is 0.715 ([tune](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/searchbench_semantic/results/tune.json), [held-out](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/searchbench_semantic/results/heldout.json)).
+
+| Question set | Questions | Hybrid against text | Notes |
+| --- | --- | --- | --- |
+| English, as typed | 20 | 9 better, 11 same, 0 worse | `protectTop` 3 gives 10 / 10 / 0 |
+| English, rules keyword | 20 | 0 better, 20 same, 0 worse | `protectTop` 3 gives 4 / 16 / 0 |
+| German | 20 | relevant page in top 5 for 8 (text: 0) | the same at every setting without a floor |
+| Spanish | 20 | relevant page in top 5 for 14 (text: 0) | the same at every setting without a floor |
+| Held out, written before tuning | 20 (15 English; French, Italian, Portuguese) | 11 better, 9 same, 0 worse | |
+| No answer in the library | 10 | 9 show a vector-only page in the top 5 | a score floor is the open option |
+
+Hybrid query latency, including the query embedding: p50 9.0 ms, p90 11.9 ms, max 14.9 ms over 200 queries and 10,619 vectors on the Mac mini M4 ([perf](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/tool/searchbench_semantic/results/perf.json); host load not recorded in the file).
+
+### Continuous full-library runs (SEM-EX)
+
+`SemanticPageIndex` over the whole library with no pacing, then 120 timed queries. This is the worst case for heat; real use is paced (above).
+
+| Device | Runs and conditions | Pages, time | Page p50 / p90 | Query plus scan p50 / p90 | Added peak memory | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| iPhone 14 Pro, iOS 27.2.1 | run 1; charger 100%; nominal to serious | 10,619 in 19.3 min | 132.2 / 145.1 ms | 9.9 / 12.0 ms | 361 MB | [run 1](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/results/ios-run1/index-1796902045937.json) |
+| iPhone 14 Pro, iOS 27.2.1 | run 2; charger 100%; started 2 min after run 1, nominal to serious | 10,619 in 20.9 min | 143.7 / 152.9 ms (nominal 93.8, fair 105.3, serious 143.9 p50) | 10.9 / 13.0 ms | 379 MB | [run 2](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/results/ios-run2/index-1796903523332.json) |
+| Nothing A142, Android 16 | 1 run; charger 100%; light | 600 in 2.1 min | 236.8 / 243.3 ms | 5.8 / 7.8 ms at 600 vectors | 269 MB `VmHWM` | [run](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/results/android/index-600-1796901010472.json) |
+
+### Paced indexing (SEM-PACE)
+
+`IndexingPacer` and `IndexingQueue` on real use: the time to index the book a reader opens, a 40-minute paced run, the thread choice, and queries while indexing. Each mode waits for the cool state (iOS nominal, Android light or below) before each timed run. Notes: [`spike/throttled/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/README.md).
+
+| Check | iPhone 14 Pro, iOS 27.2.1 | Nothing A142, Android 16 |
+| --- | --- | --- |
+| Time to index one opened book (46 pages), median of 5 | 4.0 s (range 3.8 to 4.1): pass, gate 10 s | 9.3 s (range 8.9 to 9.6): pass, gate 20 s |
+| 40-minute paced run | From cold: 13,734 pages per hour, 9 heat pauses, peak fair: pass. From warm: 9,680 pages per hour, 10 heat pauses, peak fair: pass. Gate: never past fair | 13,734 pages per hour, never past light on its own: pass |
+| Query embed plus scan while indexing, p50 / p90 / max | 61.3 / 106.4 / 112.1 ms (52 queries, cold run); 50.6 / 97.6 / 114.2 ms (37, warm run) | 150.6 / 263.6 / 314.6 ms (148 queries) |
+| Page p50: 2 threads, spinning off (shipped) | 101.7 ms (range 99.8 to 104.0) | 244.1 ms (range 242.6 to 308.6) |
+| Page p50: 1 thread | 168.1 ms (range 164.9 to 169.8) | 458.9 ms (range 456.4 to 465.2) |
+| CPU per page: 2 threads / 1 thread | 184.1 / 156.3 ms | 445.4 / 446.2 ms |
+| Spinning on against off | no measurable difference | no measurable difference |
+| Added peak memory (open decision; see below) | 350 and 354 MB `phys_footprint` against a 323 MB gate | 257 and 275 MB `VmHWM` against a 270 MB gate |
+
+Thread and open-book runs: 5 rounds each, on the charger. iPhone [threads](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/threads-300-5-1796935882668.json), [open book](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/openbook-mythic-magazine-066-5-2-1796935955846.json); A142 [threads](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/a142/threads-300-5-1796907439377.json), [open book](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/a142/openbook-mythic-magazine-066-5-2-1796907540835.json).
+
+Added peak memory with the whole feature running (page index, batch in progress, vectors) is above the gates set from the model alone: the iPhone gate is 323 MB and the A142 gate 270 MB. Whether to raise the gates or cut memory is not decided.
 
 ## Examples and development
 
