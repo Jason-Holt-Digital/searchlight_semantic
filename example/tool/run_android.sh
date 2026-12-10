@@ -5,7 +5,8 @@
 # BENCH (default /tmp/sem4/bench) once with `tool/run_android.sh SERIAL push`.
 # tool/run_android.sh SERIAL OUT_DIR MODE [PARAMS...]
 # With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch (needs a
-# rooted emulator).
+# rooted emulator). MAX_WAIT (seconds, default 1200) bounds the wait for a
+# result.
 set -eu
 serial=$1
 app=com.jasonholtdigital.semfbenchtest
