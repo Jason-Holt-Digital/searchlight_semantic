@@ -1,0 +1,12 @@
+oom 450: survived                             ballast 2528 MB, availMem at load  423, min availMem in ballast 427, pages done 300, availMem during pages [255, 253, 250, 253, 252, 250] | 2026-12-10T10:
+oom 400: survived                             ballast 2560 MB, availMem at load  393, min availMem in ballast 394, pages done 300, availMem during pages [222, 221, 218, 220, 220, 219] | 2026-12-10T10:
+oom 350: survived                             ballast 2624 MB, availMem at load  329, min availMem in ballast 332, pages done 300, availMem during pages [170, 169, 166, 168, 168, 166] | 2026-12-10T10:
+oom 300: survived                             ballast 2688 MB, availMem at load  264, min availMem in ballast 269, pages done 300, availMem during pages [94, 93, 92, 92, 92, 91] | 2026-12-10T10:20:36
+oom 250: survived                             ballast 2720 MB, availMem at load  235, min availMem in ballast 240, pages done 300, availMem during pages [63, 60, 60, 59, 58, 58] | 2026-12-10T10:22:13
+oom 200: no result, ended during load         ballast 2784 MB, availMem at load  170, min availMem in ballast 171, pages done 0, availMem during pages [] | 2026-12-10T10:23:53
+oom 450: survived                             ballast 2528 MB, availMem at load  426, min availMem in ballast 429, pages done 300, availMem during pages [252, 250, 250, 249, 250, 250] | 2026-12-10T10:
+oom 400: survived                             ballast 2560 MB, availMem at load  392, min availMem in ballast 398, pages done 300, availMem during pages [222, 221, 221, 221, 220, 219] | 2026-12-10T10:
+oom 350: survived                             ballast 2624 MB, availMem at load  328, min availMem in ballast 328, pages done 300, availMem during pages [163, 162, 162, 161, 159, 159] | 2026-12-10T10:
+oom 300: survived                             ballast 2688 MB, availMem at load  267, min availMem in ballast 269, pages done 300, availMem during pages [95, 93, 92, 92, 91, 90] | 2026-12-10T10:28:50
+oom 250: survived                             ballast 2720 MB, availMem at load  230, min availMem in ballast 235, pages done 300, availMem during pages [63, 61, 58, 60, 60, 58] | 2026-12-10T10:30:21
+oom 200: no result, ended during load         ballast 2752 MB, availMem at load  196, min availMem in ballast 200, pages done 0, availMem during pages [] | 2026-12-10T10:31:45

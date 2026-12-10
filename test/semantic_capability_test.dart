@@ -62,9 +62,9 @@ void main() {
       'Semantic search needs Android 8 or later.',
     ),
     'iPhone with little memory free': (
-      like(iPhone, availableMemoryMb: 449),
+      like(iPhone, availableMemoryMb: 299),
       CapabilityProblem.availableMemory,
-      'Only 449 MB of memory is free; semantic search needs 450 MB. '
+      'Only 299 MB of memory is free; semantic search needs 300 MB. '
           'Close other apps and try again.',
     ),
     'Android with little memory free': (

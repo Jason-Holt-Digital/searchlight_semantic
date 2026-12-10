@@ -110,11 +110,13 @@ abstract final class SemanticCapability {
   /// device has been measured, so this follows the plan's 3 GB rule.
   static const minTotalMemoryMb = 2560;
 
-  /// iOS: from the SEM-4 iPhone sweep. Android: the lowest level with no
-  /// kill on the Nothing A142 in SEM-F. Desktop: the iPhone's 294 MB peak
-  /// plus a 150 MB margin, rounded up; not measured on desktop.
+  /// iOS: the iPhone 14 Pro survived a load and 300 pages with 230 MB or
+  /// more available (10 of 10) and was killed during the load at 170 and
+  /// 196 MB (2 of 2); 300 MB keeps about 70 MB over the lowest survivor.
+  /// Android: the lowest level with no kill on the Nothing A142. Desktop:
+  /// the iPhone's peak plus a 150 MB margin; not measured on desktop.
   static const minAvailableMemoryMb = {
-    DevicePlatform.iOS: 450,
+    DevicePlatform.iOS: 300,
     DevicePlatform.android: 600,
     DevicePlatform.macOS: 450,
     DevicePlatform.windows: 450,
