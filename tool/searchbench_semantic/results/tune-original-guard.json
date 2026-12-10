@@ -1,0 +1,990 @@
+{
+  "command": "tune",
+  "date": "2026-12-10T10:22:25.320149Z",
+  "runtime": "1.31.1+41d4d61",
+  "unjudged": [],
+  "text": {
+    "mrr": 0.5833333333333333,
+    "de": 0,
+    "es": 0
+  },
+  "winner": null,
+  "settings": [
+    {
+      "setting": "w0.5-p0-mnone",
+      "vectorWeight": 0.5,
+      "protectTop": 0,
+      "minMargin": null,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8070833333333333,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p0-m0.0",
+      "vectorWeight": 0.5,
+      "protectTop": 0,
+      "minMargin": 0.0,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7958333333333334,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p0-m0.01",
+      "vectorWeight": 0.5,
+      "protectTop": 0,
+      "minMargin": 0.01,
+      "question": {
+        "better": 8,
+        "same": 12,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 9,
+        "worse": 4
+      },
+      "mrr": 0.78125,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p0-m0.02",
+      "vectorWeight": 0.5,
+      "protectTop": 0,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p0-m0.03",
+      "vectorWeight": 0.5,
+      "protectTop": 0,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p1-mnone",
+      "vectorWeight": 0.5,
+      "protectTop": 1,
+      "minMargin": null,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8070833333333333,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p1-m0.0",
+      "vectorWeight": 0.5,
+      "protectTop": 1,
+      "minMargin": 0.0,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7958333333333334,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p1-m0.01",
+      "vectorWeight": 0.5,
+      "protectTop": 1,
+      "minMargin": 0.01,
+      "question": {
+        "better": 8,
+        "same": 12,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 9,
+        "worse": 4
+      },
+      "mrr": 0.78125,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p1-m0.02",
+      "vectorWeight": 0.5,
+      "protectTop": 1,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p1-m0.03",
+      "vectorWeight": 0.5,
+      "protectTop": 1,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p3-mnone",
+      "vectorWeight": 0.5,
+      "protectTop": 3,
+      "minMargin": null,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8070833333333333,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p3-m0.0",
+      "vectorWeight": 0.5,
+      "protectTop": 3,
+      "minMargin": 0.0,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7958333333333334,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p3-m0.01",
+      "vectorWeight": 0.5,
+      "protectTop": 3,
+      "minMargin": 0.01,
+      "question": {
+        "better": 8,
+        "same": 12,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 9,
+        "worse": 4
+      },
+      "mrr": 0.78125,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p3-m0.02",
+      "vectorWeight": 0.5,
+      "protectTop": 3,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p3-m0.03",
+      "vectorWeight": 0.5,
+      "protectTop": 3,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p5-mnone",
+      "vectorWeight": 0.5,
+      "protectTop": 5,
+      "minMargin": null,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8070833333333333,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p5-m0.0",
+      "vectorWeight": 0.5,
+      "protectTop": 5,
+      "minMargin": 0.0,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7958333333333334,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p5-m0.01",
+      "vectorWeight": 0.5,
+      "protectTop": 5,
+      "minMargin": 0.01,
+      "question": {
+        "better": 8,
+        "same": 12,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 9,
+        "worse": 4
+      },
+      "mrr": 0.78125,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p5-m0.02",
+      "vectorWeight": 0.5,
+      "protectTop": 5,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w0.5-p5-m0.03",
+      "vectorWeight": 0.5,
+      "protectTop": 5,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p0-mnone",
+      "vectorWeight": 1.0,
+      "protectTop": 0,
+      "minMargin": null,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.79875,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p0-m0.0",
+      "vectorWeight": 1.0,
+      "protectTop": 0,
+      "minMargin": 0.0,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.805,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p0-m0.01",
+      "vectorWeight": 1.0,
+      "protectTop": 0,
+      "minMargin": 0.01,
+      "question": {
+        "better": 9,
+        "same": 11,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p0-m0.02",
+      "vectorWeight": 1.0,
+      "protectTop": 0,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6758333333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p0-m0.03",
+      "vectorWeight": 1.0,
+      "protectTop": 0,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p1-mnone",
+      "vectorWeight": 1.0,
+      "protectTop": 1,
+      "minMargin": null,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.79875,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p1-m0.0",
+      "vectorWeight": 1.0,
+      "protectTop": 1,
+      "minMargin": 0.0,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.805,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p1-m0.01",
+      "vectorWeight": 1.0,
+      "protectTop": 1,
+      "minMargin": 0.01,
+      "question": {
+        "better": 9,
+        "same": 11,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.8,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p1-m0.02",
+      "vectorWeight": 1.0,
+      "protectTop": 1,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6758333333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p1-m0.03",
+      "vectorWeight": 1.0,
+      "protectTop": 1,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p3-mnone",
+      "vectorWeight": 1.0,
+      "protectTop": 3,
+      "minMargin": null,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7925,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p3-m0.0",
+      "vectorWeight": 1.0,
+      "protectTop": 3,
+      "minMargin": 0.0,
+      "question": {
+        "better": 11,
+        "same": 9,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.79875,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p3-m0.01",
+      "vectorWeight": 1.0,
+      "protectTop": 3,
+      "minMargin": 0.01,
+      "question": {
+        "better": 9,
+        "same": 11,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.79375,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p3-m0.02",
+      "vectorWeight": 1.0,
+      "protectTop": 3,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p3-m0.03",
+      "vectorWeight": 1.0,
+      "protectTop": 3,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p5-mnone",
+      "vectorWeight": 1.0,
+      "protectTop": 5,
+      "minMargin": null,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.78625,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p5-m0.0",
+      "vectorWeight": 1.0,
+      "protectTop": 5,
+      "minMargin": 0.0,
+      "question": {
+        "better": 10,
+        "same": 10,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7925,
+      "de": 8,
+      "es": 14,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "12-keywords",
+        "18-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p5-m0.01",
+      "vectorWeight": 1.0,
+      "protectTop": 5,
+      "minMargin": 0.01,
+      "question": {
+        "better": 8,
+        "same": 12,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 8,
+        "same": 8,
+        "worse": 4
+      },
+      "mrr": 0.7875,
+      "de": 7,
+      "es": 8,
+      "worseRows": [
+        "6-keywords",
+        "7-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p5-m0.02",
+      "vectorWeight": 1.0,
+      "protectTop": 5,
+      "minMargin": 0.02,
+      "question": {
+        "better": 3,
+        "same": 17,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 7,
+        "same": 10,
+        "worse": 3
+      },
+      "mrr": 0.6770833333333333,
+      "de": 2,
+      "es": 4,
+      "worseRows": [
+        "6-keywords",
+        "18-keywords",
+        "19-keywords"
+      ]
+    },
+    {
+      "setting": "w1.0-p5-m0.03",
+      "vectorWeight": 1.0,
+      "protectTop": 5,
+      "minMargin": 0.03,
+      "question": {
+        "better": 1,
+        "same": 19,
+        "worse": 0
+      },
+      "keywords": {
+        "better": 2,
+        "same": 16,
+        "worse": 2
+      },
+      "mrr": 0.6,
+      "de": 1,
+      "es": 1,
+      "worseRows": [
+        "6-keywords",
+        "19-keywords"
+      ]
+    }
+  ]
+}
