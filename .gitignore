@@ -1,0 +1,7 @@
+.dart_tool/
+.DS_Store
+.worktrees/
+pubspec.lock
+test/parity/.cache/
+*.e5tk
+ids.jsonl
