@@ -4,6 +4,7 @@
 # `tool/run_ios.sh DEVICE_UDID push`.
 # tool/run_ios.sh DEVICE_UDID OUT_DIR MODE [PARAMS...]
 # With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch.
+# MAX_WAIT (seconds, default 600) bounds the wait for a result.
 set -eu
 udid=$1
 app=com.jasonholtdigital.semfbenchtest
@@ -33,7 +34,7 @@ if [ -n "${KILL_AFTER:-}" ]; then
   exit 0
 fi
 i=0
-while [ "$(count)" -le "$before" ] && [ $i -lt 120 ]; do
+while [ "$(count)" -le "$before" ] && [ $i -lt $((${MAX_WAIT:-600} / 5)) ]; do
   sleep 5
   i=$((i + 1))
   if [ -z "$(pid)" ]; then

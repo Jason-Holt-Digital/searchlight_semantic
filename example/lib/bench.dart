@@ -8,6 +8,8 @@ import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/services.dart';
+import 'package:searchlight/searchlight.dart';
+import 'package:searchlight_pdf/searchlight_pdf.dart';
 import 'package:searchlight_semantic/searchlight_semantic.dart';
 import 'package:semf_bench/memory.dart';
 
@@ -40,6 +42,9 @@ Future<void> benchWorker(List<Object?> message) async {
       'tok' => await bench.tokenizer(json: params[0] == 'json'),
       'oom' => await bench.outOfMemory(int.parse(params[0])),
       'status' => bench.status(),
+      'index' => await bench.index(
+        params.isEmpty ? null : int.parse(params[0]),
+      ),
       _ => throw ArgumentError('unknown mode $mode'),
     };
     port.send(result);
@@ -342,6 +347,101 @@ final class Bench {
   static int _available(Map<Object?, Object?> m) {
     final am = m['activityManager'] as Map?;
     return (am?['availMemMb'] ?? m['availableMb'])! as int;
+  }
+
+  static const _device = MethodChannel('semf/device');
+
+  /// SEM-EX: adds a vector for each page of the `PdfPageIndex.disk` in
+  /// `<assets>/pages` to a new `VectorCollection` with `SemanticPageIndex`,
+  /// book by book, stopping after [limit] pages when given. Records each
+  /// page's embed time, the highest memory, and the device state after
+  /// every book; then times each of the 40 queries embedded and scanned
+  /// against the vectors written.
+  Future<Map<String, Object?>> index(int? limit) async {
+    final memory = <String, Object?>{'start': await _memory()};
+    final pdf = PdfPageIndex.disk('$_assets/pages');
+    final queries = _json('queries.json').cast<String>();
+    memory['pagesOpen'] = await _memory();
+    final out = Directory('$dir/vectors');
+    if (out.existsSync()) out.deleteSync(recursive: true);
+    final clock = Stopwatch()..start();
+    final worker = await EmbedWorker.start(_model);
+    try {
+      final vectors = VectorCollection.open(
+        out.path,
+        spec: SemanticPageIndex.spec(worker.runtime),
+      );
+      final pageMs = <double>[];
+      var highest = Memory.read();
+      Future<Float32List> embed(String text) async {
+        final w = Stopwatch()..start();
+        final v = await worker.passage(text);
+        pageMs.add(_ms(w));
+        final m = Memory.read();
+        if (m.peakMb > highest.peakMb) highest = m;
+        return v;
+      }
+
+      final indexer = SemanticPageIndex(vectors, embed);
+      final books = <Map<String, Object?>>[];
+      // Pages of each book count under the thermal state read when it ends.
+      final pageMsByThermal = <String, List<double>>{};
+      var left = limit ?? 1 << 30;
+      for (final book in pdf.bookIds) {
+        if (left <= 0) break;
+        final pages = pdf.pages(book).take(left).toList();
+        left -= pages.length;
+        final before = pageMs.length;
+        await indexer
+            .index(book, pages, (numbers) => pdf.readPages(book, numbers))
+            .drain<void>();
+        final state = await _device.invokeMethod<Map<Object?, Object?>>(
+          'state',
+        );
+        (pageMsByThermal['${state!['thermal']}'] ??= []).addAll(
+          pageMs.skip(before),
+        );
+        books.add({
+          'pages': pageMs.length - before,
+          'atS': clock.elapsedMilliseconds / 1000,
+          'state': state,
+        });
+        log(
+          'book ${books.length}: ${pageMs.length} pages, '
+          '${(clock.elapsedMilliseconds / 60000).toStringAsFixed(1)} min',
+        );
+      }
+      final indexMinutes = clock.elapsedMilliseconds / 60000;
+      memory['afterPages'] = await _memory();
+      memory['highestPeak'] = highest.toJson();
+      final searchMs = <double>[];
+      for (var round = 0; round < 3; round++) {
+        for (final q in queries) {
+          final w = Stopwatch()..start();
+          vectors.search(await worker.query(q));
+          searchMs.add(_ms(w));
+        }
+      }
+      return {
+        'mode': 'index',
+        'runtime': worker.runtime,
+        'pages': pageMs.length,
+        'vectors': vectors.groups.values.fold<int>(0, (n, g) => n + g.pages),
+        'indexMinutes': indexMinutes,
+        'pageMs': _pcts(pageMs),
+        'pageMsByThermal': {
+          for (final MapEntry(:key, :value) in pageMsByThermal.entries)
+            if (value.isNotEmpty)
+              key: {..._pcts(value), 'pages': value.length.toDouble()},
+        },
+        'queryAndScanMs': _pcts(searchMs),
+        'queriesTimed': searchMs.length,
+        'books': books,
+        'memory': memory,
+      };
+    } finally {
+      await worker.close();
+    }
   }
 
   /// The load guard's state and the end of the progress log, after a
