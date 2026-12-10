@@ -1,8 +1,8 @@
 #!/bin/sh
 # Runs one bench mode on an Android device or emulator and pulls the results.
 # The app reads and writes its internal files directory, which adb reaches
-# with run-as because the release build is debuggable. Push the assets once
-# with `tool/run_android.sh SERIAL push`.
+# with run-as because the release build is debuggable. Push the assets in
+# BENCH (default /tmp/sem4/bench) once with `tool/run_android.sh SERIAL push`.
 # tool/run_android.sh SERIAL OUT_DIR MODE [PARAMS...]
 # With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch (needs a
 # rooted emulator).
@@ -14,8 +14,8 @@ if [ "$2" = push ]; then
   tmp=/data/local/tmp/semf
   adb -s "$serial" shell mkdir -p $tmp
   as mkdir -p files/bench
-  for f in model_quantized.onnx tokenizer.bin tokenizer.json tokens.json texts.json srd-5.1.pdf; do
-    adb -s "$serial" push "/tmp/semf/bench/$f" $tmp/ >/dev/null
+  for f in model_quantized.onnx tokenizer.e5tk tokenizer.json pages.json queries.json tokens.json reference.json srd-5.1.pdf; do
+    adb -s "$serial" push "${BENCH:-/tmp/sem4/bench}/$f" $tmp/ >/dev/null
     as cp $tmp/$f files/bench/
   done
   adb -s "$serial" shell rm -r $tmp

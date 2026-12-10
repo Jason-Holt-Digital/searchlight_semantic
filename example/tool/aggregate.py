@@ -1,63 +1,70 @@
-"""Groups bench results by platform and ORT memory options; prints medians
-and ranges across runs.
+"""Summarizes SEM-4 bench results: medians and ranges across runs per
+platform and mode, and each run's phone state.
 
-    uv run --no-project --python 3.12 --with numpy python tool/aggregate.py \
-      REFERENCE_JSON RESULT_JSON...
+    python3 tool/aggregate.py RESULT_JSON...
 """
-import json, sys
+import json, statistics, sys
 from collections import defaultdict
-import numpy as np
 
-ref = np.array(json.load(open(sys.argv[1]))['vectors'])
 groups = defaultdict(list)
-for path in sys.argv[2:]:
+for path in sys.argv[1:]:
     r = json.load(open(path))
     w = r['worker']
     if 'error' in w:
-        print('ERROR', path, w['error']); continue
-    key = (r['platform'], w['mode'], w.get('format') or f"arena={int(w['arena'])} pattern={int(w['memPattern'])}") if w['mode'] in ('bench', 'tok') else None
-    if key: groups[key].append(r)
+        print('ERROR', path, w['error'])
+        continue
+    groups[(r['platform'], w['mode'], w.get('format', ''))].append(r)
+
 
 def stat(xs):
-    return f'{np.median(xs):.0f} [{min(xs):.0f}-{max(xs):.0f}]'
+    return f'{statistics.median(xs):.1f} [{min(xs):.1f}-{max(xs):.1f}]'
+
+
+def state(s):
+    return {k: s.get(k) for k in ('battery', 'charging', 'thermal', 'lowPower', 'availMemMb') if k in s}
+
 
 for key in sorted(groups):
     rs = groups[key]
-    print(f'== {key[0]} {key[1]} {key[2]}: {len(rs)} runs')
+    print(f'== {" ".join(key).strip()}: {len(rs)} runs')
+    ws = [r['worker'] for r in rs]
     if key[1] == 'bench':
-        ws = [r['worker'] for r in rs]
         m = [w['memory'] for w in ws]
-        base = [x['tokenizerLoaded']['currentMb'] for x in m]
+        base = [x['start']['currentMb'] for x in m]
         peak = [x['releasedAgain']['peakMb'] for x in m]
-        cos = np.concatenate([(np.array(w['vectors']) * ref[:len(w['vectors'])]).sum(1) for w in ws])
+        print('   runtime', sorted({w['runtime'] for w in ws}))
         print('   page p50 ms', stat([w['pageMs']['p50'] for w in ws]), '| p90', stat([w['pageMs']['p90'] for w in ws]),
-              '| query p50', f"{np.median([w['queryMs']['p50'] for w in ws]):.1f}")
-        print('   load ms', stat([w['loadMs'] for w in ws]), '| reload ms', stat([w['reloadMs'] for w in ws]),
-              '| first embed after reload', stat([w['firstEmbedAfterReloadMs'] for w in ws]))
-        print('   baseline (pdf+tokenizer) MB', stat(base), '| lifetime peak MB', stat(peak),
-              '| added peak MB', stat([p - b for p, b in zip(peak, base)]))
-        print('   model loaded +', stat([x['modelLoaded']['currentMb'] - b for x, b in zip(m, base)]),
-              '| highest during pages +', stat([x['highestCurrentDuringPagesMb'] - b for x, b in zip(m, base)]),
-              '| 2 s after release +', stat([x['released2s']['currentMb'] - b for x, b in zip(m, base)]),
-              '| after second release +', stat([x['releasedAgain']['currentMb'] - b for x, b in zip(m, base)]))
-        print(f'   cosine vs Python ORT 1.31.1: min {cos.min():.4f} mean {cos.mean():.4f} over {len(cos)} vectors')
+              '| gaps counted', [w['pageGapsCounted'] for w in ws])
+        print('   query during indexing p50 ms', stat([w['queryDuringIndexingMs']['p50'] for w in ws]),
+              '| max', stat([w['queryDuringIndexingMs']['max'] for w in ws]),
+              '| queries', [w['queriesDuringIndexing'] for w in ws])
+        print('   query idle p50 ms', stat([w['queryIdleMs']['p50'] for w in ws]))
+        print('   load ms', stat([w['loadMs'] for w in ws]), '| first embed', stat([w['firstEmbedMs'] for w in ws]),
+              '| reload', stat([w['reloadMs'] for w in ws]), '| first embed after reload', stat([w['firstEmbedAfterReloadMs'] for w in ws]))
+        print('   baseline MB', stat(base), '| added peak MB', stat([p - b for p, b in zip(peak, base)]),
+              '| model loaded +', stat([x['modelLoaded']['currentMb'] - b for x, b in zip(m, base)]),
+              '| highest during pages +', stat([x['highestCurrentDuringPagesMb'] - b for x, b in zip(m, base)]))
+        for s in ('released', 'released2s', 'released10s', 'released30s'):
+            print(f'   {s} +', stat([x[s]['currentMb'] - b for x, b in zip(m, base)]))
+        print('   cosine vs Python (KleidiAI off): min', f"{min(w['cosine']['min'] for w in ws):.6f}",
+              'mean', f"{statistics.mean(w['cosine']['mean'] for w in ws):.6f}", 'per run', [w['cosine']['count'] for w in ws])
         print('   ui max gap ms', stat([r['uiMaxGapMs'] for r in rs]), '| gaps > 50 ms', [r['uiGapsOver50ms'] for r in rs])
-        print('   start', rs[0]['stateStart'], '| end of last', rs[-1]['stateEnd'])
-    else:
-        ws = [r['worker'] for r in rs]
+    elif key[1] == 'tok':
         print('   load ms', stat([w['loadMs'] for w in ws]), '| memory added MB',
               stat([w['after']['currentMb'] - w['before']['currentMb'] for w in ws]))
         if 'encodeMs' in ws[0]:
-            print('   encode p50 ms', [round(w['encodeMs']['p50'], 2) for w in ws], 'p99', [round(w['encodeMs']['p99'], 2) for w in ws],
+            print('   encode p50 ms', stat([w['encodeMs']['p50'] for w in ws]), '| p99', stat([w['encodeMs']['p99'] for w in ws]),
                   '| exact HF matches', [f"{w['exactMatches']}/{w['texts']}" for w in ws])
-
-# Same pages, same ids: how far apart are the platforms' vectors?
-first = {}
-for (platform, mode, _), rs in sorted(groups.items()):
-    if mode == 'bench' and platform not in first:
-        first[platform] = np.array(rs[0]['worker']['vectors'])
-names = sorted(first)
-for i, a in enumerate(names):
-    for b in names[i + 1:]:
-        c = (first[a] * first[b]).sum(1)
-        print(f'cosine {a} vs {b}: min {c.min():.4f} mean {c.mean():.4f}')
+    elif key[1] == 'oom':
+        for r in sorted(rs, key=lambda r: -r['worker']['targetMb']):
+            w = r['worker']
+            mem = w['memory']
+            b = mem['beforeLoad']['currentMb']
+            before = mem['beforeLoad']
+            available = (before.get('activityManager') or {}).get('availMemMb', before.get('availableMb'))
+            print(f"   oom {w['targetMb']}: available at load {available}, "
+                  f"lowest during pages {mem['lowestAvailableDuringPagesMb']}, page p50 {w['pageMs']['p50']:.0f} ms, "
+                  f"release +{mem['released']['currentMb'] - b}/+{mem['released2s']['currentMb'] - b}/"
+                  f"+{mem['released10s']['currentMb'] - b}/+{mem['released30s']['currentMb'] - b} MB")
+    for r in rs:
+        print('   state', state(r['stateStart']), '->', state(r['stateEnd']))

@@ -7,3 +7,12 @@
 - `E5Tokenizer`: multilingual-e5-small's tokenizer in Dart, with the same
   ids as Hugging Face `tokenizers`, read from a compact file that
   `tool/tokenizer/compact.dart` writes from `tokenizer.json`.
+- `EmbedWorker`: multilingual-e5-small on a worker isolate through fonnx,
+  one text per ONNX call, queries before passages, mean pooling and L2
+  normalization; every failure comes back as an `EmbedException`.
+- `E5Model`: the pinned model and tokenizer files, with a size check for
+  every load and a hash check for after a download.
+- `SemanticCapability`: the architecture, OS and memory check that runs
+  before a download and before every load.
+- `SemanticLoadGuard`: a marker that turns semantic search off after a
+  load that killed the process.

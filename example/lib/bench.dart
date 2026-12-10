@@ -1,16 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/services.dart';
-import 'package:semf_bench/compact_tokenizer.dart';
-import 'package:semf_bench/e5_session.dart';
+import 'package:searchlight_semantic/searchlight_semantic.dart';
 import 'package:semf_bench/memory.dart';
 
-/// Entry point of the worker isolate started with `Isolate.spawn`.
+/// Entry point of the bench isolate started with `Isolate.spawn`.
 /// Message: [SendPort, RootIsolateToken, directory, mode, ...params]. Sends
 /// progress lines as strings and the result as one map.
 Future<void> benchWorker(List<Object?> message) async {
@@ -35,23 +36,22 @@ Future<void> benchWorker(List<Object?> message) async {
   final bench = Bench(dir, log);
   try {
     final result = switch (mode) {
-      'bench' => await bench.embed(
-        arena: params[0] == '1',
-        pattern: params[1] == '1',
-      ),
-      'tok' => bench.tokenizer(json: params[0] == 'json'),
+      'bench' => await bench.embed(),
+      'tok' => await bench.tokenizer(json: params[0] == 'json'),
       'oom' => await bench.outOfMemory(int.parse(params[0])),
-      'killtest' => await bench.killTest(),
       'status' => bench.status(),
       _ => throw ArgumentError('unknown mode $mode'),
     };
-    port.send({...result, 'runtime': E5Session.runtime()});
+    port.send(result);
   } on Object catch (e, s) {
     log('error $e');
     port.send({'error': '$e', 'stack': '$s'});
   }
 }
 
+/// SEM-4 device runs of the package's `EmbedWorker`, `E5Tokenizer` and
+/// `SemanticLoadGuard`. Assets live in `<dir>/bench`, written by
+/// `tool/prepare.py`; nothing is bundled.
 final class Bench {
   Bench(this.dir, this.log);
 
@@ -59,15 +59,12 @@ final class Bench {
   final void Function(String) log;
 
   String get _assets => '$dir/bench';
-  File get _marker => File('$dir/semf_loading.marker');
+  E5Model get _model => E5Model(_assets);
 
-  Map<String, Object?> _tokens() =>
-      jsonDecode(File('$_assets/tokens.json').readAsStringSync())
-          as Map<String, Object?>;
+  List<Object?> _json(String name) =>
+      jsonDecode(File('$_assets/$name').readAsStringSync()) as List<Object?>;
 
-  static List<List<int>> _ids(Object? list) => [
-    for (final ids in list! as List) (ids as List).cast<int>(),
-  ];
+  List<String> get _pages => _json('pages.json').cast<String>();
 
   static Map<String, double> _pcts(List<double> xs) {
     final s = [...xs]..sort();
@@ -77,105 +74,140 @@ final class Bench {
 
   static double _ms(Stopwatch w) => w.elapsedMicroseconds / 1000;
 
-  void _writeMarker() =>
-      _marker.writeAsStringSync(DateTime.now().toIso8601String(), flush: true);
-
-  /// SEM-F questions 1, 2, 5 and the release half of 6: one session with
-  /// the given memory options, 300 pages one per call, 40 queries, release
-  /// with samples 2, 10 and 30 s later, and a reload.
-  Future<Map<String, Object?>> embed({
-    required bool arena,
-    required bool pattern,
-  }) async {
-    final tokens = _tokens();
-    final pages = _ids(tokens['pages']);
-    final queries = _ids(tokens['queries']);
+  /// Loads the worker under the load guard, queues all pages at once and
+  /// sends a query every 3 s while they run, then 40 queries on an idle
+  /// worker, then closes it with memory samples 0, 2, 10 and 30 s later,
+  /// then reloads it once.
+  Future<Map<String, Object?>> embed() async {
+    final pages = _pages;
+    final queries = _json('queries.json').cast<String>();
     final memory = <String, Object?>{'start': await _memory()};
-    final tokenizer = CompactTokenizer.read(
-      File('$_assets/tokenizer.bin').readAsBytesSync(),
-    );
-    memory['tokenizerLoaded'] = await _memory();
-    _writeMarker();
+    final guard = SemanticLoadGuard(dir)..begin();
     var w = Stopwatch()..start();
-    final session = E5Session.load(
-      '$_assets/model_quantized.onnx',
-      arena: arena,
-      pattern: pattern,
-    );
+    final worker = await EmbedWorker.start(_model);
     final loadMs = _ms(w);
     memory['modelLoaded'] = await _memory();
-    log('loaded in ${loadMs.round()} ms');
-    session.embed(pages.first);
-    _marker.deleteSync();
-    final pageMs = <double>[];
-    final vectors = <List<double>>[];
+    log('loaded in ${loadMs.round()} ms, ${worker.runtime}');
+    w = Stopwatch()..start();
+    await worker.passage(pages.first);
+    final firstEmbedMs = _ms(w);
+    guard.succeeded();
+
+    // Page time is the gap between consecutive page completions; a gap
+    // that also served a query is left out.
+    final clock = Stopwatch()..start();
+    final vectors = List<Float32List?>.filled(pages.length, null);
+    final completions = <double>[];
     var highest = 0;
-    for (final ids in pages) {
-      w = Stopwatch()..start();
-      final v = session.embed(ids);
-      pageMs.add(_ms(w));
-      if (vectors.length < 50) vectors.add(v.toList());
-      final m = Memory.read();
-      if (m.currentMb > highest) highest = m.currentMb;
-      if (pageMs.length % 50 == 0) log('page ${pageMs.length}');
+    final all = Future.wait([
+      for (var i = 0; i < pages.length; i++)
+        worker.passage(pages[i]).then((v) {
+          vectors[i] = v;
+          completions.add(_ms(clock));
+          final m = Memory.read();
+          if (m.currentMb > highest) highest = m.currentMb;
+          if (completions.length % 50 == 0) log('page ${completions.length}');
+        }),
+    ]);
+    final duringMs = <double>[];
+    final queryDone = <double>[];
+    var q = 0;
+    var indexMs = 0.0;
+    unawaited(all.then((_) => indexMs = _ms(clock)));
+    while (completions.length < pages.length - 5) {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      if (completions.length == pages.length) break;
+      final t = Stopwatch()..start();
+      await worker.query(queries[q++ % queries.length]);
+      duringMs.add(_ms(t));
+      queryDone.add(_ms(clock));
     }
+    await all;
     memory['afterPages'] = await _memory();
     memory['highestCurrentDuringPagesMb'] = highest;
-    final queryMs = <double>[];
-    for (final ids in queries) {
-      w = Stopwatch()..start();
-      session.embed(ids);
-      queryMs.add(_ms(w));
+    final pageMs = <double>[];
+    for (var i = 1; i < completions.length; i++) {
+      final (a, b) = (completions[i - 1], completions[i]);
+      if (!queryDone.any((t) => t > a && t <= b)) pageMs.add(b - a);
     }
-    session.release();
+
+    final idleMs = <double>[];
+    for (final text in queries) {
+      final t = Stopwatch()..start();
+      await worker.query(text);
+      idleMs.add(_ms(t));
+    }
+    final cosine = _cosine(vectors.cast<Float32List>());
+    final runtime = worker.runtime;
+    await worker.close();
     memory.addAll(await _releaseSamples());
+
     w = Stopwatch()..start();
-    final again = E5Session.load(
-      '$_assets/model_quantized.onnx',
-      arena: arena,
-      pattern: pattern,
-    );
+    final again = await EmbedWorker.start(_model);
     final reloadMs = _ms(w);
     w = Stopwatch()..start();
-    again.embed(pages.first);
+    await again.passage(pages.first);
     final firstEmbedAfterReloadMs = _ms(w);
     memory['reloaded'] = await _memory();
-    again.release();
+    await again.close();
     memory['releasedAgain'] = await _memory();
     return {
       'mode': 'bench',
-      'arena': arena,
-      'memPattern': pattern,
-      'threads': 2,
-      'tokenizerPieces': tokenizer.length,
+      'runtime': runtime,
       'loadMs': loadMs,
+      'firstEmbedMs': firstEmbedMs,
       'reloadMs': reloadMs,
       'firstEmbedAfterReloadMs': firstEmbedAfterReloadMs,
-      'pages': pageMs.length,
-      'pageTokensP50': _pcts([
-        for (final p in pages) p.length.toDouble(),
-      ])['p50'],
+      'pages': pages.length,
+      'indexMs': indexMs,
       'pageMs': _pcts(pageMs),
-      'queryMs': _pcts(queryMs),
+      'pageGapsCounted': pageMs.length,
+      'queryDuringIndexingMs': _pcts(duringMs),
+      'queriesDuringIndexing': duringMs.length,
+      'queryIdleMs': _pcts(idleMs),
+      'cosine': cosine,
       'memory': memory,
-      'vectors': vectors,
     };
   }
 
-  /// SEM-F question 3: load time and memory of `tokenizer.json` parsed as
-  /// JSON against the compact file, plus the compact prototype's encode
-  /// speed and how often it already matches Hugging Face's ids.
-  Map<String, Object?> tokenizer({required bool json}) {
+  /// Cosine of each page vector against Python ONNX Runtime's vector of the
+  /// same page (`reference.json`, written with KleidiAI off to match phone
+  /// kernels).
+  Map<String, Object?> _cosine(List<Float32List> vectors) {
+    final ref =
+        (jsonDecode(File('$_assets/reference.json').readAsStringSync())
+                as Map)['vectors']
+            as List;
+    final cs = <double>[];
+    for (var i = 0; i < vectors.length; i++) {
+      final r = (ref[i] as List).cast<num>();
+      var dot = 0.0;
+      for (var d = 0; d < r.length; d++) {
+        dot += vectors[i][d] * r[d];
+      }
+      cs.add(dot);
+    }
+    return {
+      'min': cs.reduce(math.min),
+      'mean': cs.reduce((a, b) => a + b) / cs.length,
+      'count': cs.length,
+    };
+  }
+
+  /// Load time and memory of the compact tokenizer file against parsing
+  /// `tokenizer.json`; for the compact file, also encode time and whether
+  /// the ids equal Hugging Face's (`tokens.json`). Waits 5 s first: the
+  /// app's memory still moves by tens of MB just after launch.
+  Future<Map<String, Object?>> tokenizer({required bool json}) async {
+    await Future<void>.delayed(const Duration(seconds: 5));
     final before = Memory.read();
     final w = Stopwatch()..start();
-    Object? loaded;
-    if (json) {
-      loaded = jsonDecode(File('$_assets/tokenizer.json').readAsStringSync());
-    } else {
-      loaded = CompactTokenizer.read(
-        File('$_assets/tokenizer.bin').readAsBytesSync(),
-      );
-    }
+    final Object loaded = json
+        ? jsonDecode(File('$_assets/tokenizer.json').readAsStringSync())
+              as Object
+        : E5Tokenizer.read(
+            File('$_assets/${E5Model.tokenizerFile}').readAsBytesSync(),
+          );
     final loadMs = _ms(w);
     final after = Memory.read();
     final result = <String, Object?>{
@@ -185,42 +217,34 @@ final class Bench {
       'before': before.toJson(),
       'after': after.toJson(),
     };
-    if (loaded is CompactTokenizer) {
-      final texts = (jsonDecode(
-        File('$_assets/texts.json').readAsStringSync(),
-      ) as List).cast<String>();
-      final expected = _ids(_tokens()['pages']);
+    if (loaded is E5Tokenizer) {
+      final pages = _pages;
+      final expected = _json('tokens.json');
       final encodeMs = <double>[];
       var exact = 0;
-      for (var i = 0; i < texts.length; i++) {
+      for (var i = 0; i < pages.length; i++) {
         final t = Stopwatch()..start();
-        final ids = loaded.encode(texts[i]);
+        final ids = loaded.encode('passage: ${pages[i]}');
         encodeMs.add(_ms(t));
-        if (_same(ids, expected[i])) exact++;
+        final want = (expected[i]! as List).cast<int>();
+        if (ids.length == want.length &&
+            Iterable.generate(ids.length).every((j) => ids[j] == want[j])) {
+          exact++;
+        }
       }
-      result['encodeMs'] = _pcts(encodeMs);
-      result['exactMatches'] = exact;
-      result['texts'] = texts.length;
-    } else {
-      result['entries'] = (loaded! as Map).length;
+      result
+        ..['encodeMs'] = _pcts(encodeMs)
+        ..['exactMatches'] = exact
+        ..['texts'] = pages.length;
     }
     return result;
   }
 
-  static bool _same(List<int> a, List<int> b) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
-  }
-
-  /// SEM-F question 6: fill memory with incompressible ballast until the OS
-  /// reports at most [targetMb] available (ActivityManager's availMem on
-  /// Android, `os_proc_available_memory` on iOS), then load the model with
-  /// the recommended options (arena on, memory pattern off), embed every
-  /// page under the marker, release, and sample memory 2, 10 and 30 s later
-  /// with the ballast still held.
+  /// Fills memory with incompressible ballast until the OS reports at most
+  /// [targetMb] available (ActivityManager's availMem on Android,
+  /// `os_proc_available_memory` on iOS), then loads the worker under the
+  /// load guard, embeds every page, closes it, and samples memory 2, 10 and
+  /// 30 s later with the ballast still held.
   Future<Map<String, Object?>> outOfMemory(int targetMb) async {
     const chunk = 32 << 20;
     final ballast = <Pointer<Uint64>>[];
@@ -248,43 +272,44 @@ final class Bench {
       ballast.add(p);
     }
     try {
-      final pages = _ids(_tokens()['pages']);
+      final pages = _pages;
       final memory = <String, Object?>{'beforeLoad': await _memory()};
-      _writeMarker();
+      // A sweep kills the app on purpose, so a marker left by the run
+      // before is recorded and cleared instead of blocking this load.
+      final previous = SemanticLoadGuard(dir).state;
+      if (previous != LoadGuardState.clear) {
+        File('$dir/${SemanticLoadGuard.markerName}').deleteSync();
+      }
+      final guard = SemanticLoadGuard(dir)..begin();
       log(
         'loading with ${_available(memory['beforeLoad']! as Map)} MB available',
       );
-      final session = E5Session.load(
-        '$_assets/model_quantized.onnx',
-        arena: true,
-        pattern: false,
-      );
+      final worker = await EmbedWorker.start(_model);
       memory['modelLoaded'] = await _memory();
       log('loaded ${jsonEncode(memory['modelLoaded'])}');
       final pageMs = <double>[];
       int? lowest;
-      for (final ids in pages) {
+      for (final text in pages) {
         final w = Stopwatch()..start();
-        session.embed(ids);
+        await worker.passage(text);
         pageMs.add(_ms(w));
+        if (pageMs.length == 1) guard.succeeded();
         if (pageMs.length % 50 == 0 || pageMs.length == pages.length) {
           final m = await _memory();
           lowest = math.min(lowest ?? _available(m), _available(m));
           log('page ${pageMs.length} ${jsonEncode(m)}');
         }
       }
-      _marker.deleteSync();
       memory
         ..['afterPages'] = await _memory()
         ..['lowestAvailableDuringPagesMb'] = lowest;
-      session.release();
+      await worker.close();
       memory.addAll(await _releaseSamples());
       log('oom outcome survived');
       return {
         'mode': 'oom',
         'targetMb': targetMb,
-        'arena': true,
-        'memPattern': false,
+        'guardAtStart': previous.name,
         'outcome': 'survived',
         'pages': pageMs.length,
         'pageMs': _pcts(pageMs),
@@ -319,38 +344,18 @@ final class Bench {
     return (am?['availMemMb'] ?? m['availableMb'])! as int;
   }
 
-  /// Loads and releases the model in a loop under the marker, for an
-  /// external `kill -9`. Stops by itself after two minutes.
-  Future<Map<String, Object?>> killTest() async {
-    final tokens = _ids(_tokens()['pages']);
-    _writeMarker();
-    final end = DateTime.now().add(const Duration(minutes: 2));
-    var loads = 0;
-    while (DateTime.now().isBefore(end)) {
-      log('killtest load ${loads + 1}');
-      E5Session.load(
-          '$_assets/model_quantized.onnx',
-          arena: true,
-          pattern: true,
-        )
-        ..embed(tokens.first)
-        ..release();
-      loads++;
-      await Future<void>.delayed(Duration.zero);
-    }
-    return {'mode': 'killtest', 'loads': loads, 'killed': false};
-  }
-
-  /// Reports the marker and the end of the progress log after a relaunch.
+  /// The load guard's state and the end of the progress log, after a
+  /// relaunch.
   Map<String, Object?> status() {
     final progress = File('$dir/progress.log');
     final lines = progress.existsSync()
         ? progress.readAsLinesSync()
         : const <String>[];
+    final guard = SemanticLoadGuard(dir);
     return {
       'mode': 'status',
-      'markerPresent': _marker.existsSync(),
-      'marker': _marker.existsSync() ? _marker.readAsStringSync() : null,
+      'guard': guard.state.name,
+      'unfinishedLoads': guard.unfinishedLoads,
       'progressTail': lines
           .skip(lines.length > 40 ? lines.length - 40 : 0)
           .toList(),

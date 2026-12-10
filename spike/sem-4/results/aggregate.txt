@@ -1,0 +1,58 @@
+== android bench: 5 runs
+   runtime ['1.31.1+41d4d61f1']
+   page p50 ms 225.5 [223.7-226.3] | p90 241.0 [239.3-243.0] | gaps counted [282, 282, 282, 282, 282]
+   query during indexing p50 ms 96.2 [87.0-144.8] | max 237.3 [208.1-247.2] | queries [18, 18, 18, 18, 18]
+   query idle p50 ms 5.2 [4.9-5.3]
+   load ms 356.5 [317.0-427.4] | first embed 209.1 [207.1-222.4] | reload 373.0 [355.0-418.4] | first embed after reload 215.0 [212.4-219.3]
+   baseline MB 265.0 [264.0-270.0] | added peak MB 244.0 [242.0-245.0] | model loaded + 156.0 [153.0-160.0] | highest during pages + 206.0 [205.0-212.0]
+   released + 56.0 [54.0-61.0]
+   released2s + 55.0 [53.0-61.0]
+   released10s + 53.0 [49.0-55.0]
+   released30s + 53.0 [49.0-55.0]
+   cosine vs Python (KleidiAI off): min 1.000000 mean 1.000000 per run [300, 300, 300, 300, 300]
+   ui max gap ms 26.8 [23.3-27.8] | gaps > 50 ms [0, 0, 0, 0, 0]
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3817} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3910}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3901} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3908}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3860} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3954}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3911} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3906}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3847} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3870}
+== android tok compact: 3 runs
+   load ms 22.2 [22.2-22.5] | memory added MB 11.0 [11.0-11.0]
+   encode p50 ms 1.0 [1.0-1.0] | p99 2.8 [2.8-3.0] | exact HF matches ['300/300', '300/300', '300/300']
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3868} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3843}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3796} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3837}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3784} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3816}
+== android tok json: 3 runs
+   load ms 504.7 [447.7-550.0] | memory added MB 100.0 [96.0-103.0]
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3724} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3650}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3775} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3691}
+   state {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3845} -> {'battery': 100, 'charging': True, 'thermal': 1, 'lowPower': False, 'availMemMb': 3758}
+== ios bench: 5 runs
+   runtime ['1.31.1+6af1a93']
+   page p50 ms 90.8 [89.9-93.6] | p90 97.0 [95.9-100.8] | gaps counted [292, 292, 292, 292, 292]
+   query during indexing p50 ms 48.4 [27.1-78.7] | max 80.2 [64.5-87.9] | queries [8, 8, 8, 8, 8]
+   query idle p50 ms 2.5 [2.4-2.5]
+   load ms 159.1 [115.6-224.2] | first embed 86.3 [83.0-94.5] | reload 157.8 [133.8-181.9] | first embed after reload 81.4 [80.1-83.1]
+   baseline MB 128.0 [128.0-129.0] | added peak MB 311.0 [310.0-312.0] | model loaded + 272.0 [271.0-272.0] | highest during pages + 311.0 [310.0-311.0]
+   released + 183.0 [175.0-185.0]
+   released2s + 183.0 [82.0-185.0]
+   released10s + 44.0 [29.0-183.0]
+   released30s + 29.0 [26.0-83.0]
+   cosine vs Python (KleidiAI off): min 1.000000 mean 1.000000 per run [300, 300, 300, 300, 300]
+   ui max gap ms 21.6 [18.1-34.2] | gaps > 50 ms [0, 0, 0, 0, 0]
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+== ios tok compact: 3 runs
+   load ms 14.5 [13.5-22.5] | memory added MB 10.0 [6.0-10.0]
+   encode p50 ms 0.4 [0.4-0.4] | p99 2.3 [1.8-2.4] | exact HF matches ['300/300', '300/300', '300/300']
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+== ios tok json: 3 runs
+   load ms 170.4 [157.6-176.1] | memory added MB 140.0 [138.0-142.0]
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}
+   state {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False} -> {'battery': 1.0, 'charging': True, 'thermal': 'nominal', 'lowPower': False}

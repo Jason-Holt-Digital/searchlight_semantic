@@ -6,7 +6,7 @@
     <application
         android:debuggable="true"
         tools:ignore="HardcodedDebugMode"
-        android:label="SEM-F Bench Test"
+        android:label="SEM-4 Bench Test"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -39,7 +39,7 @@ class _BenchPageState extends State<BenchPage> {
   Future<void> _run() async {
     final args = (await _device.invokeListMethod<String>('args'))!;
     final dir = (await _device.invokeMethod<String>('dir'))!;
-    final command = args.isEmpty ? ['bench', '1', '1'] : args;
+    final command = args.isEmpty ? ['bench'] : args;
     try {
       await _bench(dir, command);
     } on Object catch (e) {
@@ -137,7 +137,7 @@ class _BenchPageState extends State<BenchPage> {
         style: const TextStyle(color: Color(0xFF000000), fontSize: 12),
         child: ListView(
           children: [
-            const Text('SEM-F Bench Test', style: TextStyle(fontSize: 18)),
+            const Text('SEM-4 Bench Test', style: TextStyle(fontSize: 18)),
             for (final l in _log) Text(l),
           ],
         ),

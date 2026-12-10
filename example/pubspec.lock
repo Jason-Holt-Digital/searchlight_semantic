@@ -150,7 +150,7 @@ packages:
     source: sdk
     version: "0.0.0"
   fonnx:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: fonnx
       sha256: "1472cf7e0682f0e350037b68da44bd189e67a74a32c65a1a3da8fc748e3d33b5"
@@ -525,6 +525,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.2.0"
+  searchlight_semantic:
+    dependency: "direct main"
+    description:
+      path: ".."
+      relative: true
+    source: path
+    version: "0.1.0"
   sky_engine:
     dependency: transitive
     description: flutter
