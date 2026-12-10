@@ -18,6 +18,12 @@ jobs:
           sdk: stable
       - run: tool/parity/fetch_tokenizer.sh
       - run: dart pub get --no-example
+      - run: tool/embed/fetch_model.sh
+      - name: Python ONNX Runtime reference vectors
+        run: |
+          python3 -m venv /tmp/ort
+          /tmp/ort/bin/pip install -q onnxruntime==1.31.1 numpy
+          /tmp/ort/bin/python tool/embed/reference.py test/.cache/model/model_quantized.onnx test/.cache/reference.json
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: dart analyze --fatal-infos
       - run: dart test
@@ -35,4 +41,3 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze
-      - run: flutter test

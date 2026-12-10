@@ -1,5 +1,5 @@
 name: semf_bench
-description: SEM-F feasibility bench for multilingual-e5-small through fonnx. Not product code.
+description: SEM-F and SEM-4 device bench for multilingual-e5-small. Not product code.
 publish_to: none
 version: 1.0.0+1
 
@@ -10,8 +10,9 @@ dependencies:
   ffi: ^2.2.0
   flutter:
     sdk: flutter
-  fonnx: ^1.4.0
   pdfrx: ^3.1.0
+  searchlight_semantic:
+    path: ..
 
 dev_dependencies:
   flutter_lints: ^6.0.0

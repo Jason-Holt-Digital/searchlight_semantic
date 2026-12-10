@@ -20,6 +20,44 @@ tool/parity/fetch_tokenizer.sh   # pinned tokenizer.json into test/parity/.cache
 dart run tool/tokenizer/compact.dart test/parity/.cache/tokenizer.json tokenizer.e5tk
 ```
 
+## Loading the model safely
+
+The model is two files in one directory, pinned by `E5Model`: the int8 ONNX export (118,308,185 bytes) and the compact tokenizer file (7,916,095 bytes). Check their hashes once after a download; a load checks only their sizes.
+
+```dart
+const model = E5Model('/path/to/model');
+final ok = await model.verifyHashes(); // once, after download
+
+final capability = SemanticCapability.check(facts); // before download and before every load
+if (!capability.isSupported) return showReason(capability.reason!);
+
+final guard = SemanticLoadGuard(supportDirectory);
+if (guard.state != LoadGuardState.clear) return; // a load died; ask before retrying
+guard.begin();
+try {
+  final worker = await EmbedWorker.start(model);
+  final vector = await worker.query('how far can a character jump');
+  guard.succeeded();
+} on EmbedException catch (e) {
+  // e.failure says why; text search keeps working.
+}
+```
+
+- `SemanticCapability.check` takes `DeviceFacts` the app reads natively (architecture, OS version, total and available memory, Android's `lowMemory`) and returns a reason the reader can see.
+- `SemanticLoadGuard` keeps a marker file from `begin` until the first successful embed. A marker found at start means the process died during a load; two in a row block further loads.
+- `EmbedWorker` runs one ONNX Runtime session on its own isolate (CPU provider, 2 threads, memory arena on, memory pattern off). Each call embeds one text; a waiting query runs before any waiting passage. Every failure, including the isolate dying, completes the call with an `EmbedException`. `runtime` names the ONNX Runtime version and build commit, which vectors must share to be compared.
+
+Tests for the worker need the model files and Python reference vectors:
+
+```bash
+tool/parity/fetch_tokenizer.sh
+tool/embed/fetch_model.sh        # test/.cache/model
+uv run --no-project --python 3.12 --with onnxruntime==1.31.1 --with numpy \
+  python tool/embed/reference.py test/.cache/model/model_quantized.onnx test/.cache/reference.json
+dart test
+```
+
+On an Apple silicon Mac with SME, compare Mac against Mac as above; to compare phone vectors, add `mlas.disable_kleidiai=1` to the reference command.
 ## Parity
 
 `test/parity/fixtures.json.gz` holds 14,651 texts with the ids `tokenizers` 0.22.1 gives them with each prefix: every page and paragraph of the public corpus, the Universal Declaration of Human Rights in 54 languages, the evaluation questions, edge cases, and a 7,265-token text. Sources and licenses: [`test/parity/ATTRIBUTION.md`](test/parity/ATTRIBUTION.md).
@@ -45,5 +83,6 @@ rm ids.jsonl
 
 - `lib/`: the package.
 - `tool/tokenizer/`, `tool/parity/`: the compact file writer and the parity tools; `tool/parity/results/` holds measured runs.
-- `example/`: the SEM-F bench app (iOS, Android, macOS) and its tools. Not product code.
-- `spike/sem-f/`: SEM-F results.
+- `tool/embed/`: the model download and the Python reference vectors for the worker tests.
+- `example/`: the device bench app (iOS, Android, macOS) and its tools. Not product code.
+- `spike/sem-f/`: SEM-F results. `spike/sem-4/`: SEM-4 device results.

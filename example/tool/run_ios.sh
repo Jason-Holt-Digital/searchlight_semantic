@@ -1,12 +1,19 @@
 #!/bin/sh
-# Runs one bench mode on an iPhone and copies the results back.
+# Runs one bench mode on an iPhone and copies the results back. Copy the
+# assets in BENCH (default /tmp/sem4/bench) once with
+# `tool/run_ios.sh DEVICE_UDID push`.
 # tool/run_ios.sh DEVICE_UDID OUT_DIR MODE [PARAMS...]
 # With KILL_AFTER=N, sends SIGKILL to the app N seconds after launch.
 set -eu
 udid=$1
+app=com.jasonholtdigital.semfbenchtest
+if [ "$2" = push ]; then
+  xcrun devicectl device copy to --device "$udid" --domain-type appDataContainer \
+    --domain-identifier $app --source "${BENCH:-/tmp/sem4/bench}" --destination Documents/bench >/dev/null
+  exit 0
+fi
 out=$2
 shift 2
-app=com.jasonholtdigital.semfbenchtest
 json=$(mktemp)
 xcrun devicectl device info apps --device "$udid" --bundle-id $app --json-output "$json" >/dev/null
 path=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['result']['apps'][0]['url'][7:])" "$json")

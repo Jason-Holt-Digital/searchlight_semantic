@@ -100,7 +100,7 @@ iPhone: 5 or 6 runs per setting, interleaved, on the charger at 100% battery; th
 
 ## Rerun
 
-From `example/`, with the corpus in `CORPUS` and the model in `/tmp/semf/models`:
+These commands need the SEM-F code at commit `a1aa82c`; SEM-4 replaced the bench's prototype session and tokenizer with the package. From `example/`, with the corpus in `CORPUS` and the model in `/tmp/semf/models`:
 
 	dart run tool/sample_pages.dart CORPUS /tmp/semf/pages.jsonl
 	dart run tool/compact_tokenizer.dart /tmp/semf/models/tokenizer.json /tmp/semf/bench/tokenizer.bin

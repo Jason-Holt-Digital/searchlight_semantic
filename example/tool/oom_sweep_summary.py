@@ -27,7 +27,7 @@ for r in runs:
     error = next((l for l in lines if re.match(r'\S+ error ', l)), None)
     done = any('page 300 ' in l for l in pages)
     phase = 'release samples' if done else 'pages' if loaded else 'load' if load else 'ballast'
-    avail = [int(json.loads(l.split(' ', 3)[3])['activityManager']['availMemMb']) for l in pages]
+    avail = [(lambda m: (m['activityManager'] or {}).get('availMemMb', m['availableMb']))(json.loads(l.split(' ', 3)[3])) for l in pages]
     at_load = load.split('loading with ')[1].split(' ')[0] if load else '-'
     outcome = 'survived' if survived else f'ERROR during {phase}' if error else f'no result, ended during {phase}'
     print(f"oom {level:>3}: {outcome:<36} "

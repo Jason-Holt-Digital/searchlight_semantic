@@ -14,7 +14,7 @@ class MainFlutterWindow: NSWindow {
       case "args":
         result(Array(ProcessInfo.processInfo.arguments.dropFirst().filter { !$0.hasPrefix("-") }))
       case "dir":
-        result("/tmp/semf")
+        result("/tmp/sem4")
       case "keepAwake":
         result(nil)
       case "state":
