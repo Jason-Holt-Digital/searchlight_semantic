@@ -15,6 +15,8 @@ import 'e5_tokenizer.dart';
 
 /// multilingual-e5-small on its own isolate, with one ONNX Runtime session
 /// on the CPU provider, the memory arena on and the memory pattern off.
+/// ONNX Runtime's threads sleep while they wait for work instead of
+/// spinning, unless [start] is told to spin.
 ///
 /// Each call embeds one text in one ONNX call and returns its mean-pooled,
 /// L2-normalized vector. Only one call runs at a time; a waiting [query] runs
@@ -27,13 +29,18 @@ final class EmbedWorker {
   EmbedWorker._(this._responses);
 
   /// Loads [model] on a new isolate with [threads] intra-op threads.
+  /// [spinning] lets ONNX Runtime's threads busy-wait for work, which ONNX
+  /// Runtime documents as costing CPU time and power.
   ///
   /// Checks the file sizes first, not the hashes (see
   /// [E5Model.verifyHashes]). Completes with an [EmbedException] when a file
   /// is missing or has the wrong size, when ONNX Runtime or the tokenizer
   /// reports an error, or when the isolate exits during the load.
-  static Future<EmbedWorker> start(E5Model model, {int threads = 2}) =>
-      startEmbedWorker(model, threads: threads);
+  static Future<EmbedWorker> start(
+    E5Model model, {
+    int threads = 2,
+    bool spinning = false,
+  }) => startEmbedWorker(model, threads: threads, spinning: spinning);
 
   final ReceivePort _responses;
   final _ready = Completer<EmbedWorker>();
@@ -148,6 +155,7 @@ final class EmbedWorker {
 Future<EmbedWorker> startEmbedWorker(
   E5Model model, {
   int threads = 2,
+  bool spinning = false,
   void Function(Isolate isolate)? onSpawn,
 }) async {
   model.checkSizes();
@@ -159,7 +167,13 @@ Future<EmbedWorker> startEmbedWorker(
   try {
     final isolate = await Isolate.spawn(
       _workerMain,
-      (responses.sendPort, model.modelPath, model.tokenizerPath, threads),
+      (
+        responses.sendPort,
+        model.modelPath,
+        model.tokenizerPath,
+        threads,
+        spinning,
+      ),
       onExit: responses.sendPort,
       onError: responses.sendPort,
       debugName: 'embed-worker',
@@ -193,13 +207,13 @@ final class _Failed {
   final String message;
 }
 
-Future<void> _workerMain((SendPort, String, String, int) args) async {
-  final (responses, modelPath, tokenizerPath, threads) = args;
+Future<void> _workerMain((SendPort, String, String, int, bool) args) async {
+  final (responses, modelPath, tokenizerPath, threads, spinning) = args;
   (E5Tokenizer, _Session) loaded;
   try {
     loaded = (
       E5Tokenizer.read(File(tokenizerPath).readAsBytesSync()),
-      _Session.load(modelPath, threads),
+      _Session.load(modelPath, threads, spinning: spinning),
     );
   } on Object catch (e) {
     responses.send(_Failed(EmbedFailure.runtime, '$e'));
@@ -228,7 +242,11 @@ typedef _OptionsFn = Pointer<OrtStatus> Function(Pointer<OrtSessionOptions>);
 final class _Session {
   _Session._(this._api, this._env, this._session);
 
-  factory _Session.load(String modelPath, int threads) {
+  factory _Session.load(
+    String modelPath,
+    int threads, {
+    required bool spinning,
+  }) {
     final api = OrtGetApiBase().ref.GetApi
         .asFunction<Pointer<OrtApi> Function(int)>()(ORT_API_VERSION)
         .ref;
@@ -243,6 +261,13 @@ final class _Session {
       _check(api, api.setInterOpNumThreads(o, 1));
       _check(api, api.EnableCpuMemArena.asFunction<_OptionsFn>()(o));
       _check(api, api.DisableMemPattern.asFunction<_OptionsFn>()(o));
+      for (final pool in ['intra', 'inter']) {
+        api.addSessionConfigEntry(
+          o,
+          key: 'session.${pool}_op.allow_spinning',
+          value: spinning ? '1' : '0',
+        );
+      }
       _check(
         api,
         api.createSession(

@@ -20,3 +20,10 @@
   `VectorCollection`, one book at a time in 32-page batches that resume
   after a crash or cancel, with `pause` and `resume` after the current page.
   `SemanticPageIndex.spec` is the `VectorSpec` for this model and runtime.
+- `IndexingPacer`: pauses indexing at thermal state fair (Android
+  moderate), in Low Power Mode or battery saver, and on a low battery that
+  is not charging; after heat it resumes only after 2 minutes at nominal.
+- `IndexingQueue`: indexes the open book, then its Set, then recent books,
+  with `bump` to move a group to the front.
+- `EmbedWorker.start` turns ONNX Runtime's spin-waiting off by default;
+  `spinning: true` turns it back on.

@@ -39,6 +39,9 @@ class MainActivity : FlutterActivity() {
                     val info = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
                     val state = mutableMapOf<String, Any>(
                         "battery" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY),
+                        "chargeCounterUah" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER),
+                        "energyCounterNwh" to battery.getLongProperty(BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER),
+                        "currentNowUa" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW),
                         "charging" to battery.isCharging,
                         "lowPower" to power.isPowerSaveMode,
                         "totalMemMb" to (info.totalMem shr 20),
