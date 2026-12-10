@@ -73,8 +73,8 @@ enum PauseReason {
 ///
 /// Indexing pauses at [ThermalState.fair] (Android moderate) or above, in
 /// power saving, and on a low battery that is not charging. After heat it
-/// resumes only once every reading for [coolDown] has been
-/// [ThermalState.nominal]. Pass each pause to `SemanticPageIndex.pause`,
+/// resumes only once the device has read [ThermalState.nominal] for
+/// [coolDown], counted from the first nominal reading. Pass each pause to `SemanticPageIndex.pause`,
 /// which holds after the page being embedded:
 ///
 /// ```dart
@@ -99,7 +99,8 @@ final class IndexingPacer {
   final double lowBattery;
 
   final DateTime Function() _clock;
-  DateTime? _lastWarm;
+  bool _cooling = false;
+  DateTime? _nominalSince;
   PauseReason? _pausedFor;
 
   /// Why the last [update] paused, or null if it let indexing run.
@@ -109,9 +110,14 @@ final class IndexingPacer {
   /// if it should run.
   PauseReason? update(DeviceConditions conditions) {
     final now = _clock();
-    if (conditions.thermal != ThermalState.nominal) _lastWarm = now;
-    final warm = _lastWarm;
-    return _pausedFor = warm != null && now.difference(warm) < coolDown
+    if (conditions.thermal != ThermalState.nominal) {
+      _cooling = true;
+      _nominalSince = null;
+    } else if (_cooling) {
+      _nominalSince ??= now;
+      _cooling = now.difference(_nominalSince!) < coolDown;
+    }
+    return _pausedFor = _cooling
         ? PauseReason.heat
         : conditions.powerSaving
         ? PauseReason.powerSaving

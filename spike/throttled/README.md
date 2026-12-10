@@ -4,7 +4,7 @@ These runs replace SEM-EX's continuous-run iPhone page gate with measurements of
 
 | Device | State |
 | --- | --- |
-| Nothing A142 (Android 16, 7.4 GB) | On the charger at 100% for every run. Battery 23.0 °C and thermal status 1 (light) at the start; 29.0 °C and status 1 at the end. Each mode waits for status light or below before each timed run. |
+| Nothing A142 (Android 16, 7.4 GB) | On the charger at 100% for every run. Battery 23.0 °C and thermal status 1 (light) at the start; 28.0 °C and status 1 at the end, with the thermal override reset. Each mode waits for status light or below before each timed run. |
 | iPhone 14 Pro (Holtnet) | `NOT_RUN`. The phone was locked and was then withdrawn until later; the test app was installed, never ran a mode, and was uninstalled. |
 
 ## Results (Nothing A142)
@@ -13,12 +13,14 @@ These runs replace SEM-EX's continuous-run iPhone page gate with measurements of
 | --- | --- | --- |
 | Time to index one opened book: `mythic-magazine-066`, 46 pages (the library's mean is 46.4), from starting the worker to complete vectors, starting cool | 20 s or less | **9.3 s** median of 5 (range 8.9 to 9.6 s), including 0.33 s to load the worker: pass |
 | Throttled run from cool, 40 min, `IndexingPacer` read every 10 s | Never past moderate (status 2) | **Pass.** Peak status 1 (light) on its own. 9,159 pages, 13,734 pages per hour (14,780 per hour while running) |
-| Pause and resume | Pauses at moderate, resumes only after 2 minutes at light or below, holds within one page | **Pass**, with moderate injected by `cmd thermalservice override-status 2` from 13:11:09 to 13:12:09 UTC (minute 12.2 to 13.2): 1 pause of 2.8 min for heat, resumed at the first 10 s reading after 2 minutes of light; 1 page finished after the pause call |
+| Pause and resume | Pauses at moderate, resumes only after 2 minutes at light or below, holds within one page | **Pass** in a separate 6-minute run with the corrected pacer (`paced-6-…json`): moderate injected by `cmd thermalservice override-status 2` from 14:02:56 to 14:03:56 UTC; paused at the first moderate reading, first light reading 140.7 s, resumed at 270.7 s (130 s later, the 2 minutes plus one 10 s reading interval); 1 page finished after the pause call. The 40-minute run used the first version of the pacer, which counted the 2 minutes from the last warm reading: it paused once for 2.8 minutes and resumed 110 s after the first light reading, which fails this gate and led to the fix |
 | Pages per running minute over the run | — | 229 to 255 per 5-minute window, with no downward trend, so heat did not slow the CPU |
 | Query embed plus vector scan while indexing (one every 15 s) | — | p50 150.6, p90 263.6, max 314.6 ms over 148 queries; a query waits for the page being embedded (about 250 ms here) |
 | Longest UI isolate gap (16 ms timer) | — | 52.1 ms over the 40 min |
-| Added peak memory (`VmHWM` over the start) | 270 MB | **257 MB**: pass |
+| Added peak memory (`VmHWM` over the reading when the mode started) | 270 MB | **257 MB** in the 40-minute run, **275 MB** in the 6-minute run: fails in one of two. The peak itself was 475 and 477 MB; the start readings differed (218 and 202 MB) |
 | Battery cost per 1,000 pages (`BATTERY_PROPERTY_CHARGE_COUNTER`) | — | `NOT_RUN`. The phone could not be unplugged from here; on the charger at 100% the counter read 4,998,000 µAh before and after. `ENERGY_COUNTER` is not supported on this phone |
+
+Pages are pages embedded. When the deadline stops a run, the batch in progress (at most 31 pages) is not committed, so at most that many fewer pages are kept in the index.
 
 The whole-library page p50 (294.3 ms) is higher than the 300-page runs below (244 ms) because the library mixes short and full pages: the mean wall time per page over the run is 244 ms (about 246 pages per running minute), while the median page is a full 512-token page.
 
@@ -40,9 +42,10 @@ The whole-library page p50 (294.3 ms) is higher than the 300-page runs below (24
 
 Run in one session on Holtnet, from cold, with the same modes: `threads 300 5`, `openbook mythic-magazine-066 5 2`, `paced 40 2 mythic-magazine-066` (iOS pauses at `fair`; pass if it never passes fair), and battery cost per 1,000 pages unplugged (`UIDevice.batteryLevel` across 2,000 or more pages against an idle baseline).
 
-Reproduce (assets in `BENCH`: `model_quantized.onnx`, `tokenizer.e5tk`, `queries.json` and a `pages/` directory written by `tool/index_corpus.dart`):
+Reproduce from `example/` on Android 10 (API 29) or later, which reports thermal status (assets in `BENCH`: `model_quantized.onnx`, `tokenizer.e5tk`, `queries.json` and a `pages/` directory written by the repository's `tool/index_corpus.dart`):
 
 ```sh
+cd example
 flutter build apk --release --target-platform android-arm64 && adb -s SERIAL install build/app/outputs/flutter-apk/app-release.apk
 BENCH=/path/to/bench tool/run_android.sh SERIAL push
 MAX_WAIT=5400 tool/run_android.sh SERIAL OUT threads 300 5

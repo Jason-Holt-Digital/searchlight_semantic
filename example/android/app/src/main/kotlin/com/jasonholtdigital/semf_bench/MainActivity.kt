@@ -40,7 +40,6 @@ class MainActivity : FlutterActivity() {
                     val state = mutableMapOf<String, Any>(
                         "battery" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY),
                         "chargeCounterUah" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER),
-                        "energyCounterNwh" to battery.getLongProperty(BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER),
                         "currentNowUa" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW),
                         "charging" to battery.isCharging,
                         "lowPower" to power.isPowerSaveMode,
@@ -55,6 +54,8 @@ class MainActivity : FlutterActivity() {
                         "sdk" to Build.VERSION.SDK_INT,
                     )
                     if (Build.VERSION.SDK_INT >= 29) state["thermal"] = power.currentThermalStatus
+                    val energy = battery.getLongProperty(BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER)
+                    if (energy != Long.MIN_VALUE) state["energyCounterNwh"] = energy
                     result.success(state)
                 }
                 else -> result.notImplemented()

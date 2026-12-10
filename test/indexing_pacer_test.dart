@@ -17,11 +17,12 @@ void main() {
     expect(pacer.pausedFor, isNull);
   });
 
-  test('pauses at fair and resumes only after 2 minutes of nominal', () {
+  test('pauses at fair and resumes after 2 minutes from the first nominal '
+      'reading', () {
     expect(pacer.update(fair), PauseReason.heat);
     now = now.add(const Duration(seconds: 30));
     expect(pacer.update(cool), PauseReason.heat);
-    now = now.add(const Duration(seconds: 89));
+    now = now.add(const Duration(seconds: 119));
     expect(pacer.update(cool), PauseReason.heat);
     now = now.add(const Duration(seconds: 1));
     expect(pacer.update(cool), isNull);
@@ -29,12 +30,22 @@ void main() {
 
   test('a warm reading during the cool-down starts it again', () {
     pacer.update(fair);
+    now = now.add(const Duration(seconds: 10));
+    pacer.update(cool);
     now = now.add(const Duration(minutes: 1, seconds: 50));
     expect(pacer.update(fair), PauseReason.heat);
-    now = now.add(const Duration(minutes: 1, seconds: 50));
-    expect(pacer.update(cool), PauseReason.heat);
     now = now.add(const Duration(seconds: 10));
+    expect(pacer.update(cool), PauseReason.heat);
+    now = now.add(const Duration(minutes: 1, seconds: 59));
+    expect(pacer.update(cool), PauseReason.heat);
+    now = now.add(const Duration(seconds: 1));
     expect(pacer.update(cool), isNull);
+  });
+
+  test('pauses while warm even with no cool-down', () {
+    final quick = IndexingPacer(coolDown: Duration.zero, clock: () => now);
+    expect(quick.update(fair), PauseReason.heat);
+    expect(quick.update(cool), isNull);
   });
 
   test('pauses in power saving and resumes as soon as it is off', () {
