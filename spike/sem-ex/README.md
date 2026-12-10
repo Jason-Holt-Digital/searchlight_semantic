@@ -12,11 +12,11 @@ SEM-EX of the [semantic search plan](https://github.com/Jason-Holt-Digital/searc
 | Page p50 / p90, all pages | iPhone ≤ 110 / 130 ms; Android ≤ 250 / 270 ms | **132.2 / 145.1 ms** (fail) | **143.7 / 152.9 ms** (fail) | **236.8 / 243.3 ms** (pass) |
 | Page p50 / p90 by thermal state | — | not recorded | nominal 93.8 / 97.2 (12 pages); fair 105.3 / 110.1 (287); serious 143.9 / 153.1 (10,320) | light throughout |
 | Query embed plus vector scan, p50 / p90 | iPhone ≤ 15 ms at 10,619 vectors | **9.9 / 12.0 ms** (pass) | **10.9 / 13.0 ms** (pass) | 5.8 / 7.8 ms at 600 vectors |
-| Added peak memory | iPhone ≤ 323 MB (SEM-F 294 + 10%); Android ≤ 270 MB `VmHWM` | **361 MB** over app start (fail) | **379 MB** over the opened page index (fail) | **269 MB** `VmHWM` over app start (pass) |
+| Added peak memory | iPhone ≤ 323 MB (SEM-F 294 + 10%); Android ≤ 270 MB `VmHWM` | **361 MB** over the reading when the mode started (fail) | **379 MB** over the opened page index (fail) | **269 MB** `VmHWM` over the reading when the mode started (pass) |
 | Full library | minutes and thermal recorded | 10,619 pages in 19.3 min, nominal → serious | 10,619 pages in 20.9 min, fair → serious | 600 pages in 2.1 min |
 | Longest UI isolate gap | — | 30.5 ms | 13.1 s (one stall: the slowest page took 13.5 s at the same time, so the whole process was suspended) | — |
 
-- The page gate holds while the phone is nominal or fair and fails once it is serious, where 97% of run 2's pages ran. Both runs were on the charger, which the plan's on-battery condition excludes; a run on battery is `NOT_RUN`.
+- The thermal split assigns each book's pages to the state read when that book ends, so pages near a change can land in the next state. With that caveat, the page gate holds while the phone is nominal or fair and fails once it is serious, where 97% of run 2's pages ran. Both runs were on the charger, which the plan's on-battery condition excludes; a run on battery is `NOT_RUN`.
 - Memory is measured differently from SEM-F's 294 MB, which was the model alone over a baseline with a PDF open and 300 pages. Here the peak also holds the page index being read, the batch in progress and the vectors written, and it is taken over 10,619 pages. Run 2 records the opened page index as its baseline (43 MB); its peak is 422 MB and 312 MB remain after indexing.
 - Windows and Linux are `NOT_RUN`: no machine was reachable for them.
 
