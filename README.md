@@ -22,6 +22,7 @@ Import the single public library `package:searchlight_semantic/searchlight_seman
 | Gate download and load on device specs | `SemanticCapability`, `DeviceFacts`, `Capability`, `CapabilityProblem` | Pure-Dart check of platform, CPU architecture, OS version, total memory, low-memory flag, and available memory |
 | Detect OS kills during load | `SemanticLoadGuard`, `LoadGuardState` | Marker file written before load and cleared after the first successful embed; blocks after two consecutive unfinished loads |
 | Embed queries and pages off the UI isolate | `EmbedWorker`, `EmbedException`, `EmbedFailure` | One CPU ONNX Runtime session on a worker isolate; serves queries ahead of queued passages |
+| Pace indexing and order the books | `IndexingPacer`, `DeviceConditions`, `ThermalState`, `PauseReason`, `IndexingQueue` | Pauses for heat, power saving and low battery with a 2-minute cool-down; indexes the open book, its Set and recent books first |
 | Build and resume per-page vectors | `SemanticPageIndex`, `SemanticProgress`, `PageBatchReader` | Embeds pages into Searchlight's `VectorCollection` in resumable 32-page batches with `pause()`, `resume()`, cancellation, and `SemanticPageIndex.spec()` |
 | Tokenize text directly | `E5Tokenizer` | Zero-parse Dart port of `multilingual-e5-small`'s XLM-RoBERTa SentencePiece unigram tokenizer reading `tokenizer.e5tk` |
 
@@ -319,7 +320,7 @@ Future<void> indexAndSearch({
 
 ### `EmbedWorker` contracts
 
-- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, and memory pattern disabled.
+- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, memory pattern disabled, and spin-waiting off (`spinning: true` turns it on). On the Nothing A142, 2 threads embed a page in about half the time of 1 thread for the same CPU time per page, and spin-waiting made no measurable difference to page time or CPU time.
 - **Query priority.** Only one ONNX call executes at a time. Waiting `query()` calls always run before waiting `passage()` calls, so a user search during background indexing waits at most for the single page currently executing.
 - **Prefixes, truncation, and vectors.** `query(text)` prepends `'query: '` and `passage(text)` prepends `'passage: '`. Inputs longer than 512 tokens (including `<s>`, `</s>`, and the prefix) are truncated. Each call returns a mean-pooled, L2-normalized `Float32List` of length `E5Model.dims` (`384`).
 - **Failures.** Every error completes the returned `Future` with `EmbedException(failure, message)` where `failure` is one of `EmbedFailure.missingFile`, `wrongSize`, `runtime`, `workerExited`, or `closed`.
@@ -366,6 +367,32 @@ Future<void> reindexBookWithControls({
 }
 ```
 
+### Pacing indexing for heat and battery
+
+Indexing a large library takes hours when it is paced, so tell readers so before they turn semantic search on. `IndexingPacer` decides from `DeviceConditions` (thermal state, power saving, battery level, charging) whether indexing runs; `IndexingQueue` decides which book goes next.
+
+| Condition | Rule |
+| --- | --- |
+| Heat | Pause at `ThermalState.fair` or above (iOS `fair`, Android `THERMAL_STATUS_MODERATE`). Resume only after every reading for `coolDown` (2 minutes) was `nominal` (Android none or light). |
+| Power saving | Pause while Low Power Mode or battery saver is on. |
+| Battery | Pause under `lowBattery` (20%) when not charging. |
+| Order | The open book, then its Set, then recently opened books, then the rest. `bump` moves a group to the front, for example a Set the reader searched before its vectors were ready. |
+
+```dart
+final pacer = IndexingPacer();
+final queue = IndexingQueue()
+  ..order(open: openBook, set: openSet, recent: recentBooks, rest: allBooks);
+
+// On every thermal, power or battery change, and at least every 30 s:
+void onDeviceChange(DeviceConditions conditions) =>
+    pacer.update(conditions) == null ? indexer.resume() : indexer.pause();
+
+// Read thermal state natively and map it:
+// iOS and macOS: ThermalState.apple(ProcessInfo.thermalState.rawValue)
+// Android: ThermalState.android(PowerManager.currentThermalStatus)
+```
+
+`pause()` holds after the page being embedded, so a pause takes effect within one page. Your app still reads the platform state and schedules background work (`BGProcessingTask`, WorkManager).
 ### Hybrid search with `SearchIndex`
 
 `SearchIndex` merges text and vector hits when you include `Retriever.vectors(vectors)` (at most one per index, default `kind: 'page'` so IDs `page:<group>:<page>` match `Retriever.pages` and `PdfPageIndex.retriever`) and pass `vector:` to `SearchIndex.search`:
@@ -424,6 +451,8 @@ Measured on 2026-12-10 with `fonnx` 1.4.0, release builds of the repository's de
 
 Over the whole 10,619-page library ([`spike/sem-ex/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/README.md), on the charger), the iPhone 14 Pro indexed every page in 19 to 21 minutes. It reached thermal state serious after about 11 minutes, and page time rose from p50 94 ms (nominal) and 105 ms (fair) to 144 ms (serious); peak memory over the opened page index was 379 MB. Query embedding plus a scan of 10,619 vectors took p50 10 to 11 ms. Plan background indexing around thermal state on phones.
 
+Paced with `IndexingPacer` ([`spike/throttled/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/README.md), on the charger), the Nothing A142 indexed a 46-page book in 9.3 s from a cold start and 9,159 pages in 40 minutes (13,734 pages per hour) without passing thermal status light on its own. With moderate injected for 60 s, it paused within one page and resumed 2 minutes after the first light reading.
+
 Do not compare the two peak-memory columns directly: iOS `phys_footprint` counts compressed memory against the app, while Android `VmHWM` counts resident pages only and excludes zram swap.
 
 On an M4 Mac mini over 10,619 stored page vectors (200 queries, query embedding plus `SearchIndex.search` with default `HybridMerge`), hybrid search latency measured p50 **9.0 ms**, p90 **11.9 ms**, max **14.9 ms**.
@@ -451,7 +480,7 @@ On an Apple silicon Mac with SME, compare Mac against Mac with the command above
 
 - **Model hosting, downloading, and UI.** Your app chooses the host, manages download progress and network checks, and owns opt-in settings and crash-retry prompts.
 - **Native device-fact collection.** Your app reads OS version, CPU architecture, and memory figures natively to populate `DeviceFacts`.
-- **Indexing scheduling policy.** Your app decides when to pause or resume indexing for thermal state, battery level, Low Power Mode, or background tasks.
+- **Reading device state and scheduling background work.** Your app reads thermal state, battery and power saving natively for `IndexingPacer`, and schedules background tasks.
 - **Other models and multi-window chunking.** This package pins `multilingual-e5-small` int8 and embeds only the first 512 tokens of each page (`windows: 'first512'`).
 - **Web inference.** Use `searchlight` text search (and optional `VectorCollection.memory`) on the web.
 

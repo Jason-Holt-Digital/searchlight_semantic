@@ -1,0 +1,18 @@
+openbook-mythic-magazine-066-5-2-1796907540835.json (1 -> 1, UI max gap 53.2 ms)
+  46 pages, 2 threads: total 9.3 (range 8.9 to 9.6, n=5) s, load 329.8 (range 305.4 to 798.1, n=5) ms, all complete True
+paced-40-2-mythic-magazine-066-1796909946958.json (1 -> 1, UI max gap 52.1 ms)
+  40.0 min, 9159 pages, 13734 pages/h (14780 while running), finished library False
+  pauses 1, paused 2.8 min, each 2.8 to 2.8 min, reasons ['heat'], most pages after a pause 1
+  peak thermal 2, minutes by thermal 1 39.0, 2 1.0
+  page p50/p90 294.3/315.2 ms, query+scan p50/p90/max 150.6/263.6/314.6 ms (148), CPU 485 ms/page
+  memory start 218 MB, highest peak 475 MB, added 257 MB
+paced-6-2-mythic-magazine-066-1796911662932.json (1 -> 1, UI max gap 62.7 ms)
+  6.0 min, 858 pages, 8559 pages/h (18075 while running), finished library False
+  pauses 1, paused 3.2 min, each 3.2 to 3.2 min, reasons ['heat'], most pages after a pause 1
+  peak thermal 2, minutes by thermal 1 5.0, 2 1.0
+  page p50/p90 238.0/245.0 ms, query+scan p50/p90/max 145.9/230.4/239.8 ms (11), CPU 405 ms/page
+  memory start 202 MB, highest peak 477 MB, added 275 MB
+threads-300-5-1796907439377.json (1 -> 1, UI max gap 34.5 ms)
+  1 threads, spin off: page p50 458.9 (range 456.4 to 465.2, n=5) ms; CPU 446.2 (range 444.6 to 487.8, n=5) ms/page; idle CPU 486.9 (range 476.1 to 571.3, n=5) ms/10 s; end thermal ['1']
+  2 threads, spin off: page p50 244.1 (range 242.6 to 308.6, n=5) ms; CPU 445.4 (range 444.6 to 565.9, n=5) ms/page; idle CPU 501.2 (range 487.2 to 560.9, n=5) ms/10 s; end thermal ['1']
+  2 threads, spin on : page p50 240.4 (range 228.7 to 243.3, n=5) ms; CPU 452.5 (range 438.9 to 492.2, n=5) ms/page; idle CPU 501.2 (range 499.6 to 568.6, n=5) ms/10 s; end thermal ['1']

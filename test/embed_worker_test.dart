@@ -158,6 +158,29 @@ void main() {
       },
     );
 
+    test('thread count and spinning leave the vectors unchanged', () async {
+      final texts = [
+        'how far can a character jump',
+        'A character jumps up to 10 feet. ' * 60,
+      ];
+      Future<List<Float32List>> embed(EmbedWorker worker) async {
+        addTearDown(worker.close);
+        return [for (final t in texts) await worker.passage(t)];
+      }
+
+      final quiet = await embed(await EmbedWorker.start(model, threads: 1));
+      final spinning = await embed(
+        await EmbedWorker.start(model, threads: 2, spinning: true),
+      );
+      for (var i = 0; i < texts.length; i++) {
+        expect(
+          _cosine(quiet[i], spinning[i]),
+          greaterThan(0.9999),
+          reason: texts[i],
+        );
+      }
+    });
+
     test('the worker reports the runtime it loaded', () async {
       final worker = await EmbedWorker.start(model);
       addTearDown(worker.close);

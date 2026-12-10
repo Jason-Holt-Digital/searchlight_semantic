@@ -42,6 +42,20 @@ Future<void> benchWorker(List<Object?> message) async {
       'tok' => await bench.tokenizer(json: params[0] == 'json'),
       'oom' => await bench.outOfMemory(int.parse(params[0])),
       'status' => bench.status(),
+      'threads' => await bench.threads(
+        int.parse(params[0]),
+        int.parse(params[1]),
+      ),
+      'openbook' => await bench.openBook(
+        params[0],
+        int.parse(params[1]),
+        int.parse(params[2]),
+      ),
+      'paced' => await bench.paced(
+        int.parse(params[0]),
+        int.parse(params[1]),
+        params[2],
+      ),
       'index' => await bench.index(
         params.isEmpty ? null : int.parse(params[0]),
       ),
@@ -72,6 +86,7 @@ final class Bench {
   List<String> get _pages => _json('pages.json').cast<String>();
 
   static Map<String, double> _pcts(List<double> xs) {
+    if (xs.isEmpty) return const {};
     final s = [...xs]..sort();
     double at(double q) => s[((s.length - 1) * q).round()];
     return {'p50': at(.5), 'p90': at(.9), 'p99': at(.99), 'max': s.last};
@@ -437,6 +452,392 @@ final class Bench {
         'queryAndScanMs': _pcts(searchMs),
         'queriesTimed': searchMs.length,
         'books': books,
+        'memory': memory,
+      };
+    } finally {
+      await worker.close();
+    }
+  }
+
+  /// Process CPU time (user plus system) in seconds, from `getrusage`.
+  static double _cpuSeconds() {
+    final usage = calloc<Int64>(18);
+    try {
+      if (_getrusage(0, usage) != 0) throw StateError('getrusage failed');
+      // timeval is {seconds; microseconds}; Darwin's microseconds field is
+      // 32 bits followed by padding.
+      double at(int i) => usage[i] + (usage[i + 1] & 0xffffffff) / 1e6;
+      return at(0) + at(2);
+    } finally {
+      calloc.free(usage);
+    }
+  }
+
+  static final _getrusage =
+      (Platform.isAndroid
+              ? DynamicLibrary.open('libc.so')
+              : DynamicLibrary.process())
+          .lookupFunction<
+            Int32 Function(Int32, Pointer<Int64>),
+            int Function(int, Pointer<Int64>)
+          >('getrusage');
+
+  Future<Map<String, Object?>> _state() async =>
+      (await _device.invokeMapMethod<String, Object?>('state'))!;
+
+  static DeviceConditions _conditions(Map<String, Object?> s) {
+    final battery = (s['battery']! as num).toDouble();
+    return DeviceConditions(
+      thermal: switch (s['thermal']) {
+        final int status => ThermalState.android(status),
+        final String name => ThermalState.values.byName(name),
+        _ => throw StateError('no thermal state in $s'),
+      },
+      powerSaving: s['lowPower']! as bool,
+      // Android reports percent, iOS a fraction or -1 when unknown.
+      batteryLevel: Platform.isAndroid
+          ? battery / 100
+          : battery < 0
+          ? 1
+          : battery,
+      charging: s['charging']! as bool,
+    );
+  }
+
+  /// Waits until the device reads nominal (Android none or light), polling
+  /// every 10 s for at most [limit], and returns how long it waited and the
+  /// state it ended on.
+  Future<Map<String, Object?>> _waitCool({
+    Duration limit = const Duration(minutes: 30),
+  }) async {
+    final w = Stopwatch()..start();
+    var state = await _state();
+    while (_conditions(state).thermal != ThermalState.nominal &&
+        w.elapsed < limit) {
+      log('cooling: ${state['thermal']}');
+      await Future<void>.delayed(const Duration(seconds: 10));
+      state = await _state();
+    }
+    return {
+      'waitedS': w.elapsedMilliseconds / 1000,
+      'cooled': _conditions(state).thermal == ThermalState.nominal,
+      'state': state,
+    };
+  }
+
+  /// The first [count] pages of the library, in book order, as text.
+  List<String> _libraryPages(PdfPageIndex pdf, int count) {
+    final texts = <String>[];
+    for (final book in pdf.bookIds) {
+      final pages = pdf.pages(book).take(count - texts.length).toList();
+      texts.addAll(pdf.readPages(book, pages).values);
+      if (texts.length >= count) break;
+    }
+    return texts;
+  }
+
+  /// Thread count and ONNX Runtime spinning: for each of [rounds], starting
+  /// cool, embeds the same [count] library pages with 2 threads spinning,
+  /// 2 threads not spinning and 1 thread, in an order that rotates each
+  /// round. Records page times, process CPU time per page, and CPU time
+  /// over 10 s idle after the pages.
+  Future<Map<String, Object?>> threads(int count, int rounds) async {
+    final pdf = PdfPageIndex.disk('$_assets/pages');
+    final texts = _libraryPages(pdf, count);
+    const configs = [(2, true), (2, false), (1, false)];
+    final runs = <Map<String, Object?>>[];
+    for (var round = 0; round < rounds; round++) {
+      for (var c = 0; c < configs.length; c++) {
+        final (threads, spinning) = configs[(c + round) % configs.length];
+        final cool = await _waitCool();
+        final worker = await EmbedWorker.start(
+          _model,
+          threads: threads,
+          spinning: spinning,
+        );
+        final pageMs = <double>[];
+        final double cpu0, cpu1, idleCpuS, wallS;
+        try {
+          await worker.passage(texts.first);
+          cpu0 = _cpuSeconds();
+          final wall = Stopwatch()..start();
+          for (final text in texts) {
+            final w = Stopwatch()..start();
+            await worker.passage(text);
+            pageMs.add(_ms(w));
+          }
+          wallS = wall.elapsedMilliseconds / 1000;
+          cpu1 = _cpuSeconds();
+          await Future<void>.delayed(const Duration(seconds: 10));
+          idleCpuS = _cpuSeconds() - cpu1;
+        } finally {
+          await worker.close();
+        }
+        final end = await _state();
+        runs.add({
+          'round': round,
+          'threads': threads,
+          'spinning': spinning,
+          'cooledS': cool['waitedS'],
+          'cooled': cool['cooled'],
+          'start': cool['state'],
+          'end': end,
+          'pages': pageMs.length,
+          'wallS': wallS,
+          'pageMs': _pcts(pageMs),
+          'cpuMsPerPage': (cpu1 - cpu0) * 1000 / pageMs.length,
+          'idleCpuMsPer10s': idleCpuS * 1000,
+        });
+        log(
+          'round $round threads $threads spin $spinning: '
+          'p50 ${_pcts(pageMs)['p50']!.toStringAsFixed(1)} ms, '
+          'cpu ${((cpu1 - cpu0) * 1000 / pageMs.length).toStringAsFixed(1)} '
+          'ms/page, end ${end['thermal']}',
+        );
+      }
+    }
+    return {'mode': 'threads', 'pagesPerRun': texts.length, 'runs': runs};
+  }
+
+  /// Time to index one opened book: for each of [runs], starting cool and
+  /// with no vectors, the time from starting the worker to [book]'s
+  /// vectors being complete.
+  Future<Map<String, Object?>> openBook(
+    String book,
+    int runs,
+    int threads,
+  ) async {
+    final pdf = PdfPageIndex.disk('$_assets/pages');
+    final pages = pdf.pages(book).toList();
+    final out = <Map<String, Object?>>[];
+    for (var run = 0; run < runs; run++) {
+      final cool = await _waitCool();
+      final folder = Directory('$dir/vectors-open');
+      if (folder.existsSync()) folder.deleteSync(recursive: true);
+      final total = Stopwatch()..start();
+      final worker = await EmbedWorker.start(_model, threads: threads);
+      final loadMs = _ms(total);
+      try {
+        final vectors = VectorCollection.open(
+          folder.path,
+          spec: SemanticPageIndex.spec(worker.runtime),
+        );
+        final last = await SemanticPageIndex(
+          vectors,
+          worker.passage,
+        ).index(book, pages, (p) => pdf.readPages(book, p)).last;
+        final totalMs = _ms(total);
+        out.add({
+          'loadMs': loadMs,
+          'totalMs': totalMs,
+          'indexMs': totalMs - loadMs,
+          'complete': last.complete,
+          'pages': last.pageCount,
+          'vectors': vectors.groups[book]!.pages,
+          'cooledS': cool['waitedS'],
+          'cooled': cool['cooled'],
+          'start': cool['state'],
+          'end': await _state(),
+        });
+        log('open book run $run: ${totalMs.round()} ms');
+      } finally {
+        await worker.close();
+      }
+    }
+    return {
+      'mode': 'openbook',
+      'pages': pages.length,
+      'threads': threads,
+      'runs': out,
+    };
+  }
+
+  /// A throttled run from cool for [minutes]: indexes the library in
+  /// `IndexingQueue` order (book [open] first, then the rest of its
+  /// series, then the others) with `IndexingPacer` reading the device every
+  /// 10 s, and a query every 15 s while it runs. Records pages per hour,
+  /// every pause, the thermal state over time, page and query times, CPU
+  /// time, memory and battery.
+  Future<Map<String, Object?>> paced(
+    int minutes,
+    int threads,
+    String open,
+  ) async {
+    final cool = await _waitCool();
+    final memory = <String, Object?>{'start': await _memory()};
+    final pdf = PdfPageIndex.disk('$_assets/pages');
+    final queries = _json('queries.json').cast<String>();
+    final series = open.replaceFirst(RegExp(r'-\d+$'), '');
+    final queue = IndexingQueue()
+      ..order(
+        open: open,
+        set: [
+          for (final b in pdf.bookIds)
+            if (b.startsWith('$series-')) b,
+        ],
+        rest: pdf.bookIds,
+      );
+    final out = Directory('$dir/vectors');
+    if (out.existsSync()) out.deleteSync(recursive: true);
+    final clock = Stopwatch()..start();
+    final deadline = Duration(minutes: minutes);
+    final cpu0 = _cpuSeconds();
+    final worker = await EmbedWorker.start(_model, threads: threads);
+    try {
+      final vectors = VectorCollection.open(
+        out.path,
+        spec: SemanticPageIndex.spec(worker.runtime),
+      );
+      double at() => clock.elapsedMilliseconds / 1000;
+
+      var state = await _state();
+      final samples = <Map<String, Object?>>[];
+      final pauses = <Map<String, Object?>>[];
+      final pageMsByThermal = <String, List<double>>{};
+      final pageMs = <double>[];
+      final queryMs = <double>[];
+      var pagesSincePause = 0;
+      var mostPagesAfterPause = 0;
+      var highest = Memory.read();
+      late final SemanticPageIndex indexer;
+      final pacer = IndexingPacer();
+
+      void pace() {
+        final reason = pacer.update(_conditions(state));
+        final paused = pauses.isNotEmpty && pauses.last['endS'] == null;
+        if (reason != null && !paused) {
+          indexer.pause();
+          pagesSincePause = 0;
+          pauses.add({'startS': at(), 'reason': reason.name, 'endS': null});
+          log('pause ${reason.name} at ${state['thermal']}');
+        } else if (reason == null && paused) {
+          indexer.resume();
+          pauses.last['endS'] = at();
+          log('resume at ${state['thermal']}');
+        }
+        samples.add({
+          'atS': at(),
+          'thermal': state['thermal'],
+          'paused': reason?.name,
+          'pages': pageMs.length,
+          'battery': state['battery'],
+          'charging': state['charging'],
+          'chargeCounterUah': state['chargeCounterUah'],
+        });
+      }
+
+      Future<Float32List> embed(String text) async {
+        final w = Stopwatch()..start();
+        final v = await worker.passage(text);
+        final ms = _ms(w);
+        pageMs.add(ms);
+        (pageMsByThermal['${state['thermal']}'] ??= []).add(ms);
+        if (pauses.isNotEmpty && pauses.last['endS'] == null) {
+          mostPagesAfterPause = math.max(
+            mostPagesAfterPause,
+            ++pagesSincePause,
+          );
+        }
+        final m = Memory.read();
+        if (m.peakMb > highest.peakMb) highest = m;
+        return v;
+      }
+
+      indexer = SemanticPageIndex(vectors, embed);
+      pace();
+      var stopped = false;
+      final poll = Timer.periodic(const Duration(seconds: 10), (_) async {
+        final next = await _state();
+        if (stopped) return;
+        state = next;
+        pace();
+        if (samples.length % 6 == 0) {
+          log(
+            '${(at() / 60).toStringAsFixed(1)} min: ${pageMs.length} pages, '
+            '${state['thermal']}, ${pauses.length} pauses',
+          );
+        }
+      });
+      Future<void>? asking;
+      var asked = 0;
+      final ask = Timer.periodic(const Duration(seconds: 15), (_) {
+        if (pauses.isNotEmpty && pauses.last['endS'] == null) return;
+        if (asked > queryMs.length) return;
+        final w = Stopwatch()..start();
+        asking = worker.query(queries[asked++ % queries.length]).then((v) {
+          vectors.search(v);
+          queryMs.add(_ms(w));
+        });
+      });
+      final stop = Future<void>.delayed(deadline);
+      var finished = false;
+      try {
+        while (queue.next != null) {
+          final book = queue.next!;
+          final subscription = indexer
+              .index(
+                book,
+                pdf.pages(book).toList(),
+                (p) => pdf.readPages(book, p),
+              )
+              .listen(null);
+          final done = await Future.any([
+            subscription.asFuture<void>().then((_) => true),
+            stop.then((_) => false),
+          ]);
+          if (!done) {
+            await subscription.cancel();
+            break;
+          }
+          queue.remove(book);
+        }
+        finished = queue.next == null;
+      } finally {
+        stopped = true;
+        poll.cancel();
+        ask.cancel();
+        await asking;
+      }
+      if (pauses.isNotEmpty && pauses.last['endS'] == null) {
+        pauses.last['endS'] = at();
+      }
+      final elapsedS = at();
+      final cpuS = _cpuSeconds() - cpu0;
+      memory['highestPeak'] = highest.toJson();
+      memory['end'] = await _memory();
+      final pausedS = pauses.fold<double>(
+        0,
+        (s, p) => s + (p['endS']! as double) - (p['startS']! as double),
+      );
+      const order = ['nominal', 'fair', 'serious', 'critical'];
+      final thermalSeen = {for (final s in samples) '${s['thermal']}'};
+      return {
+        'mode': 'paced',
+        'runtime': worker.runtime,
+        'threads': threads,
+        'cooledS': cool['waitedS'],
+        'cooled': cool['cooled'],
+        'minutes': elapsedS / 60,
+        'finishedLibrary': finished,
+        'pages': pageMs.length,
+        'pagesPerHour': pageMs.length / elapsedS * 3600,
+        'pagesPerRunningHour': pageMs.length / (elapsedS - pausedS) * 3600,
+        'pauseCount': pauses.length,
+        'pausedMinutes': pausedS / 60,
+        'pauses': pauses,
+        'mostPagesAfterPause': mostPagesAfterPause,
+        'peakThermal': Platform.isAndroid
+            ? thermalSeen.map(int.parse).reduce(math.max)
+            : order.lastWhere(thermalSeen.contains),
+        'pageMs': _pcts(pageMs),
+        'pageMsByThermal': {
+          for (final MapEntry(:key, :value) in pageMsByThermal.entries)
+            key: {..._pcts(value), 'pages': value.length.toDouble()},
+        },
+        'queryAndScanMs': _pcts(queryMs),
+        'queriesTimed': queryMs.length,
+        'cpuMsPerPage': pageMs.isEmpty ? null : cpuS * 1000 / pageMs.length,
+        'samples': samples,
         'memory': memory,
       };
     } finally {
