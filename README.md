@@ -451,6 +451,8 @@ Measured on 2026-12-10 with `fonnx` 1.4.0, release builds of the repository's de
 
 Over the whole 10,619-page library ([`spike/sem-ex/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/sem-ex/README.md), on the charger), the iPhone 14 Pro indexed every page in 19 to 21 minutes. It reached thermal state serious after about 11 minutes, and page time rose from p50 94 ms (nominal) and 105 ms (fair) to 144 ms (serious); peak memory over the opened page index was 379 MB. Query embedding plus a scan of 10,619 vectors took p50 10 to 11 ms. Plan background indexing around thermal state on phones.
 
+Paced with `IndexingPacer` ([`spike/throttled/README.md`](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/README.md), on the charger), the Nothing A142 indexed a 46-page book in 9.3 s from a cold start and 9,159 pages in 40 minutes (13,734 pages per hour) without passing thermal status light on its own; an injected moderate status paused it for 2.8 minutes.
+
 Do not compare the two peak-memory columns directly: iOS `phys_footprint` counts compressed memory against the app, while Android `VmHWM` counts resident pages only and excludes zram swap.
 
 On an M4 Mac mini over 10,619 stored page vectors (200 queries, query embedding plus `SearchIndex.search` with default `HybridMerge`), hybrid search latency measured p50 **9.0 ms**, p90 **11.9 ms**, max **14.9 ms**.
