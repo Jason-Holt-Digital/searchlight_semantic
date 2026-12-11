@@ -20,15 +20,3 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-
-# searchlight 0.4.2 and searchlight_pdf 0.2.2 are on main but not yet
-# published; remove these overrides once they are.
-dependency_overrides:
-  searchlight:
-    git:
-      url: https://github.com/Jason-Holt-Digital/searchlight.git
-      ref: 6ad874553d961d40d4368c160c8ae426b3d718d7
-  searchlight_pdf:
-    git:
-      url: https://github.com/Jason-Holt-Digital/searchlight_pdf.git
-      ref: caaea5b88c1a6c12e48f1f1e3df78b0f69b569fb
