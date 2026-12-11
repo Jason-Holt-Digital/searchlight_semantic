@@ -112,9 +112,11 @@ abstract final class SemanticCapability {
 
   /// iOS: the iPhone 14 Pro survived a model load and 300 pages with 230 MB
   /// or more available (10 of 10) and was killed during the load at 170 and
-  /// 196 MB (2 of 2). Indexing with the page index, batches and vectors adds
-  /// up to 92 MB more than that sweep (403 against 311 MB of added peak), so
-  /// the floor is 230 + 92 plus about 70 MB of margin.
+  /// 196 MB (2 of 2). That workload added 311 MB of peak over the app just
+  /// before the load. Full indexing added 379 MB over the app with the page
+  /// index already open, and 403 MB over app start, counting the 24 MB the
+  /// open page index takes. Taking the larger, the floor is 230 + 92 plus
+  /// about 70 MB of margin.
   /// Android: the lowest level with no kill on the Nothing A142 (600 MB,
   /// model load and 300 pages) plus the 39 MB more that full indexing adds
   /// (275 against 236 MB `VmHWM`). Desktop: the iPhone's model-only peak
