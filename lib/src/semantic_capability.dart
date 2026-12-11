@@ -110,14 +110,18 @@ abstract final class SemanticCapability {
   /// device has been measured, so this follows the plan's 3 GB rule.
   static const minTotalMemoryMb = 2560;
 
-  /// iOS: the iPhone 14 Pro survived a load and 300 pages with 230 MB or
-  /// more available (10 of 10) and was killed during the load at 170 and
-  /// 196 MB (2 of 2); 300 MB keeps about 70 MB over the lowest survivor.
-  /// Android: the lowest level with no kill on the Nothing A142. Desktop:
-  /// the iPhone's peak plus a 150 MB margin; not measured on desktop.
+  /// iOS: the iPhone 14 Pro survived a model load and 300 pages with 230 MB
+  /// or more available (10 of 10) and was killed during the load at 170 and
+  /// 196 MB (2 of 2). Indexing with the page index, batches and vectors adds
+  /// up to 92 MB more than that sweep (403 against 311 MB of added peak), so
+  /// the floor is 230 + 92 plus about 70 MB of margin.
+  /// Android: the lowest level with no kill on the Nothing A142 (600 MB,
+  /// model load and 300 pages) plus the 39 MB more that full indexing adds
+  /// (275 against 236 MB `VmHWM`). Desktop: the iPhone's model-only peak
+  /// plus a 150 MB margin; not measured on desktop.
   static const minAvailableMemoryMb = {
-    DevicePlatform.iOS: 300,
-    DevicePlatform.android: 600,
+    DevicePlatform.iOS: 400,
+    DevicePlatform.android: 650,
     DevicePlatform.macOS: 450,
     DevicePlatform.windows: 450,
     DevicePlatform.linux: 450,
