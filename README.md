@@ -139,8 +139,8 @@ Pass `totalMemoryMb` and `availableMemoryMb` in **MiB** (`bytes >> 20`).
 | --- | --- | --- | --- |
 | Total physical memory (all platforms) | `>= 2560` MiB (`minTotalMemoryMb`) | OS-reported physical RAM (`ProcessInfo.physicalMemory` on iOS, `ActivityManager.MemoryInfo.totalMem` on Android, `hw.memsize` via `sysctlbyname` on macOS, and OS equivalents on Windows and Linux) | Excludes nominal 2 GB devices (which report below 2,560 MiB) while allowing nominal 3 GB devices (which report about 2.7 to 2.9 GiB after kernel reservation). No 2 GB or 3 GB physical device has been measured. |
 | Low-memory flag (Android) | `lowMemory == false` | `ActivityManager.MemoryInfo.lowMemory` on Android; `false` elsewhere | Blocks loads when Android reports active system memory pressure. |
-| Available memory — iOS | `>= 300` MiB | `os_proc_available_memory() >> 20` | Remaining headroom under iOS's per-app memory limit (about 3.07 GB on the tested iPhone 14 Pro; other apps' memory does not count against this limit). On the iPhone 14 Pro, model load plus 300 pages survived 10 of 10 runs at 230 to 426 MiB available and was killed by iOS during load 2 of 2 times at 170 and 196 MiB. The 300 MiB floor leaves about 70 MiB of margin above the lowest survivor. |
-| Available memory — Android | `>= 600` MiB (plus `lowMemory == false`) | `ActivityManager.MemoryInfo.availMem >> 20` | System-wide available memory. On the Nothing A142 (7.4 GB RAM, 4 GB zram swap), 600 MiB was the lowest tested level with zero kills (6 of 6 survived at 578 to 806 MiB; 8 of 10 died between 73 and 491 MiB). The floor sits well above the ~244 MiB resident peak (`VmHWM`) because full zram swap causes `availMem` to overstate free memory. |
+| Available memory — iOS | `>= 400` MiB | `os_proc_available_memory() >> 20` | Remaining headroom under iOS's per-app memory limit (about 3.07 GB on the tested iPhone 14 Pro; other apps' memory does not count against this limit). On the iPhone 14 Pro, model load plus 300 pages survived 10 of 10 runs at 230 to 426 MiB available and was killed by iOS during load 2 of 2 times at 170 and 196 MiB. That workload added 311 MiB of peak over the app just before the load. Full indexing (page index, batches, vectors) added 379 MiB over the app with the page index already open, and 403 MiB over app start, counting the 24 MiB the open page index takes. The floor takes the larger: the lowest survivor plus 92 MiB plus about 70 MiB of margin. |
+| Available memory — Android | `>= 650` MiB (plus `lowMemory == false`) | `ActivityManager.MemoryInfo.availMem >> 20` | System-wide available memory. On the Nothing A142 (7.4 GB RAM, 4 GB zram swap), 600 MiB was the lowest tested level with zero kills for model load plus 300 pages (6 of 6 survived at 578 to 806 MiB; 8 of 10 died between 73 and 491 MiB). Full indexing adds up to 39 MiB more (275 against 236 MiB `VmHWM`), which sets 650 MiB. The floor sits well above the resident peak because full zram swap causes `availMem` to overstate free memory. |
 | Available memory — macOS, Windows, Linux | `>= 450` MiB | System available memory (for example, `total * kern.memorystatus_level ~/ 100` via `sysctlbyname` on macOS) | Set to the iPhone peak (~300 MB) plus a 150 MB margin; not measured via an out-of-memory sweep on desktop. |
 
 ```dart
@@ -469,7 +469,7 @@ Results: [Mac](https://github.com/Jason-Holt-Digital/searchlight/blob/406c752edd
 
 ### Memory and out-of-memory thresholds (SEM-F, SEM-4)
 
-These set the thresholds in `SemanticCapability`. Added peak is over a baseline with a PDF open; iOS reads `phys_footprint`, Android `VmHWM`, so do not compare the columns.
+These sweeps ran model load and 300 pages. With the extra memory of full indexing (SEM-EX and SEM-PACE, below), they set the thresholds in `SemanticCapability`. Added peak is over a baseline with a PDF open; iOS reads `phys_footprint`, Android `VmHWM`, so do not compare the columns.
 
 | Device | Runs and conditions | Added peak, arena on / pattern off | Survived load at | Killed at | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -553,11 +553,11 @@ Hybrid query latency, including the query embedding: p50 9.0 ms, p90 11.9 ms, ma
 | Page p50: 1 thread | 168.1 ms (range 164.9 to 169.8) | 458.9 ms (range 456.4 to 465.2) |
 | CPU per page: 2 threads / 1 thread | 184.1 / 156.3 ms | 445.4 / 446.2 ms |
 | Spinning on against off | no measurable difference | no measurable difference |
-| Added peak memory (open decision; see below) | 350 and 354 MB `phys_footprint` against a 323 MB gate | 257 and 275 MB `VmHWM` against a 270 MB gate |
+| Added peak memory | 350 and 354 MB `phys_footprint` (peak 412 MB) | 257 and 275 MB `VmHWM` (peaks 475 and 477 MB) |
 
 Thread and open-book runs: 5 rounds each, on the charger. iPhone [threads](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/threads-300-5-1796935882668.json), [open book](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/iphone14pro/openbook-mythic-magazine-066-5-2-1796935955846.json); A142 [threads](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/a142/threads-300-5-1796907439377.json), [open book](https://github.com/Jason-Holt-Digital/searchlight_semantic/blob/main/spike/throttled/results/a142/openbook-mythic-magazine-066-5-2-1796907540835.json).
 
-Added peak memory with the whole feature running (page index, batch in progress, vectors) is above the gates set from the model alone: the iPhone gate is 323 MB and the A142 gate 270 MB. Whether to raise the gates or cut memory is not decided.
+Added peak memory with the whole feature running (page index, batch in progress, vectors) is higher than the model alone (iPhone 311 MB, A142 244 MB in SEM-4). The available-memory floors in "Capability checks and memory thresholds" cover the whole feature. Cutting this memory is tracked in [#13](https://github.com/Jason-Holt-Digital/searchlight_semantic/issues/13).
 
 ## Examples and development
 
