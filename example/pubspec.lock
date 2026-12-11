@@ -512,21 +512,19 @@ packages:
   searchlight:
     dependency: "direct main"
     description:
-      path: "."
-      ref: "6ad874553d961d40d4368c160c8ae426b3d718d7"
-      resolved-ref: "6ad874553d961d40d4368c160c8ae426b3d718d7"
-      url: "https://github.com/Jason-Holt-Digital/searchlight.git"
-    source: git
-    version: "0.4.1"
+      name: searchlight
+      sha256: "0115e2f7c2b8801cae64d36e5d30630869afa94c963a380a77f3f4f2cbd8816a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.2"
   searchlight_pdf:
     dependency: "direct main"
     description:
-      path: "."
-      ref: caaea5b88c1a6c12e48f1f1e3df78b0f69b569fb
-      resolved-ref: caaea5b88c1a6c12e48f1f1e3df78b0f69b569fb
-      url: "https://github.com/Jason-Holt-Digital/searchlight_pdf.git"
-    source: git
-    version: "0.2.1"
+      name: searchlight_pdf
+      sha256: "57a02009b781a30f4344542cc27eed3197ca1d48bad6e1cb1961bcd5991a87e9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.2"
   searchlight_semantic:
     dependency: "direct main"
     description:

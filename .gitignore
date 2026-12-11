@@ -1,7 +1,7 @@
 .dart_tool/
 .DS_Store
 .worktrees/
-pubspec.lock
+/pubspec.lock
 test/.cache/
 test/parity/.cache/
 *.e5tk
