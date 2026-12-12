@@ -1,0 +1,1 @@
+{"arm":"ort","ort":"pattern1","pages":300,"seconds":27.636,"addedPeakMb":411,"samples":[{"at":"start","currentMb":7,"peakMb":7},{"at":"textsRead","currentMb":16,"peakMb":16,"pages":958},{"at":"started","currentMb":303,"peakMb":303},{"at":"embedded","currentMb":316,"peakMb":418,"pages":300},{"at":"closed","currentMb":316,"peakMb":418},{"at":"end","currentMb":316,"peakMb":418}]}

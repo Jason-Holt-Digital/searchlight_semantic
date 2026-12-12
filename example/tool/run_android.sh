@@ -15,7 +15,7 @@ if [ "$2" = push ]; then
   tmp=/data/local/tmp/semf
   adb -s "$serial" shell mkdir -p $tmp
   as mkdir -p files/bench
-  for f in model_quantized.onnx tokenizer.e5tk tokenizer.json pages.json queries.json tokens.json reference.json srd-5.1.pdf; do
+  for f in model.onnx model.onnx.data LICENSE tokenizer.e5tk tokenizer.json pages.json queries.json tokens.json reference.json srd-5.1.pdf; do
     [ -f "${BENCH:-/tmp/sem4/bench}/$f" ] || continue
     adb -s "$serial" push "${BENCH:-/tmp/sem4/bench}/$f" $tmp/ >/dev/null
     as cp $tmp/$f files/bench/

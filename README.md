@@ -68,7 +68,7 @@ Requires Dart `^3.14.0` and `searchlight` `^0.4.2`. Add both packages to `pubspe
 ```yaml
 dependencies:
   searchlight: ^0.4.2
-  searchlight_semantic: ^0.1.0
+  searchlight_semantic: ^0.2.0
 ```
 
 Or add them from the command line:
@@ -84,39 +84,34 @@ If you index PDF pages, also add [`searchlight_pdf`](https://pub.dev/packages/se
 
 ## Model files (not bundled)
 
-`E5Model` expects two pinned files in one directory (126,224,280 bytes total, about 126 MB):
+`E5Model` expects four pinned files in one directory (136,411,227 bytes, about 136 MB). `E5Model.files` lists them as `(name, bytes, sha256)` records:
 
-| Constant | File name | Exact bytes (`*Bytes`) | SHA-256 (`*Sha256`) |
+| Constants | File name | Bytes | SHA-256 |
 | --- | --- | --- | --- |
-| `E5Model.modelFile` | `model_quantized.onnx` | `118308185` | `f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193` |
-| `E5Model.tokenizerFile` | `tokenizer.e5tk` | `7916095` | `f506f58211e106df29344ebb12ac760c962e03cacb60bd8a44d51b90b3952600` |
+| `E5Model.modelFile`, `modelBytes`, `modelSha256` | `model.onnx` | `633292` | `3c4191517ee97b6721d6b2a6847452dfa90bb08d028793fc400fd84b9975c222` |
+| `E5Model.weightsFile`, `weightsBytes`, `weightsSha256` | `model.onnx.data` | `127860736` | `99a98b9ad7c53cfb265878082e13c12c754a39c250c92f725e8c92027eaef8e4` |
+| `E5Model.tokenizerFile`, `tokenizerBytes`, `tokenizerSha256` | `tokenizer.e5tk` | `7916095` | `f506f58211e106df29344ebb12ac760c962e03cacb60bd8a44d51b90b3952600` |
+| `E5Model.licenseFile`, `licenseBytes`, `licenseSha256` | `LICENSE` | `1104` | `904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe` |
 
 Provenance of the pinned files:
 
-- **`model_quantized.onnx`**: `Xenova/multilingual-e5-small` `onnx/model_quantized.onnx` at revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78`.
+- **`model.onnx` and `model.onnx.data`**: `Xenova/multilingual-e5-small` `onnx/model_quantized.onnx` at revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` (SHA-256 `E5Model.sourceModelSha256`), split by `tool/model/split.py` into the graph and its weights as ONNX external data, each weight on a 64 KiB boundary. ONNX Runtime memory-maps aligned external data, so the weights stay pages backed by the file instead of a 118 MB copy on the heap (see "Memory" under Performance). The vectors are the same as the single file's, so `SemanticPageIndex.spec` keeps naming the single file's hash and vectors written by 0.1.0 stay valid. Reproduce with `uv run --no-project --python 3.12.16 --with onnx==1.23.2 python tool/model/split.py model_quantized.onnx OUT_DIR`.
 - **`tokenizer.e5tk`**: Published on GitHub Releases at [`tokenizer-e5-small-v1`](https://github.com/Jason-Holt-Digital/searchlight_semantic/releases/tag/tokenizer-e5-small-v1). You can also build it reproducibly from `intfloat/multilingual-e5-small` `tokenizer.json` at revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` (SHA-256 `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`) using `tool/tokenizer/compact.dart`.
+- **`LICENSE`**: the MIT license of microsoft/unilm, which `intfloat/multilingual-e5-small` declares (`tool/model/e5-small.LICENSE`).
 
-Your app chooses where to host and how to download these files (your own CDN or object store, or the pinned upstream URLs below as used in Searchlight's example app):
+The four files travel as one archive, `e5-small-v2.tar.gz` (84,434,332 bytes, SHA-256 `3d383ae6e72d387cbc7a69bbebc198c5487e5bd9df303138d10654428f778c2e`), which `tool/model/build_archive.py` writes byte for byte. It is public on Hugging Face at a pinned commit:
 
-```dart
-import 'package:searchlight_semantic/searchlight_semantic.dart';
-
-const modelUrls = {
-  E5Model.modelFile:
-      'https://huggingface.co/Xenova/multilingual-e5-small/resolve/'
-      '761b726dd34fb83930e26aab4e9ac3899aa1fa78/onnx/model_quantized.onnx',
-  E5Model.tokenizerFile:
-      'https://github.com/Jason-Holt-Digital/searchlight_semantic/releases/'
-      'download/tokenizer-e5-small-v1/tokenizer.e5tk',
-};
+```text
+https://huggingface.co/jasonholtdigital/searchlight-e5-small/resolve/76ac69575a933f22f1afb1c856f7493814a9e5e9/searchlight/e5-small/v2/e5-small-v2.tar.gz
 ```
+
+Your app chooses where to host and how to download it (your own CDN or object store, or the URL above). Unpack only the four known names into the model directory, streaming each file to disk so a phone never holds the weights in memory.
 
 Verification rules:
 
-- Write each download to a temporary file (for example `*.part`), check it against `E5Model.modelSha256` or `E5Model.tokenizerSha256`, and only then rename it into place, so a file with its final name has always passed the check. Searchlight's example app does this.
-- Alternatively, call `await model.verifyHashes()` once after both files are in place. It streams both files (126 MB) and compares their SHA-256 digests with the pinned values. Delete the files and retry if it returns `false`.
-- Do not call `verifyHashes()` on every launch. `EmbedWorker.start(model)` calls `model.checkSizes()` automatically, checking existence and exact byte sizes and failing with `EmbedFailure.missingFile` or `EmbedFailure.wrongSize` if either file is missing or truncated.
-
+- Unpack into a staging directory, call `await E5Model(staging).verifyHashes()`, and only then move the directory into place, so a directory with its final name has always passed the check. Delete the staging directory and the archive and retry if it returns `false`.
+- Do not call `verifyHashes()` on every launch: it streams all 136 MB. `EmbedWorker.start(model)` calls `model.checkSizes()` automatically, checking that every file exists with its exact size and failing with `EmbedFailure.missingFile` or `EmbedFailure.wrongSize` otherwise.
+- Apps that installed 0.1.0's single `model_quantized.onnx` must download the new files once. Their vectors stay valid.
 ## Capability checks and memory thresholds
 
 `SemanticCapability.check(DeviceFacts)` is a pure function. It does not call platform APIs itself; your app reads device facts natively and passes them in. Call it **before downloading** the model and again **before every load**, because available memory changes over time.
@@ -211,8 +206,8 @@ Future<EmbedWorker?> openEmbedder({
   if (!haveFiles) {
     await downloadModel(model);
     if (!await model.verifyHashes()) {
-      for (final path in [model.modelPath, model.tokenizerPath]) {
-        final file = File(path);
+      for (final (name, _, _) in E5Model.files) {
+        final file = File('${model.directory}/$name');
         if (file.existsSync()) file.deleteSync();
       }
       return null;
@@ -320,7 +315,7 @@ Future<void> indexAndSearch({
 
 ### `EmbedWorker` contracts
 
-- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, memory pattern disabled, and spin-waiting off (`spinning: true` turns it on). On the Nothing A142, 2 threads embed a page in about half the time of 1 thread for the same CPU time per page. On the iPhone 14 Pro, 2 threads take 0.6 times as long as 1 thread and use about 18% more CPU time per page. Spin-waiting made no measurable difference on either phone.
+- **Session configuration.** `EmbedWorker.start(model, {int threads = 2})` spawns a dedicated isolate (`embed-worker`), loads `tokenizer.e5tk`, and opens one ONNX Runtime session on the CPU execution provider with `threads` intra-op threads, 1 inter-op thread, CPU memory arena enabled, memory pattern disabled, and spin-waiting off (`spinning: true` turns it on). ONNX Runtime memory-maps the weights in `model.onnx.data`; turning the arena off, turning the memory pattern on, or turning weight prepacking off each used as much or more memory on a Mac. On the Nothing A142, 2 threads embed a page in about half the time of 1 thread for the same CPU time per page. On the iPhone 14 Pro, 2 threads take 0.6 times as long as 1 thread and use about 18% more CPU time per page. Spin-waiting made no measurable difference on either phone.
 - **Query priority.** Only one ONNX call executes at a time. Waiting `query()` calls always run before waiting `passage()` calls, so a user search during background indexing waits at most for the single page currently executing.
 - **Prefixes, truncation, and vectors.** `query(text)` prepends `'query: '` and `passage(text)` prepends `'passage: '`. Inputs longer than 512 tokens (including `<s>`, `</s>`, and the prefix) are truncated. Each call returns a mean-pooled, L2-normalized `Float32List` of length `E5Model.dims` (`384`).
 - **Failures.** Every error completes the returned `Future` with `EmbedException(failure, message)` where `failure` is one of `EmbedFailure.missingFile`, `wrongSize`, `runtime`, `workerExited`, or `closed`.
@@ -467,8 +462,25 @@ Five embedding models over the private library; `me5-small` (multilingual-e5-sma
 
 Results: [Mac](https://github.com/Jason-Holt-Digital/searchlight/blob/406c752eddc5abd0188bf4d91a233a3c542deebb/spike/sl5/results/models-macmini.json), [iPhone](https://github.com/Jason-Holt-Digital/searchlight/blob/406c752eddc5abd0188bf4d91a233a3c542deebb/spike/sl5/results/iphone14pro.json). The iPhone `me5-small` run went from 111 to a 425 MB peak (+314 MB) without the tokenizer loaded.
 
+### Memory with the split model (#13)
+
+0.2.0 loads the weights from `model.onnx.data`, which ONNX Runtime memory-maps, instead of 0.1.0's single file, which it copied to the heap. Same pages, same runtime, same vectors: on the Nothing A142, 300 library pages gave a largest difference of 0.0 between the two layouts; on the Mac mini M4, 50 pages gave 0.0. Mac numbers are `phys_footprint` over process start; the A142's are over the reading before the load. Host load on the Mac was 6 to 126 on 10 cores, which slowed the runs; memory stayed within the ranges shown. The A142 was on the charger at 100%, battery 22 to 27 °C.
+
+| Measure | 0.1.0 single file | 0.2.0 split | Runs |
+| --- | --- | --- | --- |
+| Mac, added peak, load and 300 pages | 386 to 406 MB | 162 to 177 MB | 2 each |
+| Mac, right after load | 293 to 313 MB | 58 MB | 2 each |
+| A142, anonymous memory peak (`RssAnon`), load and 300 pages | +187 MB | +88 to +90 MB | 4 each |
+| A142, `VmHWM`, load and 300 pages | +246 to +247 MB | +188 to +192 MB; the mapped weights count as `RssFile` (+100 MB), which Android can drop under pressure | 4 each |
+| A142, `VmHWM` right after load | +246 to +247 MB | +65 to +66 MB | 3 each |
+
+Where the rest goes, on the Mac with 0.1.0 (2 runs each): the tokenizer 11 MB; every library page read through `readPages` 15 to 16 MB; `SemanticPageIndex` over the whole library with a stand-in embedder (page reads, batches, 4 MB of vectors, Dart heap) 26 MB. ONNX Runtime adds 66 to 107 MB over the loaded model once pages of up to 512 tokens run, and nothing more after the first 500 pages of a 2,000-page run. ONNX Runtime options measured against the shipped ones, 300 pages: arena off 425 to 452 MB, memory pattern on 395 to 411 MB, prepacking off 343 to 406 MB, so none was kept. After `close()`, both layouts keep +38 MB of anonymous memory on the A142.
+
+Results: [Mac](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/mac), [A142](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/a142). Reproduce on a Mac with `dart build cli -t tool/memory/attribute.dart`; on Android with the bench's `ort 300` mode.
+
 ### Memory and out-of-memory thresholds (SEM-F, SEM-4)
 
+These ran 0.1.0's single model file.
 These sweeps ran model load and 300 pages. With the extra memory of full indexing (SEM-EX and SEM-PACE, below), they set the thresholds in `SemanticCapability`. Added peak is over a baseline with a PDF open; iOS reads `phys_footprint`, Android `VmHWM`, so do not compare the columns.
 
 | Device | Runs and conditions | Added peak, arena on / pattern off | Survived load at | Killed at | Result |
@@ -572,7 +584,7 @@ Worker tests require the pinned model files and Python ONNX Runtime reference ve
 tool/parity/fetch_tokenizer.sh
 tool/embed/fetch_model.sh
 uv run --no-project --python 3.12 --with onnxruntime==1.31.1 --with numpy \
-  python tool/embed/reference.py test/.cache/model/model_quantized.onnx test/.cache/reference.json
+  python tool/embed/reference.py test/.cache/source/model_quantized.onnx test/.cache/reference.json
 dart test
 ```
 

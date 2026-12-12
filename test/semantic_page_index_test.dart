@@ -152,6 +152,29 @@ void main() {
     expect(vectors.groups, isEmpty);
   });
 
+  test('vectors written by 0.1.0 stay valid after the model split', () async {
+    // The spec 0.1.0 wrote for one runtime, from its single model file.
+    const written = VectorSpec(
+      model: 'multilingual-e5-small',
+      modelSha256:
+          'f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193',
+      tokenizerSha256:
+          'f506f58211e106df29344ebb12ac760c962e03cacb60bd8a44d51b90b3952600',
+      runtime: 'test-runtime',
+      dims: 384,
+      windows: 'first512',
+    );
+    await SemanticPageIndex(
+      VectorCollection.open(tmp.path, spec: written),
+      fakeEmbed,
+    ).index('book', pages, read).drain<void>();
+
+    final reopened = VectorCollection.open(tmp.path, spec: spec);
+    expect(reopened.needsRebuild, isFalse);
+    expect(reopened.groups['book']!.complete, isTrue);
+    expect(reopened.groups['book']!.pages, 90);
+  });
+
   test('a spec change starts the book over', () async {
     var vectors = VectorCollection.open(tmp.path, spec: spec);
     await SemanticPageIndex(

@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.2.0] - 2026-12-12
+
+### Changed
+
+- **Breaking:** `E5Model` pins the model as two files, the graph
+  `model.onnx` and its weights `model.onnx.data` (ONNX external data, each
+  weight on a 64 KiB boundary), plus `tokenizer.e5tk` and `LICENSE`.
+  ONNX Runtime memory-maps the weights instead of copying them: on a
+  Nothing A142, anonymous memory over 300 pages falls from +187 to +88 MB
+  and the load spike from +247 to +65 MB `VmHWM`; on a Mac the added peak
+  falls from 386–406 to 162–177 MB. `E5Model.files` lists every pinned
+  file; `checkSizes` and `verifyHashes` check all four.
+- The files ship as `e5-small-v2.tar.gz`, public on Hugging Face at
+  `jasonholtdigital/searchlight-e5-small`. `tool/model/split.py` and
+  `tool/model/build_archive.py` rebuild them byte for byte from the
+  Xenova export.
+
+### Kept
+
+- Vectors are unchanged. `SemanticPageIndex.spec` names
+  `E5Model.sourceModelSha256`, the hash of 0.1.0's single model file, so
+  vectors written by 0.1.0 open without a rebuild. Apps download the new
+  files once.
+
+### Added
+
+- `tool/memory/attribute.dart`: where indexing memory goes on a Mac.
 ## [0.1.0] - 2026-12-11
 
 ### Added

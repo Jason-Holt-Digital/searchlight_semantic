@@ -56,6 +56,7 @@ Future<void> benchWorker(List<Object?> message) async {
         int.parse(params[1]),
         params[2],
       ),
+      'ort' => await bench.ort(int.parse(params[0])),
       'index' => await bench.index(
         params.isEmpty ? null : int.parse(params[0]),
       ),
@@ -365,6 +366,46 @@ final class Bench {
   }
 
   static const _device = MethodChannel('semf/device');
+
+  /// Memory of the worker alone on Android: loads it and embeds [count]
+  /// library pages read up front, sampling `VmRSS`, `VmHWM`, `RssAnon` and
+  /// `RssFile` (the memory-mapped weights count as `RssFile`).
+  Future<Map<String, Object?>> ort(int count) async {
+    Map<String, int> proc() {
+      final s = File('/proc/self/status').readAsStringSync();
+      int f(String n) =>
+          int.parse(
+            RegExp('^$n:\\s+(\\d+) kB', multiLine: true).firstMatch(s)![1]!,
+          ) >>
+          10;
+      return {
+        for (final n in ['VmRSS', 'VmHWM', 'RssAnon', 'RssFile']) n: f(n),
+      };
+    }
+
+    await Future<void>.delayed(const Duration(seconds: 3));
+    final samples = <String, Object?>{'start': proc()};
+    final texts = _libraryPages(PdfPageIndex.disk('$_assets/pages'), count);
+    samples['textsRead'] = proc();
+    final worker = await EmbedWorker.start(_model);
+    samples['started'] = proc();
+    for (var i = 0; i < texts.length; i++) {
+      await worker.passage(texts[i]);
+      if ((i + 1) % 100 == 0) samples['page${i + 1}'] = proc();
+    }
+    final runtime = worker.runtime;
+    await worker.close();
+    samples['closed'] = proc();
+    await Future<void>.delayed(const Duration(seconds: 10));
+    samples['closed10s'] = proc();
+    log('ort ${jsonEncode(samples)}');
+    return {
+      'mode': 'ort',
+      'runtime': runtime,
+      'pages': texts.length,
+      'samples': samples,
+    };
+  }
 
   /// SEM-EX: adds a vector for each page of the `PdfPageIndex.disk` in
   /// `<assets>/pages` to a new `VectorCollection` with `SemanticPageIndex`,
