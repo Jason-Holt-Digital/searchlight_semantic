@@ -1,0 +1,1 @@
+{"arm":"read","ort":"","pages":10619,"seconds":2.11,"addedPeakMb":15,"samples":[{"at":"start","currentMb":7,"peakMb":7},{"at":"opened","currentMb":8,"peakMb":8},{"at":"read","currentMb":22,"peakMb":22,"chars":24479463},{"at":"end","currentMb":22,"peakMb":22}]}

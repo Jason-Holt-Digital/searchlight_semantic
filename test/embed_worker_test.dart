@@ -34,10 +34,17 @@ void main() {
     isA<EmbedException>().having((e) => e.failure, 'failure', failure),
   );
 
-  /// A model directory with the real tokenizer and a model file of
-  /// [modelBytes] zero bytes.
+  /// A model directory with the real weights, tokenizer and license, and a
+  /// graph file of [modelBytes] zero bytes.
   E5Model zeros(int modelBytes) {
-    File(model.tokenizerPath).copySync('${temp.path}/${E5Model.tokenizerFile}');
+    for (final name in [
+      E5Model.weightsFile,
+      E5Model.tokenizerFile,
+      E5Model.licenseFile,
+    ]) {
+      Link('${temp.path}/$name')
+          .createSync(File('${model.directory}/$name').absolute.path);
+    }
     File('${temp.path}/${E5Model.modelFile}').openSync(mode: FileMode.write)
       ..truncateSync(modelBytes)
       ..closeSync();
@@ -62,6 +69,12 @@ void main() {
         expect(await copy.verifyHashes(), isFalse);
       },
     );
+
+    test('checkSizes needs the weights file next to the graph', () {
+      final copy = zeros(E5Model.modelBytes);
+      File('${copy.directory}/${E5Model.weightsFile}').deleteSync();
+      expect(copy.checkSizes, fails(EmbedFailure.missingFile));
+    });
   });
 
   group('EmbedWorker.start fails without throwing past the caller', () {

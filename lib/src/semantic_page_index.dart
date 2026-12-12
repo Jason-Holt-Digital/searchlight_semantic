@@ -61,10 +61,11 @@ final class SemanticPageIndex {
 
   /// The spec of vectors from [E5Model]'s files run on ONNX Runtime
   /// [runtime] (see [EmbedWorker.runtime]): the first 512 tokens of each
-  /// page, int8.
+  /// page, int8. It names [E5Model.sourceModelSha256], so vectors written
+  /// with 0.1.0's single model file stay valid.
   static VectorSpec spec(String runtime) => VectorSpec(
     model: 'multilingual-e5-small',
-    modelSha256: E5Model.modelSha256,
+    modelSha256: E5Model.sourceModelSha256,
     tokenizerSha256: E5Model.tokenizerSha256,
     runtime: runtime,
     dims: E5Model.dims,
