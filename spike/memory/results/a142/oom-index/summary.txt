@@ -1,0 +1,20 @@
+2026-12-12T15:28:59 target 99999 pause None survived       load 3704 pages 1000 lowest 3460 last 3774 pauses 0 lowMemory False
+2026-12-12T15:32:37 target  650 pause None survived       load 637 pages 1000 lowest 729 last 927 pauses 0 lowMemory False
+2026-12-12T15:36:51 target  550 pause None killed         load 492 pages  100 lowest 324 last 324 pauses 0 lowMemory False
+2026-12-12T15:38:19 target  450 pause None survived       load 379 pages 1000 lowest 238 last 326 pauses 0 lowMemory False
+2026-12-12T15:43:31 target  350 pause None killed         load 417 pages    0 lowest None last 417 pauses 0 lowMemory False
+2026-12-12T15:44:18 target  250 pause None killed         load 274 pages    0 lowest None last 274 pauses 0 lowMemory False
+2026-12-12T15:45:09 target  150 pause None killed         load 216 pages    0 lowest None last 216 pauses 0 lowMemory False
+2026-12-12T15:45:46 target  600 pause None survived       load 520 pages 1000 lowest 416 last 498 pauses 0 lowMemory False
+2026-12-12T15:50:57 target  500 pause None survived       load 445 pages 1000 lowest 248 last 270 pauses 0 lowMemory False
+2026-12-12T15:56:50 target  550 pause None killed         load 505 pages   50 lowest 388 last 388 pauses 0 lowMemory False
+2026-12-12T15:57:40 target  450 pause None survived       load 392 pages 1000 lowest 189 last 200 pauses 0 lowMemory True
+2026-12-12T16:09:04 target  650 pause None survived       load 598 pages 1000 lowest 495 last 511 pauses 0 lowMemory False
+2026-12-12T16:14:28 target  500 pause None survived       load 481 pages 1000 lowest 396 last 400 pauses 0 lowMemory False
+2026-12-12T16:19:48 target  600 pause None survived       load 518 pages 1000 lowest 466 last 507 pauses 0 lowMemory False
+2026-12-12T16:25:08 target  550 pause 400  killed         load 565 pages    0 lowest None last 368 pauses 1 lowMemory False
+2026-12-12T16:28:21 target  550 pause None killed         load 477 pages  700 lowest 181 last 284 pauses 0 lowMemory True
+2026-12-12T16:38:01 target  550 pause 400  stayed paused  load 517 pages   50 lowest 399 last 399 pauses 1 lowMemory False
+2026-12-12T16:41:49 target  500 pause 400  survived       load 521 pages 1000 lowest 515 last 539 pauses 0 lowMemory False
+2026-12-12T16:46:44 target  550 pause 400  stayed paused  load 479 pages   50 lowest 452 last 452 pauses 1 lowMemory False
+2026-12-12T16:50:11 target  550 pause None survived       load 509 pages 1000 lowest 366 last 430 pauses 0 lowMemory False

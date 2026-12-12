@@ -129,6 +129,16 @@ abstract final class SemanticCapability {
     DevicePlatform.linux: 450,
   };
 
+  /// The free memory, in MiB, under which indexing pauses once the model is
+  /// loaded, for `IndexingPacer.minAvailableMemoryMb`; the app closes the
+  /// worker during the pause, and loading it again needs
+  /// [minAvailableMemoryMb]. Android: in full-indexing sweeps on the Nothing
+  /// A142 with the split model, the last reading before each kill during
+  /// indexing was 284 to 388 MB, and pausing here and closing the worker left 2 of 3 runs
+  /// alive at a level that killed 3 of 4 without it. Other platforms have
+  /// not been measured and do not pause for memory.
+  static const minIndexingMemoryMb = {DevicePlatform.android: 400};
+
   /// The oldest supported OS: a major version, or the Android API level.
   static const minOsVersion = {
     DevicePlatform.iOS: 17,

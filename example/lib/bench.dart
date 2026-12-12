@@ -41,6 +41,11 @@ Future<void> benchWorker(List<Object?> message) async {
       'bench' => await bench.embed(),
       'tok' => await bench.tokenizer(json: params[0] == 'json'),
       'oom' => await bench.outOfMemory(int.parse(params[0])),
+      'oomindex' => await bench.outOfMemoryIndex(
+        int.parse(params[0]),
+        int.parse(params[1]),
+        params.length > 2 ? int.parse(params[2]) : null,
+      ),
       'status' => bench.status(),
       'threads' => await bench.threads(
         int.parse(params[0]),
@@ -263,10 +268,10 @@ final class Bench {
 
   /// Fills memory with incompressible ballast until the OS reports at most
   /// [targetMb] available (ActivityManager's availMem on Android,
-  /// `os_proc_available_memory` on iOS), then loads the worker under the
-  /// load guard, embeds every page, closes it, and samples memory 2, 10 and
-  /// 30 s later with the ballast still held.
-  Future<Map<String, Object?>> outOfMemory(int targetMb) async {
+  /// `os_proc_available_memory` on iOS). Returns the ballast and the steps.
+  Future<(List<Pointer<Uint64>>, List<Map<String, Object?>>)> _fill(
+    int targetMb,
+  ) async {
     const chunk = 32 << 20;
     final ballast = <Pointer<Uint64>>[];
     var seed = 0x9E3779B97F4A7C15;
@@ -292,15 +297,28 @@ final class Bench {
       }
       ballast.add(p);
     }
+    return (ballast, steps);
+  }
+
+  /// Records and clears a load marker a killed sweep run left behind, so it
+  /// does not block this load.
+  LoadGuardState _clearGuard() {
+    final previous = SemanticLoadGuard(dir).state;
+    if (previous != LoadGuardState.clear) {
+      File('$dir/${SemanticLoadGuard.markerName}').deleteSync();
+    }
+    return previous;
+  }
+
+  /// Loads the worker under the load guard with [targetMb] available, then
+  /// embeds every page, closes it, and samples memory 2, 10 and 30 s later
+  /// with the ballast still held.
+  Future<Map<String, Object?>> outOfMemory(int targetMb) async {
+    final (ballast, steps) = await _fill(targetMb);
     try {
       final pages = _pages;
       final memory = <String, Object?>{'beforeLoad': await _memory()};
-      // A sweep kills the app on purpose, so a marker left by the run
-      // before is recorded and cleared instead of blocking this load.
-      final previous = SemanticLoadGuard(dir).state;
-      if (previous != LoadGuardState.clear) {
-        File('$dir/${SemanticLoadGuard.markerName}').deleteSync();
-      }
+      final previous = _clearGuard();
       final guard = SemanticLoadGuard(dir)..begin();
       log(
         'loading with ${_available(memory['beforeLoad']! as Map)} MB available',
@@ -338,6 +356,111 @@ final class Bench {
         'memory': memory,
         'end': await _memory(),
       };
+    } finally {
+      ballast.forEach(malloc.free);
+    }
+  }
+
+  /// Full indexing under memory pressure: fills ballast to [targetMb]
+  /// available, then indexes up to [limit] pages of `<assets>/pages` into a
+  /// new `VectorCollection` with `SemanticPageIndex`, as `index` does,
+  /// logging memory every 50 pages so a kill leaves the last reading in
+  /// `progress.log`. With [pauseMb], reads memory after every page and,
+  /// under it, closes the worker and loads it again once
+  /// `SemanticCapability` passes, as an app pausing for low memory does.
+  Future<Map<String, Object?>> outOfMemoryIndex(
+    int targetMb,
+    int limit, [
+    int? pauseMb,
+  ]) async {
+    final (ballast, steps) = await _fill(targetMb);
+    try {
+      final memory = <String, Object?>{'beforeLoad': await _memory()};
+      final previous = _clearGuard();
+      final pdf = PdfPageIndex.disk('$_assets/pages');
+      final out = Directory('$dir/vectors');
+      if (out.existsSync()) out.deleteSync(recursive: true);
+      final guard = SemanticLoadGuard(dir)..begin();
+      var worker = await EmbedWorker.start(_model);
+      var pauses = 0;
+      try {
+        memory['modelLoaded'] = await _memory();
+        log('loaded ${jsonEncode(memory['modelLoaded'])}');
+        final vectors = VectorCollection.open(
+          out.path,
+          spec: SemanticPageIndex.spec(worker.runtime),
+        );
+        var pages = 0;
+        int? lowest;
+        Future<Float32List> embed(String text) async {
+          final v = await worker.passage(text);
+          pages++;
+          if (pages == 1) guard.succeeded();
+          if (pages % 50 == 0) {
+            final m = await _memory();
+            lowest = math.min(lowest ?? _available(m), _available(m));
+            log('page $pages ${jsonEncode(m)}');
+          }
+          if (pauseMb != null) {
+            var m = await _memory();
+            if (_available(m) < pauseMb) {
+              pauses++;
+              log('pause at page $pages ${jsonEncode(m)}');
+              await worker.close();
+              final floor = SemanticCapability
+                  .minAvailableMemoryMb[DevicePlatform.android]!;
+              final waited = Stopwatch()..start();
+              while (_available(m = await _memory()) < floor) {
+                if (waited.elapsed > const Duration(minutes: 3)) {
+                  log('stayed paused ${jsonEncode(m)}');
+                  throw const _StayedPaused();
+                }
+                await Future<void>.delayed(const Duration(seconds: 2));
+              }
+              log(
+                'resume after ${waited.elapsed.inSeconds} s '
+                '${jsonEncode(m)}',
+              );
+              worker = await EmbedWorker.start(_model);
+            }
+          }
+          return v;
+        }
+
+        final indexer = SemanticPageIndex(vectors, embed);
+        var left = limit;
+        var outcome = 'survived';
+        try {
+          for (final book in pdf.bookIds) {
+            if (left <= 0) break;
+            final numbers = pdf.pages(book).take(left).toList();
+            left -= numbers.length;
+            await indexer
+                .index(book, numbers, (n) => pdf.readPages(book, n))
+                .drain<void>();
+          }
+        } on _StayedPaused {
+          outcome = 'stayed paused';
+        }
+        memory
+          ..['afterPages'] = await _memory()
+          ..['lowestAvailableDuringPagesMb'] = lowest;
+        log('oomindex outcome $outcome');
+        return {
+          'mode': 'oomindex',
+          'targetMb': targetMb,
+          'guardAtStart': previous.name,
+          'outcome': outcome,
+          'pages': pages,
+          'pauseMb': pauseMb,
+          'pauses': pauses,
+          'steps': steps,
+          'memory': memory,
+          'peak': Memory.read().toJson(),
+        };
+      } finally {
+        await worker.close();
+      }
     } finally {
       ballast.forEach(malloc.free);
     }
@@ -903,4 +1026,9 @@ final class Bench {
           .toList(),
     };
   }
+}
+
+/// Thrown out of an embed when memory did not come back within the wait.
+final class _StayedPaused implements Exception {
+  const _StayedPaused();
 }

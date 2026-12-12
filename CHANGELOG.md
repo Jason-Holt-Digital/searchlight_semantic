@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.2.1] - 2026-12-12
+
+### Added
+
+- Indexing pauses when memory runs low. `DeviceConditions` carries
+  `availableMemoryMb` and Android's `lowMemory`; `IndexingPacer` takes
+  `minAvailableMemoryMb` and returns `PauseReason.lowMemory` under it or
+  when `lowMemory` is set. The pause ends as soon as memory is back; close
+  the worker during it, so loading again waits for
+  `SemanticCapability.minAvailableMemoryMb`. `PauseReason.lowMemory` is a
+  new last value; exhaustive switches over `PauseReason` need a case.
+- `SemanticCapability.minIndexingMemoryMb`: Android 400 MB, from
+  full-indexing out-of-memory sweeps on a Nothing A142 with the split
+  model. Other platforms are not measured and have no entry.
+- Example bench mode `oomindex TARGET PAGES [PAUSE]`: full indexing under
+  memory pressure, optionally pausing and closing the worker under PAUSE.
+
+### Unchanged
+
+- The available-memory floors for a load. The full-indexing sweep killed
+  runs that loaded with 477 to 565 MB available, so Android stays at 650 MB.
+
 ## [0.2.0] - 2026-12-12
 
 ### Changed

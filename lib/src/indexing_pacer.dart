@@ -34,12 +34,14 @@ enum ThermalState {
 /// platform.
 final class DeviceConditions {
   /// Conditions with [thermal] heat; the rest default to a charging device
-  /// with a full battery and power saving off.
+  /// with a full battery, power saving off and memory not read.
   const DeviceConditions({
     required this.thermal,
     this.powerSaving = false,
     this.batteryLevel = 1,
     this.charging = true,
+    this.availableMemoryMb,
+    this.lowMemory = false,
   });
 
   /// The device's heat.
@@ -53,6 +55,13 @@ final class DeviceConditions {
 
   /// Whether the device is on external power.
   final bool charging;
+
+  /// Memory this app can still use, in MiB, read as `DeviceFacts` reads
+  /// it; null when the platform does not report it.
+  final int? availableMemoryMb;
+
+  /// `ActivityManager.MemoryInfo.lowMemory` on Android; false elsewhere.
+  final bool lowMemory;
 }
 
 /// Why indexing is paused.
@@ -66,15 +75,22 @@ enum PauseReason {
 
   /// The battery is under [IndexingPacer.lowBattery] and not charging.
   lowBattery,
+
+  /// Android reports low memory, or less than
+  /// [IndexingPacer.minAvailableMemoryMb] is free.
+  lowMemory,
 }
 
 /// Decides from [DeviceConditions] whether indexing runs or pauses, so it
 /// stays cool and spares the battery.
 ///
-/// Indexing pauses at [ThermalState.fair] (Android moderate) or above, in
-/// power saving, and on a low battery that is not charging. After heat it
-/// resumes only once the device has read [ThermalState.nominal] for
-/// [coolDown], counted from the first nominal reading. Pass each pause to `SemanticPageIndex.pause`,
+/// Indexing pauses when memory runs low, at [ThermalState.fair] (Android
+/// moderate) or above, in power saving, and on a low battery that is not
+/// charging. A memory pause ends as soon as memory is back; close the
+/// worker during it, so the load's capability check decides when it comes
+/// back. After heat it resumes only once the device has read
+/// [ThermalState.nominal] for [coolDown], counted from the first nominal
+/// reading. Pass each pause to `SemanticPageIndex.pause`,
 /// which holds after the page being embedded:
 ///
 /// ```dart
@@ -84,11 +100,13 @@ enum PauseReason {
 /// Call [update] on every platform change and at least every 30 seconds,
 /// so a heat pause ends on time.
 final class IndexingPacer {
-  /// A pacer that waits [coolDown] after heat and pauses under
-  /// [lowBattery]. [clock] is for tests.
+  /// A pacer that waits [coolDown] after heat, pauses under [lowBattery],
+  /// and pauses under [minAvailableMemoryMb] when it is given. [clock] is
+  /// for tests.
   IndexingPacer({
     this.coolDown = const Duration(minutes: 2),
     this.lowBattery = 0.2,
+    this.minAvailableMemoryMb,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -97,6 +115,11 @@ final class IndexingPacer {
 
   /// The battery level under which indexing pauses when not charging.
   final double lowBattery;
+
+  /// The free memory, in MiB, under which indexing pauses; null never
+  /// pauses for it. `SemanticCapability.minIndexingMemoryMb` holds the
+  /// measured levels.
+  final int? minAvailableMemoryMb;
 
   final DateTime Function() _clock;
   bool _cooling = false;
@@ -117,7 +140,14 @@ final class IndexingPacer {
       _nominalSince ??= now;
       _cooling = now.difference(_nominalSince!) < coolDown;
     }
-    return _pausedFor = _cooling
+    final available = conditions.availableMemoryMb;
+    final floor = minAvailableMemoryMb;
+    final lowMemory =
+        conditions.lowMemory ||
+        (available != null && floor != null && available < floor);
+    return _pausedFor = lowMemory
+        ? PauseReason.lowMemory
+        : _cooling
         ? PauseReason.heat
         : conditions.powerSaving
         ? PauseReason.powerSaving
