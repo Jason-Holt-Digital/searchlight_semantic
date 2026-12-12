@@ -22,7 +22,7 @@ Import the single public library `package:searchlight_semantic/searchlight_seman
 | Gate download and load on device specs | `SemanticCapability`, `DeviceFacts`, `Capability`, `CapabilityProblem` | Pure-Dart check of platform, CPU architecture, OS version, total memory, low-memory flag, and available memory |
 | Detect OS kills during load | `SemanticLoadGuard`, `LoadGuardState` | Marker file written before load and cleared after the first successful embed; blocks after two consecutive unfinished loads |
 | Embed queries and pages off the UI isolate | `EmbedWorker`, `EmbedException`, `EmbedFailure` | One CPU ONNX Runtime session on a worker isolate; serves queries ahead of queued passages |
-| Pace indexing and order the books | `IndexingPacer`, `DeviceConditions`, `ThermalState`, `PauseReason`, `IndexingQueue` | Pauses for heat, power saving and low battery with a 2-minute cool-down; indexes the open book, its Set and recent books first |
+| Pace indexing and order the books | `IndexingPacer`, `DeviceConditions`, `ThermalState`, `PauseReason`, `IndexingQueue` | Pauses for low memory, heat, power saving and low battery with a 2-minute cool-down; indexes the open book, its Set and recent books first |
 | Build and resume per-page vectors | `SemanticPageIndex`, `SemanticProgress`, `PageBatchReader` | Embeds pages into Searchlight's `VectorCollection` in resumable 32-page batches with `pause()`, `resume()`, cancellation, and `SemanticPageIndex.spec()` |
 | Tokenize text directly | `E5Tokenizer` | Zero-parse Dart port of `multilingual-e5-small`'s XLM-RoBERTa SentencePiece unigram tokenizer reading `tokenizer.e5tk` |
 
@@ -135,7 +135,7 @@ Pass `totalMemoryMb` and `availableMemoryMb` in **MiB** (`bytes >> 20`).
 | Total physical memory (all platforms) | `>= 2560` MiB (`minTotalMemoryMb`) | OS-reported physical RAM (`ProcessInfo.physicalMemory` on iOS, `ActivityManager.MemoryInfo.totalMem` on Android, `hw.memsize` via `sysctlbyname` on macOS, and OS equivalents on Windows and Linux) | Excludes nominal 2 GB devices (which report below 2,560 MiB) while allowing nominal 3 GB devices (which report about 2.7 to 2.9 GiB after kernel reservation). No 2 GB or 3 GB physical device has been measured. |
 | Low-memory flag (Android) | `lowMemory == false` | `ActivityManager.MemoryInfo.lowMemory` on Android; `false` elsewhere | Blocks loads when Android reports active system memory pressure. |
 | Available memory — iOS | `>= 400` MiB | `os_proc_available_memory() >> 20` | Remaining headroom under iOS's per-app memory limit (about 3.07 GB on the tested iPhone 14 Pro; other apps' memory does not count against this limit). On the iPhone 14 Pro, model load plus 300 pages survived 10 of 10 runs at 230 to 426 MiB available and was killed by iOS during load 2 of 2 times at 170 and 196 MiB. That workload added 311 MiB of peak over the app just before the load. Full indexing (page index, batches, vectors) added 379 MiB over the app with the page index already open, and 403 MiB over app start, counting the 24 MiB the open page index takes. The floor takes the larger: the lowest survivor plus 92 MiB plus about 70 MiB of margin. |
-| Available memory — Android | `>= 650` MiB (plus `lowMemory == false`) | `ActivityManager.MemoryInfo.availMem >> 20` | System-wide available memory. On the Nothing A142 (7.4 GB RAM, 4 GB zram swap), 600 MiB was the lowest tested level with zero kills for model load plus 300 pages (6 of 6 survived at 578 to 806 MiB; 8 of 10 died between 73 and 491 MiB). Full indexing adds up to 39 MiB more (275 against 236 MiB `VmHWM`), which sets 650 MiB. The floor sits well above the resident peak because full zram swap causes `availMem` to overstate free memory. |
+| Available memory — Android | `>= 650` MiB (plus `lowMemory == false`) | `ActivityManager.MemoryInfo.availMem >> 20` | System-wide available memory. On the Nothing A142 (7.4 GB RAM, 4 GB zram swap), 600 MiB was the lowest tested level with zero kills for model load plus 300 pages (6 of 6 survived at 578 to 806 MiB; 8 of 10 died between 73 and 491 MiB). Full indexing adds up to 39 MiB more (275 against 236 MiB `VmHWM`), which sets 650 MiB. A full-indexing sweep with the split model (0.2.1) killed runs that loaded with 477 to 565 MiB, so it stays. The floor sits well above the resident peak because full zram swap causes `availMem` to overstate free memory. |
 | Available memory — macOS, Windows, Linux | `>= 450` MiB | System available memory (for example, `total * kern.memorystatus_level ~/ 100` via `sysctlbyname` on macOS) | Set to the iPhone peak (~300 MB) plus a 150 MB margin; not measured via an out-of-memory sweep on desktop. |
 
 ```dart
@@ -364,21 +364,24 @@ Future<void> reindexBookWithControls({
 
 ### Pacing indexing for heat and battery
 
-Indexing a large library takes hours when it is paced, so tell readers so before they turn semantic search on. `IndexingPacer` decides from `DeviceConditions` (thermal state, power saving, battery level, charging) whether indexing runs; `IndexingQueue` decides which book goes next.
+Indexing a large library takes hours when it is paced, so tell readers so before they turn semantic search on. `IndexingPacer` decides from `DeviceConditions` (free memory, thermal state, power saving, battery level, charging) whether indexing runs; `IndexingQueue` decides which book goes next.
 
 | Condition | Rule |
 | --- | --- |
+| Memory | Pause under `minAvailableMemoryMb` (pass `SemanticCapability.minIndexingMemoryMb[platform]`; Android 400 MB, other platforms unset) or while Android reports `lowMemory`. Resume as soon as memory is back. Close the worker during the pause, so the next load waits for `SemanticCapability.check`. |
 | Heat | Pause at `ThermalState.fair` or above (iOS `fair`, Android `THERMAL_STATUS_MODERATE`). Resume only after every reading for `coolDown` (2 minutes) was `nominal` (Android none or light). |
 | Power saving | Pause while Low Power Mode or battery saver is on. |
 | Battery | Pause under `lowBattery` (20%) when not charging. |
 | Order | The open book, then its Set, then recently opened books, then the rest. `bump` moves a group to the front, for example a Set the reader searched before its vectors were ready. |
 
 ```dart
-final pacer = IndexingPacer();
+final pacer = IndexingPacer(
+  minAvailableMemoryMb: SemanticCapability.minIndexingMemoryMb[platform],
+);
 final queue = IndexingQueue()
   ..order(open: openBook, set: openSet, recent: recentBooks, rest: allBooks);
 
-// On every thermal, power or battery change, and at least every 30 s:
+// On every memory, thermal, power or battery change, and at least every 30 s:
 void onDeviceChange(DeviceConditions conditions) =>
     pacer.update(conditions) == null ? indexer.resume() : indexer.pause();
 
@@ -478,6 +481,18 @@ Where the rest goes, on the Mac with 0.1.0 (2 runs each): the tokenizer 11 MB; e
 
 Results: [Mac](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/mac), [A142](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/a142). Reproduce on a Mac with `dart build cli -t tool/memory/attribute.dart`; on Android with the bench's `ort 300` mode.
 
+### Full indexing under memory pressure (0.2.1)
+
+The out-of-memory sweeps above ran model load and 300 pages. This one ran full indexing with the split model on the Nothing A142 (Android 16, on the charger at 100%, battery 31 to 39 °C): the bench's `oomindex` mode fills the app's own process with incompressible ballast until `availMem` reaches the target, then indexes 1,000 library pages through `SemanticPageIndex`, reading memory every 50 pages. 20 runs, each run's `availMem` at load and outcome:
+
+| Reaction | Survived, `availMem` at load | Killed, `availMem` at load (last reading) |
+| --- | --- | --- |
+| None | 379, 392, 445, 481, 509, 518, 520, 598, 637 MB (9 runs) | 216, 274 and 417 MB during the load; 477 (284), 492 (324) and 505 (388) MB while indexing |
+| Pause under 400 MB and close the worker, load again at 650 MB | 521 MB (no pause needed); 479 and 517 MB stayed paused for 3 minutes, alive | 565 MB, while paused (368) |
+
+At the levels that killed 3 of 4 runs without a reaction (loads at 477 to 509 MB), 2 of 3 runs with it stayed alive. In every pause run the pause came within 28 to 44 pages. Survivors without a reaction also read under 400 MB (189 to 396 MB at their lowest), so `availMem` does not separate the two outcomes; the ballast in the app's own process makes it the first thing the low-memory killer takes, which is harsher than other apps filling memory. `SemanticCapability.minIndexingMemoryMb` is 400 MB on Android from these runs; the load floor stays at 650 MB, because runs that loaded with 477 to 565 MB available were killed.
+
+Results: [A142 sweep](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/a142/oom-index) (`summary.txt` from `tool/memory/oom_index_summary.py progress.log`). Reproduce with `tool/run_android.sh SERIAL OUT oomindex TARGET 1000 [400]`.
 ### Memory and out-of-memory thresholds (SEM-F, SEM-4)
 
 These ran 0.1.0's single model file.

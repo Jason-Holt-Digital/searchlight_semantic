@@ -110,4 +110,44 @@ void main() {
       ],
     );
   });
+
+  group('memory', () {
+    DeviceConditions free(int mb, {bool low = false}) => DeviceConditions(
+      thermal: ThermalState.nominal,
+      availableMemoryMb: mb,
+      lowMemory: low,
+    );
+
+    test('pauses under the floor and resumes as soon as memory is back', () {
+      final paced = IndexingPacer(minAvailableMemoryMb: 300, clock: () => now);
+      expect(paced.update(free(299)), PauseReason.lowMemory);
+      expect(paced.update(free(300)), isNull);
+    });
+
+    test("pauses when Android reports low memory, whatever is free", () {
+      expect(pacer.update(free(4000, low: true)), PauseReason.lowMemory);
+    });
+
+    test('without a floor or a reading, free memory does not pause', () {
+      expect(pacer.update(free(10)), isNull);
+      final paced = IndexingPacer(minAvailableMemoryMb: 300, clock: () => now);
+      expect(paced.update(cool), isNull);
+    });
+
+    test('names memory before heat, and the heat cool-down still runs', () {
+      final paced = IndexingPacer(minAvailableMemoryMb: 300, clock: () => now);
+      expect(
+        paced.update(
+          const DeviceConditions(
+            thermal: ThermalState.fair,
+            availableMemoryMb: 100,
+          ),
+        ),
+        PauseReason.lowMemory,
+      );
+      expect(paced.update(free(1000)), PauseReason.heat);
+      now = now.add(const Duration(minutes: 2));
+      expect(paced.update(free(1000)), isNull);
+    });
+  });
 }
