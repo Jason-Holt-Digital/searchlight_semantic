@@ -134,7 +134,7 @@ Pass `totalMemoryMb` and `availableMemoryMb` in **MiB** (`bytes >> 20`).
 | --- | --- | --- | --- |
 | Total physical memory (all platforms) | `>= 2560` MiB (`minTotalMemoryMb`) | OS-reported physical RAM (`ProcessInfo.physicalMemory` on iOS, `ActivityManager.MemoryInfo.totalMem` on Android, `hw.memsize` via `sysctlbyname` on macOS, and OS equivalents on Windows and Linux) | Excludes nominal 2 GB devices (which report below 2,560 MiB) while allowing nominal 3 GB devices (which report about 2.7 to 2.9 GiB after kernel reservation). No 2 GB or 3 GB physical device has been measured. |
 | Low-memory flag (Android) | `lowMemory == false` | `ActivityManager.MemoryInfo.lowMemory` on Android; `false` elsewhere | Blocks loads when Android reports active system memory pressure. |
-| Available memory — iOS | `>= 400` MiB | `os_proc_available_memory() >> 20` | Remaining headroom under iOS's per-app memory limit (about 3.07 GB on the tested iPhone 14 Pro; other apps' memory does not count against this limit). On the iPhone 14 Pro, model load plus 300 pages survived 10 of 10 runs at 230 to 426 MiB available and was killed by iOS during load 2 of 2 times at 170 and 196 MiB. That workload added 311 MiB of peak over the app just before the load. Full indexing (page index, batches, vectors) added 379 MiB over the app with the page index already open, and 403 MiB over app start, counting the 24 MiB the open page index takes. The floor takes the larger: the lowest survivor plus 92 MiB plus about 70 MiB of margin. |
+| Available memory — iOS | `>= 400` MiB | `os_proc_available_memory() >> 20` | Remaining headroom under iOS's per-app memory limit (about 3.07 GB on the tested iPhone 14 Pro; other apps' memory does not count against this limit). On the iPhone 14 Pro, model load plus 300 pages survived 10 of 10 runs at 230 to 426 MiB available and was killed by iOS during load 2 of 2 times at 170 and 196 MiB. That workload added 311 MiB of peak over the app just before the load. Full indexing (page index, batches, vectors) added 379 MiB over the app with the page index already open, and 403 MiB over app start, counting the 24 MiB the open page index takes. The floor takes the larger: the lowest survivor plus 92 MiB plus about 70 MiB of margin. A full-indexing sweep with the split model (0.2.2) killed runs only at 80 MiB or less before the load, and the lowest survivor loaded with 110 MiB, so 400 MiB now leaves room for the reader's own pages and rendering while indexing runs. |
 | Available memory — Android | `>= 650` MiB (plus `lowMemory == false`) | `ActivityManager.MemoryInfo.availMem >> 20` | System-wide available memory. On the Nothing A142 (7.4 GB RAM, 4 GB zram swap), 600 MiB was the lowest tested level with zero kills for model load plus 300 pages (6 of 6 survived at 578 to 806 MiB; 8 of 10 died between 73 and 491 MiB). Full indexing adds up to 39 MiB more (275 against 236 MiB `VmHWM`), which sets 650 MiB. A full-indexing sweep with the split model (0.2.1) killed runs that loaded with 477 to 565 MiB, so it stays. The floor sits well above the resident peak because full zram swap causes `availMem` to overstate free memory. |
 | Available memory — macOS, Windows, Linux | `>= 450` MiB | System available memory (for example, `total * kern.memorystatus_level ~/ 100` via `sysctlbyname` on macOS) | Set to the iPhone peak (~300 MB) plus a 150 MB margin; not measured via an out-of-memory sweep on desktop. |
 
@@ -368,7 +368,7 @@ Indexing a large library takes hours when it is paced, so tell readers so before
 
 | Condition | Rule |
 | --- | --- |
-| Memory | Pause under `minAvailableMemoryMb` (pass `SemanticCapability.minIndexingMemoryMb[platform]`; Android 400 MB, other platforms unset) or while Android reports `lowMemory`. Resume as soon as memory is back. Close the worker during the pause, so the next load waits for `SemanticCapability.check`. |
+| Memory | Pause under `minAvailableMemoryMb` (pass `SemanticCapability.minIndexingMemoryMb[platform]`; iOS 50 MB, Android 400 MB, desktop unset) or while Android reports `lowMemory`. Resume as soon as memory is back. Close the worker during the pause, so the next load waits for `SemanticCapability.check`. |
 | Heat | Pause at `ThermalState.fair` or above (iOS `fair`, Android `THERMAL_STATUS_MODERATE`). Resume only after every reading for `coolDown` (2 minutes) was `nominal` (Android none or light). |
 | Power saving | Pause while Low Power Mode or battery saver is on. |
 | Battery | Pause under `lowBattery` (20%) when not charging. |
@@ -493,6 +493,21 @@ The out-of-memory sweeps above ran model load and 300 pages. This one ran full i
 At the levels that killed 3 of 4 runs without a reaction (loads at 477 to 509 MB), 2 of 3 runs with it stayed alive. In every pause run the pause came within 28 to 44 pages. Survivors without a reaction also read under 400 MB (189 to 396 MB at their lowest), so `availMem` does not separate the two outcomes; the ballast in the app's own process makes it the first thing the low-memory killer takes, which is harsher than other apps filling memory. `SemanticCapability.minIndexingMemoryMb` is 400 MB on Android from these runs; the load floor stays at 650 MB, because runs that loaded with 477 to 565 MB available were killed.
 
 Results: [A142 sweep](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/a142/oom-index) (`summary.txt` from `tool/memory/oom_index_summary.py progress.log`). Reproduce with `tool/run_android.sh SERIAL OUT oomindex TARGET 1000 [400]`.
+
+### Full indexing under memory pressure on iOS (0.2.2)
+
+The same `oomindex` sweep on an iPhone 14 Pro (Holtnet, iOS 27.2.1, release build, on the charger, thermal nominal to fair), with ballast filled until `os_proc_available_memory` reached the target. The app's limit was about 3,071 MB of `phys_footprint`, and iOS kills the app when it reaches it, so in-process ballast is the same pressure Jetsam applies. 18 runs of 1,000 library pages, available memory before the load and outcome:
+
+| Reaction | Survived, available before load (lowest while indexing) | Killed, available before load (last reading) |
+| --- | --- | --- |
+| None | 110 (28), 138 (61), 141 (60), 144 (60), 174 (96), 200 (124), 300 (221), 399 (317) MB (8 runs) | 13, 40 and 49 MB during the load; 73 (8), 78 (1) and 80 (9) MB while indexing |
+| Pause under 50 MB and close the worker | 73, 74, 74 and 110 MB: each paused within 50 pages and stayed paused for 3 minutes, alive (67 to 100 MB after closing) | none |
+
+The load adds about 37 MB and indexing about 40 MB more, so a run needs about 80 MB over the app; it died only when available memory reached 1 to 10 MB. At the levels that killed 3 of 3 runs while indexing (73 to 80 MB), 4 of 4 runs with the pause stayed alive. `SemanticCapability.minIndexingMemoryMb` is 50 MB on iOS from these runs. The iOS load floor stays at 400 MB: the lowest survivor loaded with 110 MB, and the floor also has to cover the reader's own pages and rendering while indexing runs.
+
+Added peak while indexing, same app and pages (`index 1000`, `phys_footprint` lifetime peak over the opened page index): 0.1.0's single file +356 and +377 MB (peak 418 and 420 MB); 0.2.0's split files +139 and +153 MB (peak 195 and 196 MB).
+
+Results: [iPhone sweep](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/iphone/oom-index), [indexing peak](https://github.com/Jason-Holt-Digital/searchlight_semantic/tree/main/spike/memory/results/iphone/index). Reproduce with `tool/run_ios.sh UDID OUT oomindex TARGET 1000 [50]`.
 ### Memory and out-of-memory thresholds (SEM-F, SEM-4)
 
 These ran 0.1.0's single model file.

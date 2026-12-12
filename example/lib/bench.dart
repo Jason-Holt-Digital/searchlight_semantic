@@ -407,8 +407,10 @@ final class Bench {
               pauses++;
               log('pause at page $pages ${jsonEncode(m)}');
               await worker.close();
-              final floor = SemanticCapability
-                  .minAvailableMemoryMb[DevicePlatform.android]!;
+              final floor =
+                  SemanticCapability.minAvailableMemoryMb[Platform.isIOS
+                      ? DevicePlatform.iOS
+                      : DevicePlatform.android]!;
               final waited = Stopwatch()..start();
               while (_available(m = await _memory()) < floor) {
                 if (waited.elapsed > const Duration(minutes: 3)) {

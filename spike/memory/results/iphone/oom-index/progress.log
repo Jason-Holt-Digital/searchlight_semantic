@@ -1,0 +1,1891 @@
+2026-12-12T18:10:58.824270 worker start index 1000
+2026-12-12T18:10:59.383279 book 1: 0 pages, 0.0 min
+2026-12-12T18:10:59.385890 book 2: 0 pages, 0.0 min
+2026-12-12T18:11:15.789484 book 3: 165 pages, 0.3 min
+2026-12-12T18:11:15.791757 book 4: 165 pages, 0.3 min
+2026-12-12T18:11:36.786835 book 5: 398 pages, 0.6 min
+2026-12-12T18:11:47.915374 book 6: 519 pages, 0.8 min
+2026-12-12T18:11:57.617465 book 7: 630 pages, 1.0 min
+2026-12-12T18:12:01.212288 book 8: 724 pages, 1.0 min
+2026-12-12T18:12:06.824002 book 9: 850 pages, 1.1 min
+2026-12-12T18:12:39.725773 worker start index 1000
+2026-12-12T18:12:40.117292 book 1: 0 pages, 0.0 min
+2026-12-12T18:12:40.119241 book 2: 0 pages, 0.0 min
+2026-12-12T18:12:56.491198 book 3: 165 pages, 0.3 min
+2026-12-12T18:12:56.493696 book 4: 165 pages, 0.3 min
+2026-12-12T18:13:17.901771 book 5: 398 pages, 0.6 min
+2026-12-12T18:13:31.078424 book 6: 519 pages, 0.9 min
+2026-12-12T18:13:44.062554 book 7: 630 pages, 1.1 min
+2026-12-12T18:13:48.765568 book 8: 724 pages, 1.2 min
+2026-12-12T18:13:56.062523 book 9: 850 pages, 1.3 min
+2026-12-12T18:14:06.475663 book 10: 995 pages, 1.4 min
+2026-12-12T18:14:06.615169 book 11: 1000 pages, 1.4 min
+2026-12-12T18:14:12.465662 worker start index 1000
+2026-12-12T18:14:12.836860 book 1: 0 pages, 0.0 min
+2026-12-12T18:14:12.839140 book 2: 0 pages, 0.0 min
+2026-12-12T18:14:33.948199 book 3: 165 pages, 0.4 min
+2026-12-12T18:14:33.951389 book 4: 165 pages, 0.4 min
+2026-12-12T18:15:01.767128 book 5: 398 pages, 0.8 min
+2026-12-12T18:15:16.366505 book 6: 519 pages, 1.1 min
+2026-12-12T18:15:29.061091 book 7: 630 pages, 1.3 min
+2026-12-12T18:15:33.755596 book 8: 724 pages, 1.4 min
+2026-12-12T18:15:41.154518 book 9: 850 pages, 1.5 min
+2026-12-12T18:15:54.479733 book 10: 995 pages, 1.7 min
+2026-12-12T18:15:54.683994 book 11: 1000 pages, 1.7 min
+2026-12-12T18:16:17.189609 worker start index 1000
+2026-12-12T18:16:17.390447 book 1: 0 pages, 0.0 min
+2026-12-12T18:16:17.393214 book 2: 0 pages, 0.0 min
+2026-12-12T18:16:34.197780 book 3: 165 pages, 0.3 min
+2026-12-12T18:16:34.200983 book 4: 165 pages, 0.3 min
+2026-12-12T18:17:00.744453 book 5: 398 pages, 0.7 min
+2026-12-12T18:17:15.045797 book 6: 519 pages, 1.0 min
+2026-12-12T18:17:27.455065 book 7: 630 pages, 1.2 min
+2026-12-12T18:17:31.978787 book 8: 724 pages, 1.2 min
+2026-12-12T18:17:39.017401 book 9: 850 pages, 1.4 min
+2026-12-12T18:17:48.872687 book 10: 995 pages, 1.5 min
+2026-12-12T18:17:49.010150 book 11: 1000 pages, 1.5 min
+2026-12-12T18:17:55.310849 worker start index 1000
+2026-12-12T18:17:55.477459 book 1: 0 pages, 0.0 min
+2026-12-12T18:17:55.479429 book 2: 0 pages, 0.0 min
+2026-12-12T18:18:16.661053 book 3: 165 pages, 0.4 min
+2026-12-12T18:18:16.664192 book 4: 165 pages, 0.4 min
+2026-12-12T18:18:43.690330 book 5: 398 pages, 0.8 min
+2026-12-12T18:18:58.012501 book 6: 519 pages, 1.0 min
+2026-12-12T18:19:10.422231 book 7: 630 pages, 1.3 min
+2026-12-12T18:19:14.958688 book 8: 724 pages, 1.3 min
+2026-12-12T18:19:22.014410 book 9: 850 pages, 1.4 min
+2026-12-12T18:19:31.887590 book 10: 995 pages, 1.6 min
+2026-12-12T18:19:32.025227 book 11: 1000 pages, 1.6 min
+2026-12-12T18:19:54.562708 worker start oomindex 400 1000
+2026-12-12T18:19:54.564089 ballast 0 MB available 3009 current 62
+2026-12-12T18:19:54.578462 ballast 32 MB available 2953 current 118
+2026-12-12T18:19:54.594040 ballast 64 MB available 2897 current 174
+2026-12-12T18:19:54.612618 ballast 96 MB available 2864 current 207
+2026-12-12T18:19:54.627039 ballast 128 MB available 2832 current 239
+2026-12-12T18:19:54.641444 ballast 160 MB available 2800 current 271
+2026-12-12T18:19:54.655068 ballast 192 MB available 2767 current 304
+2026-12-12T18:19:54.667708 ballast 224 MB available 2735 current 336
+2026-12-12T18:19:54.687034 ballast 256 MB available 2703 current 368
+2026-12-12T18:19:54.702081 ballast 288 MB available 2670 current 401
+2026-12-12T18:19:54.714514 ballast 320 MB available 2638 current 433
+2026-12-12T18:19:54.726517 ballast 352 MB available 2606 current 465
+2026-12-12T18:19:54.737331 ballast 384 MB available 2573 current 498
+2026-12-12T18:19:54.747516 ballast 416 MB available 2541 current 530
+2026-12-12T18:19:54.757806 ballast 448 MB available 2509 current 562
+2026-12-12T18:19:54.768809 ballast 480 MB available 2477 current 594
+2026-12-12T18:19:54.780321 ballast 512 MB available 2447 current 624
+2026-12-12T18:19:54.793713 ballast 544 MB available 2415 current 656
+2026-12-12T18:19:54.855564 ballast 576 MB available 2383 current 688
+2026-12-12T18:19:54.869191 ballast 608 MB available 2350 current 721
+2026-12-12T18:19:54.880324 ballast 640 MB available 2318 current 753
+2026-12-12T18:19:54.894245 ballast 672 MB available 2286 current 785
+2026-12-12T18:19:54.906417 ballast 704 MB available 2254 current 817
+2026-12-12T18:19:54.916941 ballast 736 MB available 2221 current 850
+2026-12-12T18:19:54.928433 ballast 768 MB available 2190 current 881
+2026-12-12T18:19:54.939176 ballast 800 MB available 2158 current 913
+2026-12-12T18:19:54.952376 ballast 832 MB available 2126 current 945
+2026-12-12T18:19:54.968868 ballast 864 MB available 2094 current 977
+2026-12-12T18:19:54.985077 ballast 896 MB available 2061 current 1010
+2026-12-12T18:19:55.021832 ballast 928 MB available 2029 current 1042
+2026-12-12T18:19:55.037212 ballast 960 MB available 1997 current 1074
+2026-12-12T18:19:55.052244 ballast 992 MB available 1964 current 1107
+2026-12-12T18:19:55.071935 ballast 1024 MB available 1932 current 1139
+2026-12-12T18:19:55.088423 ballast 1056 MB available 1900 current 1171
+2026-12-12T18:19:55.147128 ballast 1088 MB available 1867 current 1204
+2026-12-12T18:19:55.182434 ballast 1120 MB available 1835 current 1236
+2026-12-12T18:19:55.238761 ballast 1152 MB available 1805 current 1266
+2026-12-12T18:19:55.252213 ballast 1184 MB available 1773 current 1298
+2026-12-12T18:19:55.273656 ballast 1216 MB available 1741 current 1330
+2026-12-12T18:19:55.283721 ballast 1248 MB available 1708 current 1363
+2026-12-12T18:19:55.293597 ballast 1280 MB available 1676 current 1395
+2026-12-12T18:19:55.304877 ballast 1312 MB available 1644 current 1427
+2026-12-12T18:19:55.316630 ballast 1344 MB available 1611 current 1460
+2026-12-12T18:19:55.329368 ballast 1376 MB available 1579 current 1492
+2026-12-12T18:19:55.351112 ballast 1408 MB available 1547 current 1524
+2026-12-12T18:19:55.373084 ballast 1440 MB available 1514 current 1557
+2026-12-12T18:19:55.388905 ballast 1472 MB available 1482 current 1589
+2026-12-12T18:19:55.401402 ballast 1504 MB available 1450 current 1621
+2026-12-12T18:19:55.416739 ballast 1536 MB available 1417 current 1654
+2026-12-12T18:19:55.450285 ballast 1568 MB available 1388 current 1683
+2026-12-12T18:19:55.462411 ballast 1600 MB available 1355 current 1716
+2026-12-12T18:19:55.489478 ballast 1632 MB available 1323 current 1748
+2026-12-12T18:19:55.509908 ballast 1664 MB available 1290 current 1781
+2026-12-12T18:19:55.523627 ballast 1696 MB available 1258 current 1813
+2026-12-12T18:19:55.539506 ballast 1728 MB available 1225 current 1846
+2026-12-12T18:19:55.553506 ballast 1760 MB available 1193 current 1878
+2026-12-12T18:19:55.566979 ballast 1792 MB available 1164 current 1907
+2026-12-12T18:19:55.579023 ballast 1824 MB available 1131 current 1940
+2026-12-12T18:19:55.596467 ballast 1856 MB available 1099 current 1972
+2026-12-12T18:19:55.613782 ballast 1888 MB available 1066 current 2005
+2026-12-12T18:19:55.626682 ballast 1920 MB available 1034 current 2037
+2026-12-12T18:19:55.653515 ballast 1952 MB available 1001 current 2070
+2026-12-12T18:19:55.679168 ballast 1984 MB available 969 current 2102
+2026-12-12T18:19:55.701285 ballast 2016 MB available 939 current 2132
+2026-12-12T18:19:55.714856 ballast 2048 MB available 907 current 2164
+2026-12-12T18:19:55.736510 ballast 2080 MB available 874 current 2197
+2026-12-12T18:19:55.750867 ballast 2112 MB available 842 current 2229
+2026-12-12T18:19:55.762430 ballast 2144 MB available 809 current 2262
+2026-12-12T18:19:55.775874 ballast 2176 MB available 777 current 2294
+2026-12-12T18:19:55.794563 ballast 2208 MB available 744 current 2327
+2026-12-12T18:19:55.812542 ballast 2240 MB available 713 current 2358
+2026-12-12T18:19:55.827309 ballast 2272 MB available 683 current 2388
+2026-12-12T18:19:55.840437 ballast 2304 MB available 650 current 2421
+2026-12-12T18:19:55.861477 ballast 2336 MB available 618 current 2453
+2026-12-12T18:19:55.901194 ballast 2368 MB available 585 current 2486
+2026-12-12T18:19:55.938534 ballast 2400 MB available 557 current 2514
+2026-12-12T18:19:55.978411 ballast 2432 MB available 525 current 2546
+2026-12-12T18:19:55.996708 ballast 2464 MB available 492 current 2579
+2026-12-12T18:19:56.037904 ballast 2496 MB available 460 current 2611
+2026-12-12T18:19:56.068251 ballast 2528 MB available 428 current 2643
+2026-12-12T18:19:56.095580 ballast 2560 MB available 399 current 2672
+2026-12-12T18:19:56.918897 loaded {"currentMb":2713,"peakMb":2713,"availableMb":358,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:03.473930 page 50 {"currentMb":2741,"peakMb":2746,"availableMb":330,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:10.656499 page 100 {"currentMb":2746,"peakMb":2747,"availableMb":325,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:17.939995 page 150 {"currentMb":2746,"peakMb":2751,"availableMb":325,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:24.152492 page 200 {"currentMb":2748,"peakMb":2751,"availableMb":323,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:31.162962 page 250 {"currentMb":2751,"peakMb":2753,"availableMb":320,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:39.331276 page 300 {"currentMb":2752,"peakMb":2755,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:46.522385 page 350 {"currentMb":2754,"peakMb":2756,"availableMb":317,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:53.058283 page 400 {"currentMb":2754,"peakMb":2757,"availableMb":317,"totalMb":null,"activityManager":null}
+2026-12-12T18:20:59.364953 page 450 {"currentMb":2752,"peakMb":2757,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:05.847274 page 500 {"currentMb":2752,"peakMb":2757,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:11.984542 page 550 {"currentMb":2752,"peakMb":2757,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:18.194478 page 600 {"currentMb":2752,"peakMb":2758,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:22.463178 page 650 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:24.840689 page 700 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:27.830245 page 750 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:31.559081 page 800 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:34.021260 page 850 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:38.006882 page 900 {"currentMb":2753,"peakMb":2758,"availableMb":318,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:40.798638 page 950 {"currentMb":2752,"peakMb":2758,"availableMb":319,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:44.232673 page 1000 {"currentMb":2754,"peakMb":2758,"availableMb":317,"totalMb":null,"activityManager":null}
+2026-12-12T18:21:44.235820 oomindex outcome survived
+2026-12-12T18:22:11.626981 worker start oomindex 300 1000
+2026-12-12T18:22:11.627285 ballast 0 MB available 3013 current 58
+2026-12-12T18:22:11.648006 ballast 32 MB available 2932 current 139
+2026-12-12T18:22:11.663165 ballast 64 MB available 2899 current 172
+2026-12-12T18:22:11.679854 ballast 96 MB available 2867 current 204
+2026-12-12T18:22:11.696858 ballast 128 MB available 2834 current 237
+2026-12-12T18:22:11.713046 ballast 160 MB available 2802 current 269
+2026-12-12T18:22:11.732316 ballast 192 MB available 2770 current 301
+2026-12-12T18:22:11.751496 ballast 224 MB available 2737 current 334
+2026-12-12T18:22:11.766508 ballast 256 MB available 2705 current 366
+2026-12-12T18:22:11.781840 ballast 288 MB available 2673 current 398
+2026-12-12T18:22:11.794042 ballast 320 MB available 2640 current 431
+2026-12-12T18:22:11.804904 ballast 352 MB available 2608 current 463
+2026-12-12T18:22:11.815132 ballast 384 MB available 2576 current 495
+2026-12-12T18:22:11.826007 ballast 416 MB available 2544 current 527
+2026-12-12T18:22:11.835268 ballast 448 MB available 2512 current 559
+2026-12-12T18:22:11.844848 ballast 480 MB available 2479 current 592
+2026-12-12T18:22:11.854068 ballast 512 MB available 2449 current 622
+2026-12-12T18:22:11.863298 ballast 544 MB available 2416 current 655
+2026-12-12T18:22:11.872446 ballast 576 MB available 2384 current 687
+2026-12-12T18:22:11.881628 ballast 608 MB available 2352 current 719
+2026-12-12T18:22:11.891032 ballast 640 MB available 2320 current 751
+2026-12-12T18:22:11.900297 ballast 672 MB available 2287 current 784
+2026-12-12T18:22:11.909566 ballast 704 MB available 2255 current 816
+2026-12-12T18:22:11.919293 ballast 736 MB available 2223 current 848
+2026-12-12T18:22:11.928512 ballast 768 MB available 2192 current 879
+2026-12-12T18:22:11.937768 ballast 800 MB available 2160 current 911
+2026-12-12T18:22:11.946985 ballast 832 MB available 2127 current 944
+2026-12-12T18:22:11.956097 ballast 864 MB available 2095 current 976
+2026-12-12T18:22:11.965264 ballast 896 MB available 2063 current 1008
+2026-12-12T18:22:11.974784 ballast 928 MB available 2031 current 1040
+2026-12-12T18:22:11.984011 ballast 960 MB available 1998 current 1073
+2026-12-12T18:22:11.993132 ballast 992 MB available 1966 current 1105
+2026-12-12T18:22:12.002287 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:22:12.011466 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:22:12.020581 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:22:12.029873 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:22:12.039011 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:22:12.048273 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:22:12.058489 ballast 1216 MB available 1739 current 1332
+2026-12-12T18:22:12.070026 ballast 1248 MB available 1711 current 1360
+2026-12-12T18:22:12.079836 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:22:12.089016 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:22:12.098443 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:22:12.107573 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:22:12.116770 ballast 1408 MB available 1549 current 1522
+2026-12-12T18:22:12.126211 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:22:12.135649 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:22:12.145855 ballast 1504 MB available 1452 current 1619
+2026-12-12T18:22:12.155962 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:22:12.165745 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:22:12.175385 ballast 1600 MB available 1358 current 1713
+2026-12-12T18:22:12.184875 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:22:12.194476 ballast 1664 MB available 1293 current 1778
+2026-12-12T18:22:12.204264 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:22:12.214058 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:22:12.223832 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:22:12.233566 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:22:12.243208 ballast 1824 MB available 1131 current 1940
+2026-12-12T18:22:12.253271 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:22:12.263140 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:22:12.273054 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:22:12.282761 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:22:12.292844 ballast 1984 MB available 971 current 2100
+2026-12-12T18:22:12.303295 ballast 2016 MB available 939 current 2132
+2026-12-12T18:22:12.317429 ballast 2048 MB available 906 current 2165
+2026-12-12T18:22:12.328652 ballast 2080 MB available 877 current 2194
+2026-12-12T18:22:12.501732 ballast 2112 MB available 844 current 2227
+2026-12-12T18:22:12.714146 ballast 2144 MB available 812 current 2259
+2026-12-12T18:22:12.726889 ballast 2176 MB available 779 current 2292
+2026-12-12T18:22:12.737814 ballast 2208 MB available 747 current 2324
+2026-12-12T18:22:12.748090 ballast 2240 MB available 714 current 2357
+2026-12-12T18:22:12.758340 ballast 2272 MB available 682 current 2389
+2026-12-12T18:22:12.770093 ballast 2304 MB available 650 current 2421
+2026-12-12T18:22:12.783426 ballast 2336 MB available 620 current 2451
+2026-12-12T18:22:12.797886 ballast 2368 MB available 588 current 2483
+2026-12-12T18:22:12.809992 ballast 2400 MB available 556 current 2515
+2026-12-12T18:22:12.841929 ballast 2432 MB available 523 current 2548
+2026-12-12T18:22:12.857377 ballast 2464 MB available 491 current 2580
+2026-12-12T18:22:12.870334 ballast 2496 MB available 458 current 2613
+2026-12-12T18:22:12.884189 ballast 2528 MB available 426 current 2645
+2026-12-12T18:22:12.898288 ballast 2560 MB available 394 current 2677
+2026-12-12T18:22:12.909767 ballast 2592 MB available 361 current 2710
+2026-12-12T18:22:12.920614 ballast 2624 MB available 332 current 2739
+2026-12-12T18:22:12.931246 ballast 2656 MB available 300 current 2771
+2026-12-12T18:22:13.469017 loaded {"currentMb":2807,"peakMb":2807,"availableMb":264,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:19.021800 page 50 {"currentMb":2841,"peakMb":2842,"availableMb":230,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:24.473813 page 100 {"currentMb":2842,"peakMb":2846,"availableMb":229,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:29.971881 page 150 {"currentMb":2842,"peakMb":2847,"availableMb":229,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:34.387146 page 200 {"currentMb":2844,"peakMb":2847,"availableMb":227,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:39.410114 page 250 {"currentMb":2848,"peakMb":2848,"availableMb":223,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:44.545020 page 300 {"currentMb":2849,"peakMb":2852,"availableMb":222,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:50.570951 page 350 {"currentMb":2849,"peakMb":2852,"availableMb":222,"totalMb":null,"activityManager":null}
+2026-12-12T18:22:56.265236 page 400 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:02.261978 page 450 {"currentMb":2848,"peakMb":2853,"availableMb":223,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:08.564859 page 500 {"currentMb":2848,"peakMb":2853,"availableMb":223,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:14.206682 page 550 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:19.977194 page 600 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:24.192311 page 650 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:26.526910 page 700 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:29.366522 page 750 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:32.542761 page 800 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:34.885815 page 850 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:38.818138 page 900 {"currentMb":2850,"peakMb":2853,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:41.685185 page 950 {"currentMb":2850,"peakMb":2854,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:45.091034 page 1000 {"currentMb":2850,"peakMb":2854,"availableMb":221,"totalMb":null,"activityManager":null}
+2026-12-12T18:23:45.094370 oomindex outcome survived
+2026-12-12T18:24:10.950799 worker start oomindex 200 1000
+2026-12-12T18:24:10.951551 ballast 0 MB available 2985 current 86
+2026-12-12T18:24:10.978489 ballast 32 MB available 2932 current 139
+2026-12-12T18:24:10.996933 ballast 64 MB available 2900 current 171
+2026-12-12T18:24:11.010877 ballast 96 MB available 2867 current 204
+2026-12-12T18:24:11.035489 ballast 128 MB available 2834 current 237
+2026-12-12T18:24:11.062501 ballast 160 MB available 2802 current 269
+2026-12-12T18:24:11.089074 ballast 192 MB available 2770 current 301
+2026-12-12T18:24:11.108343 ballast 224 MB available 2737 current 334
+2026-12-12T18:24:11.127268 ballast 256 MB available 2705 current 366
+2026-12-12T18:24:11.148662 ballast 288 MB available 2672 current 399
+2026-12-12T18:24:11.161588 ballast 320 MB available 2640 current 431
+2026-12-12T18:24:11.176692 ballast 352 MB available 2608 current 463
+2026-12-12T18:24:11.191884 ballast 384 MB available 2576 current 495
+2026-12-12T18:24:11.205077 ballast 416 MB available 2544 current 527
+2026-12-12T18:24:11.218228 ballast 448 MB available 2511 current 560
+2026-12-12T18:24:11.231822 ballast 480 MB available 2479 current 592
+2026-12-12T18:24:11.243360 ballast 512 MB available 2447 current 624
+2026-12-12T18:24:11.254389 ballast 544 MB available 2416 current 655
+2026-12-12T18:24:11.264740 ballast 576 MB available 2384 current 687
+2026-12-12T18:24:11.276161 ballast 608 MB available 2352 current 719
+2026-12-12T18:24:11.285607 ballast 640 MB available 2320 current 751
+2026-12-12T18:24:11.294970 ballast 672 MB available 2287 current 784
+2026-12-12T18:24:11.304282 ballast 704 MB available 2255 current 816
+2026-12-12T18:24:11.314319 ballast 736 MB available 2222 current 849
+2026-12-12T18:24:11.323814 ballast 768 MB available 2190 current 881
+2026-12-12T18:24:11.333017 ballast 800 MB available 2158 current 913
+2026-12-12T18:24:11.342322 ballast 832 MB available 2127 current 944
+2026-12-12T18:24:11.351582 ballast 864 MB available 2095 current 976
+2026-12-12T18:24:11.360753 ballast 896 MB available 2063 current 1008
+2026-12-12T18:24:11.369991 ballast 928 MB available 2030 current 1041
+2026-12-12T18:24:11.379385 ballast 960 MB available 1998 current 1073
+2026-12-12T18:24:11.388585 ballast 992 MB available 1966 current 1105
+2026-12-12T18:24:11.397942 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:24:11.407265 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:24:11.417777 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:24:11.427218 ballast 1120 MB available 1836 current 1235
+2026-12-12T18:24:11.436670 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:24:11.446262 ballast 1184 MB available 1775 current 1296
+2026-12-12T18:24:11.455457 ballast 1216 MB available 1742 current 1329
+2026-12-12T18:24:11.464535 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:24:11.473702 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:24:11.483540 ballast 1312 MB available 1645 current 1426
+2026-12-12T18:24:11.493362 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:24:11.502619 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:24:11.511866 ballast 1408 MB available 1548 current 1523
+2026-12-12T18:24:11.521071 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:24:11.530276 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:24:11.539476 ballast 1504 MB available 1451 current 1620
+2026-12-12T18:24:11.548566 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:24:11.558036 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:24:11.567214 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:24:11.576506 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:24:11.585988 ballast 1664 MB available 1292 current 1779
+2026-12-12T18:24:11.596166 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:24:11.606130 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:24:11.616015 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:24:11.625573 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:24:11.635029 ballast 1824 MB available 1130 current 1941
+2026-12-12T18:24:11.644865 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:24:11.654604 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:24:11.664318 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:24:11.674425 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:24:11.684279 ballast 1984 MB available 971 current 2100
+2026-12-12T18:24:11.694078 ballast 2016 MB available 939 current 2132
+2026-12-12T18:24:11.703945 ballast 2048 MB available 906 current 2165
+2026-12-12T18:24:11.713394 ballast 2080 MB available 874 current 2197
+2026-12-12T18:24:11.723914 ballast 2112 MB available 845 current 2226
+2026-12-12T18:24:11.734558 ballast 2144 MB available 812 current 2259
+2026-12-12T18:24:11.745635 ballast 2176 MB available 780 current 2291
+2026-12-12T18:24:11.757410 ballast 2208 MB available 747 current 2324
+2026-12-12T18:24:12.100108 ballast 2240 MB available 715 current 2356
+2026-12-12T18:24:12.159210 ballast 2272 MB available 682 current 2389
+2026-12-12T18:24:12.171254 ballast 2304 MB available 650 current 2421
+2026-12-12T18:24:12.182939 ballast 2336 MB available 618 current 2453
+2026-12-12T18:24:12.196485 ballast 2368 MB available 585 current 2486
+2026-12-12T18:24:12.209238 ballast 2400 MB available 556 current 2515
+2026-12-12T18:24:12.223364 ballast 2432 MB available 524 current 2547
+2026-12-12T18:24:12.242015 ballast 2464 MB available 491 current 2580
+2026-12-12T18:24:12.254975 ballast 2496 MB available 459 current 2612
+2026-12-12T18:24:12.266781 ballast 2528 MB available 427 current 2644
+2026-12-12T18:24:12.282620 ballast 2560 MB available 394 current 2677
+2026-12-12T18:24:12.296182 ballast 2592 MB available 362 current 2709
+2026-12-12T18:24:12.314803 ballast 2624 MB available 329 current 2742
+2026-12-12T18:24:12.335256 ballast 2656 MB available 297 current 2774
+2026-12-12T18:24:12.350135 ballast 2688 MB available 265 current 2806
+2026-12-12T18:24:12.362538 ballast 2720 MB available 232 current 2839
+2026-12-12T18:24:12.375582 ballast 2752 MB available 200 current 2871
+2026-12-12T18:24:12.937183 loaded {"currentMb":2903,"peakMb":2903,"availableMb":168,"totalMb":null,"activityManager":null}
+2026-12-12T18:24:20.407340 page 50 {"currentMb":2937,"peakMb":2938,"availableMb":134,"totalMb":null,"activityManager":null}
+2026-12-12T18:24:28.094483 page 100 {"currentMb":2938,"peakMb":2942,"availableMb":133,"totalMb":null,"activityManager":null}
+2026-12-12T18:24:37.163461 page 150 {"currentMb":2938,"peakMb":2943,"availableMb":133,"totalMb":null,"activityManager":null}
+2026-12-12T18:24:44.269441 page 200 {"currentMb":2941,"peakMb":2943,"availableMb":130,"totalMb":null,"activityManager":null}
+2026-12-12T18:24:54.068189 page 250 {"currentMb":2944,"peakMb":2945,"availableMb":127,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:00.539094 page 300 {"currentMb":2943,"peakMb":2947,"availableMb":128,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:07.720031 page 350 {"currentMb":2943,"peakMb":2948,"availableMb":128,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:14.840734 page 400 {"currentMb":2944,"peakMb":2949,"availableMb":127,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:24.143110 page 450 {"currentMb":2945,"peakMb":2949,"availableMb":126,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:33.559750 page 500 {"currentMb":2946,"peakMb":2949,"availableMb":125,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:41.305552 page 550 {"currentMb":2944,"peakMb":2949,"availableMb":127,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:49.240195 page 600 {"currentMb":2944,"peakMb":2949,"availableMb":127,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:54.529248 page 650 {"currentMb":2946,"peakMb":2949,"availableMb":125,"totalMb":null,"activityManager":null}
+2026-12-12T18:25:57.394031 page 700 {"currentMb":2946,"peakMb":2949,"availableMb":125,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:01.097990 page 750 {"currentMb":2944,"peakMb":2949,"availableMb":127,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:06.167350 page 800 {"currentMb":2945,"peakMb":2949,"availableMb":126,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:09.931647 page 850 {"currentMb":2946,"peakMb":2949,"availableMb":125,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:14.580135 page 900 {"currentMb":2946,"peakMb":2949,"availableMb":125,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:17.912618 page 950 {"currentMb":2945,"peakMb":2949,"availableMb":126,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:23.028512 page 1000 {"currentMb":2947,"peakMb":2949,"availableMb":124,"totalMb":null,"activityManager":null}
+2026-12-12T18:26:23.034022 oomindex outcome survived
+2026-12-12T18:26:50.440149 worker start oomindex 150 1000
+2026-12-12T18:26:50.446617 ballast 0 MB available 3028 current 43
+2026-12-12T18:26:50.468775 ballast 32 MB available 2957 current 114
+2026-12-12T18:26:50.487265 ballast 64 MB available 2900 current 171
+2026-12-12T18:26:50.507928 ballast 96 MB available 2867 current 204
+2026-12-12T18:26:50.529306 ballast 128 MB available 2834 current 237
+2026-12-12T18:26:50.547314 ballast 160 MB available 2802 current 269
+2026-12-12T18:26:50.566980 ballast 192 MB available 2770 current 301
+2026-12-12T18:26:50.587692 ballast 224 MB available 2738 current 333
+2026-12-12T18:26:50.604492 ballast 256 MB available 2705 current 366
+2026-12-12T18:26:50.621787 ballast 288 MB available 2673 current 398
+2026-12-12T18:26:50.651562 ballast 320 MB available 2640 current 431
+2026-12-12T18:26:50.661896 ballast 352 MB available 2608 current 463
+2026-12-12T18:26:50.674088 ballast 384 MB available 2576 current 495
+2026-12-12T18:26:50.692462 ballast 416 MB available 2543 current 528
+2026-12-12T18:26:50.710556 ballast 448 MB available 2511 current 560
+2026-12-12T18:26:50.725562 ballast 480 MB available 2479 current 592
+2026-12-12T18:26:50.737216 ballast 512 MB available 2447 current 624
+2026-12-12T18:26:50.749249 ballast 544 MB available 2416 current 655
+2026-12-12T18:26:50.761978 ballast 576 MB available 2384 current 687
+2026-12-12T18:26:50.776226 ballast 608 MB available 2352 current 719
+2026-12-12T18:26:50.792710 ballast 640 MB available 2319 current 752
+2026-12-12T18:26:50.806683 ballast 672 MB available 2287 current 784
+2026-12-12T18:26:50.822363 ballast 704 MB available 2256 current 815
+2026-12-12T18:26:50.835973 ballast 736 MB available 2227 current 844
+2026-12-12T18:26:50.851927 ballast 768 MB available 2195 current 876
+2026-12-12T18:26:50.867103 ballast 800 MB available 2163 current 908
+2026-12-12T18:26:50.973263 ballast 832 MB available 2131 current 940
+2026-12-12T18:26:50.997537 ballast 864 MB available 2098 current 973
+2026-12-12T18:26:51.010679 ballast 896 MB available 2066 current 1005
+2026-12-12T18:26:51.022933 ballast 928 MB available 2033 current 1038
+2026-12-12T18:26:51.035727 ballast 960 MB available 2001 current 1070
+2026-12-12T18:26:51.049621 ballast 992 MB available 1970 current 1101
+2026-12-12T18:26:51.060241 ballast 1024 MB available 1938 current 1133
+2026-12-12T18:26:51.071660 ballast 1056 MB available 1906 current 1165
+2026-12-12T18:26:51.082441 ballast 1088 MB available 1873 current 1198
+2026-12-12T18:26:51.094161 ballast 1120 MB available 1841 current 1230
+2026-12-12T18:26:51.105517 ballast 1152 MB available 1809 current 1262
+2026-12-12T18:26:51.120781 ballast 1184 MB available 1777 current 1294
+2026-12-12T18:26:51.133366 ballast 1216 MB available 1744 current 1327
+2026-12-12T18:26:51.145718 ballast 1248 MB available 1712 current 1359
+2026-12-12T18:26:51.157355 ballast 1280 MB available 1680 current 1391
+2026-12-12T18:26:51.175887 ballast 1312 MB available 1650 current 1421
+2026-12-12T18:26:51.192061 ballast 1344 MB available 1618 current 1453
+2026-12-12T18:26:51.203788 ballast 1376 MB available 1586 current 1485
+2026-12-12T18:26:51.215983 ballast 1408 MB available 1553 current 1518
+2026-12-12T18:26:51.257696 ballast 1440 MB available 1521 current 1550
+2026-12-12T18:26:51.287662 ballast 1472 MB available 1489 current 1582
+2026-12-12T18:26:51.301906 ballast 1504 MB available 1456 current 1615
+2026-12-12T18:26:51.314831 ballast 1536 MB available 1424 current 1647
+2026-12-12T18:26:51.331750 ballast 1568 MB available 1391 current 1680
+2026-12-12T18:26:51.345744 ballast 1600 MB available 1359 current 1712
+2026-12-12T18:26:51.358260 ballast 1632 MB available 1326 current 1745
+2026-12-12T18:26:51.369809 ballast 1664 MB available 1297 current 1774
+2026-12-12T18:26:51.380377 ballast 1696 MB available 1265 current 1806
+2026-12-12T18:26:51.392462 ballast 1728 MB available 1232 current 1839
+2026-12-12T18:26:51.403668 ballast 1760 MB available 1200 current 1871
+2026-12-12T18:26:51.414459 ballast 1792 MB available 1167 current 1904
+2026-12-12T18:26:51.426541 ballast 1824 MB available 1135 current 1936
+2026-12-12T18:26:51.438968 ballast 1856 MB available 1102 current 1969
+2026-12-12T18:26:51.452969 ballast 1888 MB available 1073 current 1998
+2026-12-12T18:26:51.468550 ballast 1920 MB available 1040 current 2031
+2026-12-12T18:26:51.479903 ballast 1952 MB available 1008 current 2063
+2026-12-12T18:26:51.493234 ballast 1984 MB available 975 current 2096
+2026-12-12T18:26:51.505825 ballast 2016 MB available 943 current 2128
+2026-12-12T18:26:51.521224 ballast 2048 MB available 911 current 2160
+2026-12-12T18:26:51.538685 ballast 2080 MB available 878 current 2193
+2026-12-12T18:26:51.553084 ballast 2112 MB available 846 current 2225
+2026-12-12T18:26:51.567609 ballast 2144 MB available 816 current 2255
+2026-12-12T18:26:51.581998 ballast 2176 MB available 784 current 2287
+2026-12-12T18:26:51.593102 ballast 2208 MB available 751 current 2320
+2026-12-12T18:26:51.604098 ballast 2240 MB available 719 current 2352
+2026-12-12T18:26:51.615496 ballast 2272 MB available 686 current 2385
+2026-12-12T18:26:51.633259 ballast 2304 MB available 654 current 2417
+2026-12-12T18:26:51.661686 ballast 2336 MB available 622 current 2449
+2026-12-12T18:26:51.730121 ballast 2368 MB available 589 current 2482
+2026-12-12T18:26:51.755119 ballast 2400 MB available 557 current 2514
+2026-12-12T18:26:51.770165 ballast 2432 MB available 525 current 2546
+2026-12-12T18:26:51.793430 ballast 2464 MB available 492 current 2579
+2026-12-12T18:26:51.812431 ballast 2496 MB available 460 current 2611
+2026-12-12T18:26:51.833008 ballast 2528 MB available 427 current 2644
+2026-12-12T18:26:51.850086 ballast 2560 MB available 399 current 2672
+2026-12-12T18:26:51.876909 ballast 2592 MB available 366 current 2705
+2026-12-12T18:26:51.893921 ballast 2624 MB available 334 current 2737
+2026-12-12T18:26:51.907441 ballast 2656 MB available 302 current 2769
+2026-12-12T18:26:51.939818 ballast 2688 MB available 269 current 2802
+2026-12-12T18:26:51.998978 ballast 2720 MB available 237 current 2834
+2026-12-12T18:26:52.030134 ballast 2752 MB available 204 current 2867
+2026-12-12T18:26:52.056017 ballast 2784 MB available 172 current 2899
+2026-12-12T18:26:52.083010 ballast 2816 MB available 144 current 2927
+2026-12-12T18:26:52.839192 loaded {"currentMb":2970,"peakMb":2970,"availableMb":101,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:02.204893 page 50 {"currentMb":2997,"peakMb":3002,"availableMb":74,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:11.727611 page 100 {"currentMb":2998,"peakMb":3003,"availableMb":73,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:21.688491 page 150 {"currentMb":2999,"peakMb":3004,"availableMb":72,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:30.387520 page 200 {"currentMb":3002,"peakMb":3004,"availableMb":69,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:39.585359 page 250 {"currentMb":3006,"peakMb":3006,"availableMb":65,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:48.454654 page 300 {"currentMb":3005,"peakMb":3009,"availableMb":66,"totalMb":null,"activityManager":null}
+2026-12-12T18:27:55.995092 page 350 {"currentMb":3006,"peakMb":3009,"availableMb":65,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:03.495931 page 400 {"currentMb":3004,"peakMb":3009,"availableMb":67,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:10.624523 page 450 {"currentMb":3008,"peakMb":3009,"availableMb":63,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:18.937451 page 500 {"currentMb":3010,"peakMb":3013,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:25.781240 page 550 {"currentMb":3011,"peakMb":3013,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:33.589704 page 600 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:39.552885 page 650 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:42.732518 page 700 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:47.118238 page 750 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:51.586711 page 800 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:54.544426 page 850 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:28:59.738726 page 900 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:29:03.225740 page 950 {"currentMb":3007,"peakMb":3014,"availableMb":64,"totalMb":null,"activityManager":null}
+2026-12-12T18:29:07.460344 page 1000 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:29:07.464376 oomindex outcome survived
+2026-12-12T18:29:34.416728 worker start oomindex 100 1000
+2026-12-12T18:29:34.422958 ballast 0 MB available 2986 current 85
+2026-12-12T18:29:34.448852 ballast 32 MB available 2929 current 142
+2026-12-12T18:29:34.475910 ballast 64 MB available 2896 current 175
+2026-12-12T18:29:34.502537 ballast 96 MB available 2864 current 207
+2026-12-12T18:29:34.524435 ballast 128 MB available 2831 current 240
+2026-12-12T18:29:34.541799 ballast 160 MB available 2799 current 272
+2026-12-12T18:29:34.561560 ballast 192 MB available 2767 current 304
+2026-12-12T18:29:34.592428 ballast 224 MB available 2735 current 336
+2026-12-12T18:29:34.620270 ballast 256 MB available 2702 current 369
+2026-12-12T18:29:34.637355 ballast 288 MB available 2670 current 401
+2026-12-12T18:29:34.657792 ballast 320 MB available 2638 current 433
+2026-12-12T18:29:34.696210 ballast 352 MB available 2605 current 466
+2026-12-12T18:29:34.718172 ballast 384 MB available 2573 current 498
+2026-12-12T18:29:34.737136 ballast 416 MB available 2541 current 530
+2026-12-12T18:29:34.763147 ballast 448 MB available 2510 current 561
+2026-12-12T18:29:34.787395 ballast 480 MB available 2478 current 593
+2026-12-12T18:29:34.809880 ballast 512 MB available 2446 current 625
+2026-12-12T18:29:34.834357 ballast 544 MB available 2414 current 657
+2026-12-12T18:29:34.851261 ballast 576 MB available 2381 current 690
+2026-12-12T18:29:34.868679 ballast 608 MB available 2349 current 722
+2026-12-12T18:29:34.885783 ballast 640 MB available 2319 current 752
+2026-12-12T18:29:34.898481 ballast 672 MB available 2287 current 784
+2026-12-12T18:29:34.910330 ballast 704 MB available 2255 current 816
+2026-12-12T18:29:34.928291 ballast 736 MB available 2223 current 848
+2026-12-12T18:29:34.975370 ballast 768 MB available 2193 current 878
+2026-12-12T18:29:34.988406 ballast 800 MB available 2160 current 911
+2026-12-12T18:29:35.048535 ballast 832 MB available 2128 current 943
+2026-12-12T18:29:35.072424 ballast 864 MB available 2096 current 975
+2026-12-12T18:29:35.097627 ballast 896 MB available 2063 current 1008
+2026-12-12T18:29:35.114402 ballast 928 MB available 2031 current 1040
+2026-12-12T18:29:35.139126 ballast 960 MB available 1999 current 1072
+2026-12-12T18:29:35.157583 ballast 992 MB available 1966 current 1105
+2026-12-12T18:29:35.173690 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:29:35.197014 ballast 1056 MB available 1902 current 1169
+2026-12-12T18:29:35.211771 ballast 1088 MB available 1870 current 1201
+2026-12-12T18:29:35.228901 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:29:35.247603 ballast 1152 MB available 1805 current 1266
+2026-12-12T18:29:35.274846 ballast 1184 MB available 1774 current 1297
+2026-12-12T18:29:35.297883 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:29:35.311078 ballast 1248 MB available 1711 current 1360
+2026-12-12T18:29:35.329139 ballast 1280 MB available 1679 current 1392
+2026-12-12T18:29:35.350735 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:29:35.364927 ballast 1344 MB available 1614 current 1457
+2026-12-12T18:29:35.378476 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:29:35.390985 ballast 1408 MB available 1549 current 1522
+2026-12-12T18:29:35.403414 ballast 1440 MB available 1517 current 1554
+2026-12-12T18:29:35.417239 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:29:35.435656 ballast 1504 MB available 1452 current 1619
+2026-12-12T18:29:35.455587 ballast 1536 MB available 1423 current 1648
+2026-12-12T18:29:35.469048 ballast 1568 MB available 1391 current 1680
+2026-12-12T18:29:35.486869 ballast 1600 MB available 1358 current 1713
+2026-12-12T18:29:35.507166 ballast 1632 MB available 1326 current 1745
+2026-12-12T18:29:35.526376 ballast 1664 MB available 1293 current 1778
+2026-12-12T18:29:35.543466 ballast 1696 MB available 1261 current 1810
+2026-12-12T18:29:35.558916 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:29:35.574857 ballast 1760 MB available 1196 current 1875
+2026-12-12T18:29:35.594143 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:29:35.612367 ballast 1824 MB available 1134 current 1937
+2026-12-12T18:29:35.654657 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:29:35.671460 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:29:35.690037 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:29:35.710297 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:29:35.736289 ballast 1984 MB available 971 current 2100
+2026-12-12T18:29:35.767626 ballast 2016 MB available 941 current 2130
+2026-12-12T18:29:35.781749 ballast 2048 MB available 909 current 2162
+2026-12-12T18:29:35.805468 ballast 2080 MB available 876 current 2195
+2026-12-12T18:29:35.886395 ballast 2112 MB available 843 current 2228
+2026-12-12T18:29:35.920560 ballast 2144 MB available 811 current 2260
+2026-12-12T18:29:35.935979 ballast 2176 MB available 778 current 2293
+2026-12-12T18:29:35.949482 ballast 2208 MB available 746 current 2325
+2026-12-12T18:29:35.964539 ballast 2240 MB available 713 current 2358
+2026-12-12T18:29:35.978861 ballast 2272 MB available 685 current 2386
+2026-12-12T18:29:36.000895 ballast 2304 MB available 652 current 2419
+2026-12-12T18:29:36.019444 ballast 2336 MB available 620 current 2451
+2026-12-12T18:29:36.047995 ballast 2368 MB available 588 current 2483
+2026-12-12T18:29:36.075106 ballast 2400 MB available 555 current 2516
+2026-12-12T18:29:36.105570 ballast 2432 MB available 523 current 2548
+2026-12-12T18:29:36.130624 ballast 2464 MB available 490 current 2581
+2026-12-12T18:29:36.168068 ballast 2496 MB available 458 current 2613
+2026-12-12T18:29:36.201977 ballast 2528 MB available 429 current 2642
+2026-12-12T18:29:36.244826 ballast 2560 MB available 396 current 2675
+2026-12-12T18:29:36.269785 ballast 2592 MB available 364 current 2707
+2026-12-12T18:29:36.334452 ballast 2624 MB available 332 current 2739
+2026-12-12T18:29:36.440727 ballast 2656 MB available 302 current 2769
+2026-12-12T18:29:36.474203 ballast 2688 MB available 269 current 2802
+2026-12-12T18:29:36.535017 ballast 2720 MB available 237 current 2834
+2026-12-12T18:29:36.555795 ballast 2752 MB available 206 current 2865
+2026-12-12T18:29:36.576967 ballast 2784 MB available 174 current 2897
+2026-12-12T18:29:36.603200 ballast 2816 MB available 145 current 2926
+2026-12-12T18:29:36.642696 ballast 2848 MB available 112 current 2959
+2026-12-12T18:29:36.690582 ballast 2880 MB available 80 current 2991
+2026-12-12T18:29:38.389429 loaded {"currentMb":3031,"peakMb":3031,"availableMb":40,"totalMb":null,"activityManager":null}
+2026-12-12T18:29:50.578984 page 50 {"currentMb":3062,"peakMb":3067,"availableMb":9,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:02.955138 worker start oomindex 100 1000
+2026-12-12T18:30:02.957097 ballast 0 MB available 3009 current 62
+2026-12-12T18:30:02.977799 ballast 32 MB available 2929 current 142
+2026-12-12T18:30:02.989702 ballast 64 MB available 2896 current 175
+2026-12-12T18:30:02.999954 ballast 96 MB available 2863 current 208
+2026-12-12T18:30:03.012262 ballast 128 MB available 2831 current 240
+2026-12-12T18:30:03.024268 ballast 160 MB available 2798 current 273
+2026-12-12T18:30:03.034554 ballast 192 MB available 2766 current 305
+2026-12-12T18:30:03.044320 ballast 224 MB available 2734 current 337
+2026-12-12T18:30:03.053787 ballast 256 MB available 2702 current 369
+2026-12-12T18:30:03.063373 ballast 288 MB available 2669 current 402
+2026-12-12T18:30:03.072801 ballast 320 MB available 2637 current 434
+2026-12-12T18:30:03.082318 ballast 352 MB available 2605 current 466
+2026-12-12T18:30:03.092056 ballast 384 MB available 2573 current 498
+2026-12-12T18:30:03.101721 ballast 416 MB available 2541 current 530
+2026-12-12T18:30:03.113963 ballast 448 MB available 2508 current 563
+2026-12-12T18:30:03.127595 ballast 480 MB available 2478 current 593
+2026-12-12T18:30:03.138013 ballast 512 MB available 2445 current 626
+2026-12-12T18:30:03.147765 ballast 544 MB available 2413 current 658
+2026-12-12T18:30:03.158175 ballast 576 MB available 2381 current 690
+2026-12-12T18:30:03.168720 ballast 608 MB available 2349 current 722
+2026-12-12T18:30:03.178948 ballast 640 MB available 2316 current 755
+2026-12-12T18:30:03.188526 ballast 672 MB available 2284 current 787
+2026-12-12T18:30:03.198137 ballast 704 MB available 2252 current 819
+2026-12-12T18:30:03.207580 ballast 736 MB available 2219 current 852
+2026-12-12T18:30:03.216994 ballast 768 MB available 2187 current 884
+2026-12-12T18:30:03.226517 ballast 800 MB available 2156 current 915
+2026-12-12T18:30:03.235967 ballast 832 MB available 2124 current 947
+2026-12-12T18:30:03.245507 ballast 864 MB available 2092 current 979
+2026-12-12T18:30:03.254870 ballast 896 MB available 2060 current 1011
+2026-12-12T18:30:03.264178 ballast 928 MB available 2027 current 1044
+2026-12-12T18:30:03.273568 ballast 960 MB available 1995 current 1076
+2026-12-12T18:30:03.282876 ballast 992 MB available 1963 current 1108
+2026-12-12T18:30:03.292292 ballast 1024 MB available 1930 current 1141
+2026-12-12T18:30:03.302096 ballast 1056 MB available 1898 current 1173
+2026-12-12T18:30:03.313608 ballast 1088 MB available 1866 current 1205
+2026-12-12T18:30:03.326827 ballast 1120 MB available 1833 current 1238
+2026-12-12T18:30:03.354108 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:30:03.372681 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:30:03.495926 ballast 1216 MB available 1740 current 1331
+2026-12-12T18:30:03.552063 ballast 1248 MB available 1707 current 1364
+2026-12-12T18:30:03.568649 ballast 1280 MB available 1675 current 1396
+2026-12-12T18:30:03.588219 ballast 1312 MB available 1643 current 1428
+2026-12-12T18:30:03.606656 ballast 1344 MB available 1610 current 1461
+2026-12-12T18:30:03.617375 ballast 1376 MB available 1578 current 1493
+2026-12-12T18:30:03.628066 ballast 1408 MB available 1546 current 1525
+2026-12-12T18:30:03.638180 ballast 1440 MB available 1513 current 1558
+2026-12-12T18:30:03.647859 ballast 1472 MB available 1481 current 1590
+2026-12-12T18:30:03.658853 ballast 1504 MB available 1449 current 1622
+2026-12-12T18:30:03.669800 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:30:03.681221 ballast 1568 MB available 1387 current 1684
+2026-12-12T18:30:03.692862 ballast 1600 MB available 1354 current 1717
+2026-12-12T18:30:03.705894 ballast 1632 MB available 1322 current 1749
+2026-12-12T18:30:03.720267 ballast 1664 MB available 1289 current 1782
+2026-12-12T18:30:03.765255 ballast 1696 MB available 1257 current 1814
+2026-12-12T18:30:03.794069 ballast 1728 MB available 1224 current 1847
+2026-12-12T18:30:03.805567 ballast 1760 MB available 1192 current 1879
+2026-12-12T18:30:03.817910 ballast 1792 MB available 1162 current 1909
+2026-12-12T18:30:03.832493 ballast 1824 MB available 1130 current 1941
+2026-12-12T18:30:03.844247 ballast 1856 MB available 1098 current 1973
+2026-12-12T18:30:03.854642 ballast 1888 MB available 1065 current 2006
+2026-12-12T18:30:03.865575 ballast 1920 MB available 1033 current 2038
+2026-12-12T18:30:03.877746 ballast 1952 MB available 1000 current 2071
+2026-12-12T18:30:03.889588 ballast 1984 MB available 967 current 2104
+2026-12-12T18:30:03.900527 ballast 2016 MB available 938 current 2133
+2026-12-12T18:30:03.912481 ballast 2048 MB available 906 current 2165
+2026-12-12T18:30:03.928274 ballast 2080 MB available 873 current 2198
+2026-12-12T18:30:03.942717 ballast 2112 MB available 841 current 2230
+2026-12-12T18:30:03.958513 ballast 2144 MB available 808 current 2263
+2026-12-12T18:30:03.971602 ballast 2176 MB available 775 current 2296
+2026-12-12T18:30:03.983993 ballast 2208 MB available 743 current 2328
+2026-12-12T18:30:03.998409 ballast 2240 MB available 713 current 2358
+2026-12-12T18:30:04.014930 ballast 2272 MB available 681 current 2390
+2026-12-12T18:30:04.027901 ballast 2304 MB available 649 current 2422
+2026-12-12T18:30:04.048428 ballast 2336 MB available 616 current 2455
+2026-12-12T18:30:04.093565 ballast 2368 MB available 588 current 2483
+2026-12-12T18:30:04.109345 ballast 2400 MB available 556 current 2515
+2026-12-12T18:30:04.130996 ballast 2432 MB available 524 current 2547
+2026-12-12T18:30:04.153692 ballast 2464 MB available 492 current 2579
+2026-12-12T18:30:04.169171 ballast 2496 MB available 460 current 2611
+2026-12-12T18:30:04.181435 ballast 2528 MB available 427 current 2644
+2026-12-12T18:30:04.194367 ballast 2560 MB available 397 current 2674
+2026-12-12T18:30:04.210227 ballast 2592 MB available 368 current 2703
+2026-12-12T18:30:04.224601 ballast 2624 MB available 336 current 2735
+2026-12-12T18:30:04.247466 ballast 2656 MB available 304 current 2767
+2026-12-12T18:30:04.257533 ballast 2688 MB available 271 current 2800
+2026-12-12T18:30:04.304711 ballast 2720 MB available 239 current 2832
+2026-12-12T18:30:04.328326 ballast 2752 MB available 207 current 2864
+2026-12-12T18:30:04.389558 ballast 2784 MB available 174 current 2897
+2026-12-12T18:30:04.402414 ballast 2816 MB available 142 current 2929
+2026-12-12T18:30:04.431190 ballast 2848 MB available 107 current 2964
+2026-12-12T18:30:04.458870 ballast 2880 MB available 78 current 2993
+2026-12-12T18:30:05.101914 loaded {"currentMb":3032,"peakMb":3032,"availableMb":39,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:17.198362 page 50 {"currentMb":3062,"peakMb":3069,"availableMb":9,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:26.588645 page 100 {"currentMb":3063,"peakMb":3069,"availableMb":8,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:35.555898 page 150 {"currentMb":3063,"peakMb":3069,"availableMb":8,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:42.582259 page 200 {"currentMb":3064,"peakMb":3069,"availableMb":7,"totalMb":null,"activityManager":null}
+2026-12-12T18:30:51.647942 page 250 {"currentMb":3070,"peakMb":3070,"availableMb":1,"totalMb":null,"activityManager":null}
+2026-12-12T18:31:18.329279 worker start oomindex 75 1000
+2026-12-12T18:31:18.330575 ballast 0 MB available 3015 current 56
+2026-12-12T18:31:18.342034 ballast 32 MB available 2980 current 91
+2026-12-12T18:31:18.353855 ballast 64 MB available 2948 current 123
+2026-12-12T18:31:18.369281 ballast 96 MB available 2868 current 203
+2026-12-12T18:31:18.384414 ballast 128 MB available 2834 current 237
+2026-12-12T18:31:18.399125 ballast 160 MB available 2802 current 269
+2026-12-12T18:31:18.414106 ballast 192 MB available 2770 current 301
+2026-12-12T18:31:18.425278 ballast 224 MB available 2737 current 334
+2026-12-12T18:31:18.434935 ballast 256 MB available 2705 current 366
+2026-12-12T18:31:18.444671 ballast 288 MB available 2673 current 398
+2026-12-12T18:31:18.454440 ballast 320 MB available 2640 current 431
+2026-12-12T18:31:18.465098 ballast 352 MB available 2608 current 463
+2026-12-12T18:31:18.474830 ballast 384 MB available 2576 current 495
+2026-12-12T18:31:18.484567 ballast 416 MB available 2544 current 527
+2026-12-12T18:31:18.494284 ballast 448 MB available 2512 current 559
+2026-12-12T18:31:18.504509 ballast 480 MB available 2479 current 592
+2026-12-12T18:31:18.514304 ballast 512 MB available 2447 current 624
+2026-12-12T18:31:18.524096 ballast 544 MB available 2417 current 654
+2026-12-12T18:31:18.533583 ballast 576 MB available 2384 current 687
+2026-12-12T18:31:18.542936 ballast 608 MB available 2352 current 719
+2026-12-12T18:31:18.552673 ballast 640 MB available 2320 current 751
+2026-12-12T18:31:18.562790 ballast 672 MB available 2288 current 783
+2026-12-12T18:31:18.572766 ballast 704 MB available 2255 current 816
+2026-12-12T18:31:18.582534 ballast 736 MB available 2223 current 848
+2026-12-12T18:31:18.591893 ballast 768 MB available 2192 current 879
+2026-12-12T18:31:18.601596 ballast 800 MB available 2160 current 911
+2026-12-12T18:31:18.610952 ballast 832 MB available 2127 current 944
+2026-12-12T18:31:18.620453 ballast 864 MB available 2095 current 976
+2026-12-12T18:31:18.629825 ballast 896 MB available 2063 current 1008
+2026-12-12T18:31:18.639417 ballast 928 MB available 2031 current 1040
+2026-12-12T18:31:18.649086 ballast 960 MB available 1998 current 1073
+2026-12-12T18:31:18.658777 ballast 992 MB available 1966 current 1105
+2026-12-12T18:31:18.668431 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:31:18.678847 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:31:18.691451 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:31:18.706790 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:31:18.727653 ballast 1152 MB available 1807 current 1264
+2026-12-12T18:31:18.744390 ballast 1184 MB available 1775 current 1296
+2026-12-12T18:31:18.756921 ballast 1216 MB available 1742 current 1329
+2026-12-12T18:31:18.768750 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:31:18.778958 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:31:18.789489 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:31:18.799084 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:31:18.808627 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:31:18.817971 ballast 1408 MB available 1548 current 1523
+2026-12-12T18:31:18.827381 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:31:18.836448 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:31:18.845604 ballast 1504 MB available 1451 current 1620
+2026-12-12T18:31:18.855063 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:31:18.864351 ballast 1568 MB available 1387 current 1684
+2026-12-12T18:31:18.873600 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:31:18.882765 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:31:18.891913 ballast 1664 MB available 1292 current 1779
+2026-12-12T18:31:18.901080 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:31:18.910193 ballast 1728 MB available 1227 current 1844
+2026-12-12T18:31:18.919404 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:31:18.928566 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:31:18.938841 ballast 1824 MB available 1133 current 1938
+2026-12-12T18:31:18.948924 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:31:18.958902 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:31:18.968491 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:31:18.978264 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:31:18.988309 ballast 1984 MB available 971 current 2100
+2026-12-12T18:31:18.998280 ballast 2016 MB available 939 current 2132
+2026-12-12T18:31:19.008187 ballast 2048 MB available 906 current 2165
+2026-12-12T18:31:19.018140 ballast 2080 MB available 877 current 2194
+2026-12-12T18:31:19.028099 ballast 2112 MB available 844 current 2227
+2026-12-12T18:31:19.038550 ballast 2144 MB available 812 current 2259
+2026-12-12T18:31:19.052118 ballast 2176 MB available 779 current 2292
+2026-12-12T18:31:19.066209 ballast 2208 MB available 747 current 2324
+2026-12-12T18:31:19.464733 ballast 2240 MB available 714 current 2357
+2026-12-12T18:31:19.482279 ballast 2272 MB available 682 current 2389
+2026-12-12T18:31:19.495643 ballast 2304 MB available 649 current 2422
+2026-12-12T18:31:19.506054 ballast 2336 MB available 617 current 2454
+2026-12-12T18:31:19.518342 ballast 2368 MB available 584 current 2487
+2026-12-12T18:31:19.528683 ballast 2400 MB available 556 current 2515
+2026-12-12T18:31:19.548231 ballast 2432 MB available 523 current 2548
+2026-12-12T18:31:19.561477 ballast 2464 MB available 491 current 2580
+2026-12-12T18:31:19.573321 ballast 2496 MB available 459 current 2612
+2026-12-12T18:31:19.584003 ballast 2528 MB available 426 current 2645
+2026-12-12T18:31:19.595371 ballast 2560 MB available 394 current 2677
+2026-12-12T18:31:19.605400 ballast 2592 MB available 362 current 2709
+2026-12-12T18:31:19.615288 ballast 2624 MB available 329 current 2742
+2026-12-12T18:31:19.625561 ballast 2656 MB available 297 current 2774
+2026-12-12T18:31:19.638671 ballast 2688 MB available 268 current 2803
+2026-12-12T18:31:19.652427 ballast 2720 MB available 235 current 2836
+2026-12-12T18:31:19.672340 ballast 2752 MB available 203 current 2868
+2026-12-12T18:31:19.702893 ballast 2784 MB available 170 current 2901
+2026-12-12T18:31:19.719294 ballast 2816 MB available 138 current 2933
+2026-12-12T18:31:19.732954 ballast 2848 MB available 106 current 2965
+2026-12-12T18:31:19.749945 ballast 2880 MB available 73 current 2998
+2026-12-12T18:31:20.284544 loaded {"currentMb":3033,"peakMb":3033,"availableMb":38,"totalMb":null,"activityManager":null}
+2026-12-12T18:31:26.413947 page 50 {"currentMb":3061,"peakMb":3066,"availableMb":10,"totalMb":null,"activityManager":null}
+2026-12-12T18:31:32.669102 page 100 {"currentMb":3063,"peakMb":3067,"availableMb":8,"totalMb":null,"activityManager":null}
+2026-12-12T18:31:58.432754 worker start oomindex 50 1000
+2026-12-12T18:31:58.435569 ballast 0 MB available 3013 current 58
+2026-12-12T18:31:58.452973 ballast 32 MB available 2956 current 115
+2026-12-12T18:31:58.468934 ballast 64 MB available 2900 current 171
+2026-12-12T18:31:58.483650 ballast 96 MB available 2867 current 204
+2026-12-12T18:31:58.501479 ballast 128 MB available 2834 current 237
+2026-12-12T18:31:58.514516 ballast 160 MB available 2802 current 269
+2026-12-12T18:31:58.527455 ballast 192 MB available 2770 current 301
+2026-12-12T18:31:58.540545 ballast 224 MB available 2737 current 334
+2026-12-12T18:31:58.555995 ballast 256 MB available 2705 current 366
+2026-12-12T18:31:58.571273 ballast 288 MB available 2672 current 399
+2026-12-12T18:31:58.581138 ballast 320 MB available 2640 current 431
+2026-12-12T18:31:58.591048 ballast 352 MB available 2608 current 463
+2026-12-12T18:31:58.601157 ballast 384 MB available 2576 current 495
+2026-12-12T18:31:58.611133 ballast 416 MB available 2544 current 527
+2026-12-12T18:31:58.621383 ballast 448 MB available 2511 current 560
+2026-12-12T18:31:58.630940 ballast 480 MB available 2481 current 590
+2026-12-12T18:31:58.640937 ballast 512 MB available 2449 current 622
+2026-12-12T18:31:58.652318 ballast 544 MB available 2416 current 655
+2026-12-12T18:31:58.662388 ballast 576 MB available 2384 current 687
+2026-12-12T18:31:58.673086 ballast 608 MB available 2352 current 719
+2026-12-12T18:31:58.682878 ballast 640 MB available 2320 current 751
+2026-12-12T18:31:58.692998 ballast 672 MB available 2287 current 784
+2026-12-12T18:31:58.702447 ballast 704 MB available 2255 current 816
+2026-12-12T18:31:58.711691 ballast 736 MB available 2224 current 847
+2026-12-12T18:31:58.720893 ballast 768 MB available 2192 current 879
+2026-12-12T18:31:58.730098 ballast 800 MB available 2160 current 911
+2026-12-12T18:31:58.739230 ballast 832 MB available 2127 current 944
+2026-12-12T18:31:58.748478 ballast 864 MB available 2095 current 976
+2026-12-12T18:31:58.757684 ballast 896 MB available 2063 current 1008
+2026-12-12T18:31:58.766900 ballast 928 MB available 2030 current 1041
+2026-12-12T18:31:58.776417 ballast 960 MB available 1998 current 1073
+2026-12-12T18:31:58.786461 ballast 992 MB available 1966 current 1105
+2026-12-12T18:31:58.796010 ballast 1024 MB available 1933 current 1138
+2026-12-12T18:31:58.805980 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:31:58.820328 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:31:58.836126 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:31:58.854863 ballast 1152 MB available 1807 current 1264
+2026-12-12T18:31:58.869242 ballast 1184 MB available 1775 current 1296
+2026-12-12T18:31:58.883310 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:31:58.896040 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:31:58.905809 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:31:58.914976 ballast 1312 MB available 1645 current 1426
+2026-12-12T18:31:58.924517 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:31:58.934484 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:31:58.944385 ballast 1408 MB available 1548 current 1523
+2026-12-12T18:31:58.954180 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:31:58.963860 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:31:58.973600 ballast 1504 MB available 1451 current 1620
+2026-12-12T18:31:58.983449 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:31:58.993452 ballast 1568 MB available 1386 current 1685
+2026-12-12T18:31:59.003245 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:31:59.012906 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:31:59.022750 ballast 1664 MB available 1292 current 1779
+2026-12-12T18:31:59.032693 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:31:59.042797 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:31:59.053046 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:31:59.063232 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:31:59.077760 ballast 1824 MB available 1130 current 1941
+2026-12-12T18:31:59.089149 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:31:59.102622 ballast 1888 MB available 1068 current 2003
+2026-12-12T18:31:59.440650 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:31:59.457518 ballast 1952 MB available 1003 current 2068
+2026-12-12T18:31:59.471771 ballast 1984 MB available 971 current 2100
+2026-12-12T18:31:59.483276 ballast 2016 MB available 938 current 2133
+2026-12-12T18:31:59.497784 ballast 2048 MB available 909 current 2162
+2026-12-12T18:31:59.507937 ballast 2080 MB available 876 current 2195
+2026-12-12T18:31:59.518949 ballast 2112 MB available 844 current 2227
+2026-12-12T18:31:59.529436 ballast 2144 MB available 811 current 2260
+2026-12-12T18:31:59.541429 ballast 2176 MB available 779 current 2292
+2026-12-12T18:31:59.564963 ballast 2208 MB available 746 current 2325
+2026-12-12T18:31:59.577789 ballast 2240 MB available 714 current 2357
+2026-12-12T18:31:59.589815 ballast 2272 MB available 681 current 2390
+2026-12-12T18:31:59.600288 ballast 2304 MB available 652 current 2419
+2026-12-12T18:31:59.610396 ballast 2336 MB available 620 current 2451
+2026-12-12T18:31:59.622152 ballast 2368 MB available 587 current 2484
+2026-12-12T18:31:59.634182 ballast 2400 MB available 555 current 2516
+2026-12-12T18:31:59.644491 ballast 2432 MB available 522 current 2549
+2026-12-12T18:31:59.663641 ballast 2464 MB available 490 current 2581
+2026-12-12T18:31:59.677834 ballast 2496 MB available 458 current 2613
+2026-12-12T18:31:59.688707 ballast 2528 MB available 425 current 2646
+2026-12-12T18:31:59.707443 ballast 2560 MB available 393 current 2678
+2026-12-12T18:31:59.729259 ballast 2592 MB available 364 current 2707
+2026-12-12T18:31:59.740848 ballast 2624 MB available 332 current 2739
+2026-12-12T18:31:59.760072 ballast 2656 MB available 299 current 2772
+2026-12-12T18:31:59.784719 ballast 2688 MB available 267 current 2804
+2026-12-12T18:31:59.806650 ballast 2720 MB available 234 current 2837
+2026-12-12T18:31:59.837116 ballast 2752 MB available 202 current 2869
+2026-12-12T18:31:59.853139 ballast 2784 MB available 170 current 2901
+2026-12-12T18:31:59.878615 ballast 2816 MB available 137 current 2934
+2026-12-12T18:31:59.898775 ballast 2848 MB available 105 current 2966
+2026-12-12T18:31:59.911102 ballast 2880 MB available 72 current 2999
+2026-12-12T18:31:59.931671 ballast 2912 MB available 40 current 3031
+2026-12-12T18:32:00.495031 loaded {"currentMb":3062,"peakMb":3062,"availableMb":9,"totalMb":null,"activityManager":null}
+2026-12-12T18:32:28.600464 worker start oomindex 25 1000
+2026-12-12T18:32:28.602913 ballast 0 MB available 3028 current 43
+2026-12-12T18:32:28.717954 ballast 32 MB available 2934 current 137
+2026-12-12T18:32:28.754170 ballast 64 MB available 2900 current 171
+2026-12-12T18:32:28.809286 ballast 96 MB available 2868 current 203
+2026-12-12T18:32:28.835560 ballast 128 MB available 2836 current 235
+2026-12-12T18:32:28.975333 ballast 160 MB available 2803 current 268
+2026-12-12T18:32:29.045087 ballast 192 MB available 2771 current 300
+2026-12-12T18:32:29.296027 ballast 224 MB available 2739 current 332
+2026-12-12T18:32:29.392378 ballast 256 MB available 2707 current 364
+2026-12-12T18:32:29.461620 ballast 288 MB available 2674 current 397
+2026-12-12T18:32:29.561437 ballast 320 MB available 2642 current 429
+2026-12-12T18:32:29.604907 ballast 352 MB available 2610 current 461
+2026-12-12T18:32:29.640398 ballast 384 MB available 2578 current 493
+2026-12-12T18:32:29.722008 ballast 416 MB available 2546 current 525
+2026-12-12T18:32:29.764804 ballast 448 MB available 2514 current 557
+2026-12-12T18:32:29.832588 ballast 480 MB available 2483 current 588
+2026-12-12T18:32:29.873357 ballast 512 MB available 2451 current 620
+2026-12-12T18:32:29.909212 ballast 544 MB available 2419 current 652
+2026-12-12T18:32:29.982299 ballast 576 MB available 2387 current 684
+2026-12-12T18:32:30.020004 ballast 608 MB available 2354 current 717
+2026-12-12T18:32:30.040156 ballast 640 MB available 2322 current 749
+2026-12-12T18:32:30.084643 ballast 672 MB available 2290 current 781
+2026-12-12T18:32:30.102065 ballast 704 MB available 2258 current 813
+2026-12-12T18:32:30.114567 ballast 736 MB available 2226 current 845
+2026-12-12T18:32:30.294364 ballast 768 MB available 2194 current 877
+2026-12-12T18:32:30.370134 ballast 800 MB available 2164 current 907
+2026-12-12T18:32:30.382759 ballast 832 MB available 2132 current 939
+2026-12-12T18:32:30.406261 ballast 864 MB available 2099 current 972
+2026-12-12T18:32:30.429712 ballast 896 MB available 2068 current 1003
+2026-12-12T18:32:30.440614 ballast 928 MB available 2036 current 1035
+2026-12-12T18:32:30.451440 ballast 960 MB available 2004 current 1067
+2026-12-12T18:32:30.461382 ballast 992 MB available 1971 current 1100
+2026-12-12T18:32:30.470581 ballast 1024 MB available 1939 current 1132
+2026-12-12T18:32:30.480354 ballast 1056 MB available 1907 current 1164
+2026-12-12T18:32:30.490164 ballast 1088 MB available 1874 current 1197
+2026-12-12T18:32:30.501081 ballast 1120 MB available 1842 current 1229
+2026-12-12T18:32:30.512348 ballast 1152 MB available 1810 current 1261
+2026-12-12T18:32:30.527381 ballast 1184 MB available 1779 current 1292
+2026-12-12T18:32:30.557567 ballast 1216 MB available 1746 current 1325
+2026-12-12T18:32:30.567568 ballast 1248 MB available 1714 current 1357
+2026-12-12T18:32:30.579199 ballast 1280 MB available 1682 current 1389
+2026-12-12T18:32:30.592116 ballast 1312 MB available 1651 current 1420
+2026-12-12T18:32:30.614633 ballast 1344 MB available 1619 current 1452
+2026-12-12T18:32:30.624947 ballast 1376 MB available 1587 current 1484
+2026-12-12T18:32:30.634642 ballast 1408 MB available 1554 current 1517
+2026-12-12T18:32:30.644832 ballast 1440 MB available 1522 current 1549
+2026-12-12T18:32:30.656539 ballast 1472 MB available 1489 current 1582
+2026-12-12T18:32:30.666912 ballast 1504 MB available 1457 current 1614
+2026-12-12T18:32:30.676835 ballast 1536 MB available 1426 current 1645
+2026-12-12T18:32:30.686604 ballast 1568 MB available 1394 current 1677
+2026-12-12T18:32:30.696752 ballast 1600 MB available 1361 current 1710
+2026-12-12T18:32:30.706740 ballast 1632 MB available 1329 current 1742
+2026-12-12T18:32:30.716788 ballast 1664 MB available 1297 current 1774
+2026-12-12T18:32:30.726667 ballast 1696 MB available 1264 current 1807
+2026-12-12T18:32:30.736115 ballast 1728 MB available 1232 current 1839
+2026-12-12T18:32:30.745457 ballast 1760 MB available 1199 current 1872
+2026-12-12T18:32:30.755873 ballast 1792 MB available 1170 current 1901
+2026-12-12T18:32:30.765853 ballast 1824 MB available 1138 current 1933
+2026-12-12T18:32:30.775457 ballast 1856 MB available 1105 current 1966
+2026-12-12T18:32:30.784905 ballast 1888 MB available 1073 current 1998
+2026-12-12T18:32:30.794461 ballast 1920 MB available 1040 current 2031
+2026-12-12T18:32:30.804065 ballast 1952 MB available 1008 current 2063
+2026-12-12T18:32:30.813522 ballast 1984 MB available 975 current 2096
+2026-12-12T18:32:30.823265 ballast 2016 MB available 943 current 2128
+2026-12-12T18:32:30.833287 ballast 2048 MB available 914 current 2157
+2026-12-12T18:32:30.844021 ballast 2080 MB available 881 current 2190
+2026-12-12T18:32:30.855991 ballast 2112 MB available 848 current 2223
+2026-12-12T18:32:30.867053 ballast 2144 MB available 816 current 2255
+2026-12-12T18:32:30.877959 ballast 2176 MB available 783 current 2288
+2026-12-12T18:32:30.888995 ballast 2208 MB available 751 current 2320
+2026-12-12T18:32:30.900152 ballast 2240 MB available 718 current 2353
+2026-12-12T18:32:30.911386 ballast 2272 MB available 686 current 2385
+2026-12-12T18:32:30.925392 ballast 2304 MB available 657 current 2414
+2026-12-12T18:32:30.945369 ballast 2336 MB available 625 current 2446
+2026-12-12T18:32:30.960798 ballast 2368 MB available 592 current 2479
+2026-12-12T18:32:30.972285 ballast 2400 MB available 560 current 2511
+2026-12-12T18:32:30.985430 ballast 2432 MB available 527 current 2544
+2026-12-12T18:32:30.997162 ballast 2464 MB available 495 current 2576
+2026-12-12T18:32:31.007051 ballast 2496 MB available 463 current 2608
+2026-12-12T18:32:31.016627 ballast 2528 MB available 430 current 2641
+2026-12-12T18:32:31.026429 ballast 2560 MB available 398 current 2673
+2026-12-12T18:32:31.037719 ballast 2592 MB available 365 current 2706
+2026-12-12T18:32:31.049816 ballast 2624 MB available 333 current 2738
+2026-12-12T18:32:31.062118 ballast 2656 MB available 304 current 2767
+2026-12-12T18:32:31.074562 ballast 2688 MB available 272 current 2799
+2026-12-12T18:32:31.088226 ballast 2720 MB available 239 current 2832
+2026-12-12T18:32:31.099448 ballast 2752 MB available 207 current 2864
+2026-12-12T18:32:31.116640 ballast 2784 MB available 175 current 2896
+2026-12-12T18:32:31.274638 ballast 2816 MB available 142 current 2929
+2026-12-12T18:32:31.496894 ballast 2848 MB available 110 current 2961
+2026-12-12T18:32:31.519023 ballast 2880 MB available 78 current 2993
+2026-12-12T18:32:31.530113 ballast 2912 MB available 45 current 3026
+2026-12-12T18:32:31.544442 ballast 2944 MB available 13 current 3058
+2026-12-12T18:33:45.772658 worker start oomindex 75 1000
+2026-12-12T18:33:45.779588 ballast 0 MB available 2993 current 78
+2026-12-12T18:33:45.806983 ballast 32 MB available 2936 current 135
+2026-12-12T18:33:45.834113 ballast 64 MB available 2903 current 168
+2026-12-12T18:33:46.061101 ballast 96 MB available 2870 current 201
+2026-12-12T18:33:46.121903 ballast 128 MB available 2838 current 233
+2026-12-12T18:33:46.245035 ballast 160 MB available 2806 current 265
+2026-12-12T18:33:46.282800 ballast 192 MB available 2774 current 297
+2026-12-12T18:33:46.331689 ballast 224 MB available 2742 current 329
+2026-12-12T18:33:46.435429 ballast 256 MB available 2709 current 362
+2026-12-12T18:33:46.508237 ballast 288 MB available 2677 current 394
+2026-12-12T18:33:46.594017 ballast 320 MB available 2645 current 426
+2026-12-12T18:33:46.650556 ballast 352 MB available 2613 current 458
+2026-12-12T18:33:46.676254 ballast 384 MB available 2580 current 491
+2026-12-12T18:33:46.698393 ballast 416 MB available 2548 current 523
+2026-12-12T18:33:46.736382 ballast 448 MB available 2517 current 554
+2026-12-12T18:33:46.785585 ballast 480 MB available 2485 current 586
+2026-12-12T18:33:46.860528 ballast 512 MB available 2453 current 618
+2026-12-12T18:33:46.931680 ballast 544 MB available 2421 current 650
+2026-12-12T18:33:46.956521 ballast 576 MB available 2389 current 682
+2026-12-12T18:33:46.978573 ballast 608 MB available 2356 current 715
+2026-12-12T18:33:46.995852 ballast 640 MB available 2324 current 747
+2026-12-12T18:33:47.016693 ballast 672 MB available 2292 current 779
+2026-12-12T18:33:47.029909 ballast 704 MB available 2259 current 812
+2026-12-12T18:33:47.043156 ballast 736 MB available 2227 current 844
+2026-12-12T18:33:47.056694 ballast 768 MB available 2195 current 876
+2026-12-12T18:33:47.071167 ballast 800 MB available 2164 current 907
+2026-12-12T18:33:47.084988 ballast 832 MB available 2132 current 939
+2026-12-12T18:33:47.101441 ballast 864 MB available 2100 current 971
+2026-12-12T18:33:47.116012 ballast 896 MB available 2067 current 1004
+2026-12-12T18:33:47.130048 ballast 928 MB available 2035 current 1036
+2026-12-12T18:33:47.143697 ballast 960 MB available 2003 current 1068
+2026-12-12T18:33:47.160641 ballast 992 MB available 1970 current 1101
+2026-12-12T18:33:47.174227 ballast 1024 MB available 1938 current 1133
+2026-12-12T18:33:47.186153 ballast 1056 MB available 1906 current 1165
+2026-12-12T18:33:47.196827 ballast 1088 MB available 1873 current 1198
+2026-12-12T18:33:47.207215 ballast 1120 MB available 1841 current 1230
+2026-12-12T18:33:47.217600 ballast 1152 MB available 1809 current 1262
+2026-12-12T18:33:47.228092 ballast 1184 MB available 1776 current 1295
+2026-12-12T18:33:47.238710 ballast 1216 MB available 1748 current 1323
+2026-12-12T18:33:47.249299 ballast 1248 MB available 1715 current 1356
+2026-12-12T18:33:47.259266 ballast 1280 MB available 1683 current 1388
+2026-12-12T18:33:47.269371 ballast 1312 MB available 1651 current 1420
+2026-12-12T18:33:47.281813 ballast 1344 MB available 1618 current 1453
+2026-12-12T18:33:47.292253 ballast 1376 MB available 1586 current 1485
+2026-12-12T18:33:47.302639 ballast 1408 MB available 1554 current 1517
+2026-12-12T18:33:47.312600 ballast 1440 MB available 1521 current 1550
+2026-12-12T18:33:47.322681 ballast 1472 MB available 1489 current 1582
+2026-12-12T18:33:47.332956 ballast 1504 MB available 1457 current 1614
+2026-12-12T18:33:47.343077 ballast 1536 MB available 1424 current 1647
+2026-12-12T18:33:47.354356 ballast 1568 MB available 1391 current 1680
+2026-12-12T18:33:47.365063 ballast 1600 MB available 1362 current 1709
+2026-12-12T18:33:47.375116 ballast 1632 MB available 1330 current 1741
+2026-12-12T18:33:47.385221 ballast 1664 MB available 1297 current 1774
+2026-12-12T18:33:47.395520 ballast 1696 MB available 1265 current 1806
+2026-12-12T18:33:47.405418 ballast 1728 MB available 1233 current 1838
+2026-12-12T18:33:47.415012 ballast 1760 MB available 1200 current 1871
+2026-12-12T18:33:47.424666 ballast 1792 MB available 1168 current 1903
+2026-12-12T18:33:47.434697 ballast 1824 MB available 1135 current 1936
+2026-12-12T18:33:47.444963 ballast 1856 MB available 1106 current 1965
+2026-12-12T18:33:47.454570 ballast 1888 MB available 1074 current 1997
+2026-12-12T18:33:47.464766 ballast 1920 MB available 1042 current 2029
+2026-12-12T18:33:47.475633 ballast 1952 MB available 1009 current 2062
+2026-12-12T18:33:47.486029 ballast 1984 MB available 977 current 2094
+2026-12-12T18:33:47.496251 ballast 2016 MB available 944 current 2127
+2026-12-12T18:33:47.507370 ballast 2048 MB available 912 current 2159
+2026-12-12T18:33:47.517880 ballast 2080 MB available 879 current 2192
+2026-12-12T18:33:47.529289 ballast 2112 MB available 850 current 2221
+2026-12-12T18:33:47.539443 ballast 2144 MB available 817 current 2254
+2026-12-12T18:33:47.549467 ballast 2176 MB available 785 current 2286
+2026-12-12T18:33:47.561134 ballast 2208 MB available 752 current 2319
+2026-12-12T18:33:47.573447 ballast 2240 MB available 720 current 2351
+2026-12-12T18:33:47.585640 ballast 2272 MB available 687 current 2384
+2026-12-12T18:33:47.597601 ballast 2304 MB available 655 current 2416
+2026-12-12T18:33:47.612937 ballast 2336 MB available 626 current 2445
+2026-12-12T18:33:47.629836 ballast 2368 MB available 593 current 2478
+2026-12-12T18:33:47.641776 ballast 2400 MB available 561 current 2510
+2026-12-12T18:33:47.655326 ballast 2432 MB available 528 current 2543
+2026-12-12T18:33:47.670347 ballast 2464 MB available 496 current 2575
+2026-12-12T18:33:47.682765 ballast 2496 MB available 464 current 2607
+2026-12-12T18:33:47.696645 ballast 2528 MB available 431 current 2640
+2026-12-12T18:33:47.708325 ballast 2560 MB available 399 current 2672
+2026-12-12T18:33:47.719801 ballast 2592 MB available 366 current 2705
+2026-12-12T18:33:47.731298 ballast 2624 MB available 334 current 2737
+2026-12-12T18:33:47.744977 ballast 2656 MB available 305 current 2766
+2026-12-12T18:33:47.757538 ballast 2688 MB available 272 current 2799
+2026-12-12T18:33:47.770752 ballast 2720 MB available 240 current 2831
+2026-12-12T18:33:47.851616 ballast 2752 MB available 208 current 2863
+2026-12-12T18:33:47.863745 ballast 2784 MB available 175 current 2896
+2026-12-12T18:33:47.875388 ballast 2816 MB available 143 current 2928
+2026-12-12T18:33:47.888108 ballast 2848 MB available 110 current 2961
+2026-12-12T18:33:47.974071 ballast 2880 MB available 78 current 2993
+2026-12-12T18:33:48.193692 ballast 2912 MB available 49 current 3022
+2026-12-12T18:33:48.790200 loaded {"currentMb":3061,"peakMb":3061,"availableMb":10,"totalMb":null,"activityManager":null}
+2026-12-12T18:34:52.815216 worker start oomindex 125 1000
+2026-12-12T18:34:52.816284 ballast 0 MB available 3028 current 43
+2026-12-12T18:34:52.861273 ballast 32 MB available 2957 current 114
+2026-12-12T18:34:52.880138 ballast 64 MB available 2899 current 172
+2026-12-12T18:34:52.893620 ballast 96 MB available 2866 current 205
+2026-12-12T18:34:52.907483 ballast 128 MB available 2833 current 238
+2026-12-12T18:34:52.918231 ballast 160 MB available 2801 current 270
+2026-12-12T18:34:52.928723 ballast 192 MB available 2769 current 302
+2026-12-12T18:34:52.939036 ballast 224 MB available 2737 current 334
+2026-12-12T18:34:52.949249 ballast 256 MB available 2705 current 366
+2026-12-12T18:34:52.959654 ballast 288 MB available 2673 current 398
+2026-12-12T18:34:52.970327 ballast 320 MB available 2640 current 431
+2026-12-12T18:34:52.981107 ballast 352 MB available 2608 current 463
+2026-12-12T18:34:52.991514 ballast 384 MB available 2576 current 495
+2026-12-12T18:34:53.003317 ballast 416 MB available 2543 current 528
+2026-12-12T18:34:53.014044 ballast 448 MB available 2511 current 560
+2026-12-12T18:34:53.024784 ballast 480 MB available 2481 current 590
+2026-12-12T18:34:53.035367 ballast 512 MB available 2448 current 623
+2026-12-12T18:34:53.046711 ballast 544 MB available 2416 current 655
+2026-12-12T18:34:53.057603 ballast 576 MB available 2384 current 687
+2026-12-12T18:34:53.067606 ballast 608 MB available 2352 current 719
+2026-12-12T18:34:53.077695 ballast 640 MB available 2319 current 752
+2026-12-12T18:34:53.087615 ballast 672 MB available 2287 current 784
+2026-12-12T18:34:53.097935 ballast 704 MB available 2256 current 815
+2026-12-12T18:34:53.108018 ballast 736 MB available 2224 current 847
+2026-12-12T18:34:53.122636 ballast 768 MB available 2192 current 879
+2026-12-12T18:34:53.138865 ballast 800 MB available 2160 current 911
+2026-12-12T18:34:53.157461 ballast 832 MB available 2128 current 943
+2026-12-12T18:34:53.179858 ballast 864 MB available 2096 current 975
+2026-12-12T18:34:53.208119 ballast 896 MB available 2063 current 1008
+2026-12-12T18:34:53.237310 ballast 928 MB available 2031 current 1040
+2026-12-12T18:34:53.261165 ballast 960 MB available 1999 current 1072
+2026-12-12T18:34:53.298306 ballast 992 MB available 1966 current 1105
+2026-12-12T18:34:53.346574 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:34:53.373266 ballast 1056 MB available 1902 current 1169
+2026-12-12T18:34:53.384141 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:34:53.395273 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:34:53.405412 ballast 1152 MB available 1805 current 1266
+2026-12-12T18:34:53.417029 ballast 1184 MB available 1776 current 1295
+2026-12-12T18:34:53.429804 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:34:53.441929 ballast 1248 MB available 1711 current 1360
+2026-12-12T18:34:53.453288 ballast 1280 MB available 1679 current 1392
+2026-12-12T18:34:53.464547 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:34:53.475793 ballast 1344 MB available 1614 current 1457
+2026-12-12T18:34:53.486254 ballast 1376 MB available 1582 current 1489
+2026-12-12T18:34:53.496887 ballast 1408 MB available 1549 current 1522
+2026-12-12T18:34:53.516612 ballast 1440 MB available 1517 current 1554
+2026-12-12T18:34:53.537283 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:34:53.548849 ballast 1504 MB available 1452 current 1619
+2026-12-12T18:34:53.564256 ballast 1536 MB available 1423 current 1648
+2026-12-12T18:34:53.575788 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:34:53.588954 ballast 1600 MB available 1358 current 1713
+2026-12-12T18:34:53.603056 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:34:53.617567 ballast 1664 MB available 1293 current 1778
+2026-12-12T18:34:53.631822 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:34:53.659424 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:34:53.683263 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:34:53.696178 ballast 1792 MB available 1170 current 1901
+2026-12-12T18:34:53.717775 ballast 1824 MB available 1137 current 1934
+2026-12-12T18:34:53.742666 ballast 1856 MB available 1104 current 1967
+2026-12-12T18:34:53.756961 ballast 1888 MB available 1072 current 1999
+2026-12-12T18:34:53.768662 ballast 1920 MB available 1040 current 2031
+2026-12-12T18:34:53.780189 ballast 1952 MB available 1007 current 2064
+2026-12-12T18:34:53.790202 ballast 1984 MB available 974 current 2097
+2026-12-12T18:34:53.800895 ballast 2016 MB available 945 current 2126
+2026-12-12T18:34:53.813791 ballast 2048 MB available 913 current 2158
+2026-12-12T18:34:53.825366 ballast 2080 MB available 880 current 2191
+2026-12-12T18:34:53.840607 ballast 2112 MB available 847 current 2224
+2026-12-12T18:34:53.856794 ballast 2144 MB available 815 current 2256
+2026-12-12T18:34:53.898838 ballast 2176 MB available 782 current 2289
+2026-12-12T18:34:53.915917 ballast 2208 MB available 750 current 2321
+2026-12-12T18:34:53.932276 ballast 2240 MB available 717 current 2354
+2026-12-12T18:34:53.945109 ballast 2272 MB available 685 current 2386
+2026-12-12T18:34:53.957243 ballast 2304 MB available 652 current 2419
+2026-12-12T18:34:53.968912 ballast 2336 MB available 624 current 2447
+2026-12-12T18:34:53.989236 ballast 2368 MB available 591 current 2480
+2026-12-12T18:34:54.009858 ballast 2400 MB available 559 current 2512
+2026-12-12T18:34:54.027492 ballast 2432 MB available 526 current 2545
+2026-12-12T18:34:54.048577 ballast 2464 MB available 494 current 2577
+2026-12-12T18:34:54.095482 ballast 2496 MB available 462 current 2609
+2026-12-12T18:34:54.164916 ballast 2528 MB available 429 current 2642
+2026-12-12T18:34:54.195272 ballast 2560 MB available 398 current 2673
+2026-12-12T18:34:54.215119 ballast 2592 MB available 369 current 2702
+2026-12-12T18:34:54.235319 ballast 2624 MB available 336 current 2735
+2026-12-12T18:34:54.250241 ballast 2656 MB available 304 current 2767
+2026-12-12T18:34:54.269422 ballast 2688 MB available 272 current 2799
+2026-12-12T18:34:54.287471 ballast 2720 MB available 239 current 2832
+2026-12-12T18:34:54.303319 ballast 2752 MB available 207 current 2864
+2026-12-12T18:34:54.317427 ballast 2784 MB available 175 current 2896
+2026-12-12T18:34:54.336357 ballast 2816 MB available 142 current 2929
+2026-12-12T18:34:54.358728 ballast 2848 MB available 110 current 2961
+2026-12-12T18:34:55.241249 loaded {"currentMb":2998,"peakMb":2998,"availableMb":73,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:03.954093 page 50 {"currentMb":3029,"peakMb":3034,"availableMb":42,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:13.180703 page 100 {"currentMb":3030,"peakMb":3035,"availableMb":41,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:25.333974 page 150 {"currentMb":3030,"peakMb":3036,"availableMb":41,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:33.913798 page 200 {"currentMb":3032,"peakMb":3036,"availableMb":39,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:45.306564 page 250 {"currentMb":3037,"peakMb":3037,"availableMb":34,"totalMb":null,"activityManager":null}
+2026-12-12T18:35:53.675810 page 300 {"currentMb":3038,"peakMb":3040,"availableMb":33,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:02.394063 page 350 {"currentMb":3035,"peakMb":3041,"availableMb":36,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:09.625594 page 400 {"currentMb":3036,"peakMb":3041,"availableMb":35,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:17.031570 page 450 {"currentMb":3043,"peakMb":3043,"availableMb":28,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:24.737116 page 500 {"currentMb":3043,"peakMb":3046,"availableMb":28,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:31.501222 page 550 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:38.365226 page 600 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:43.231178 page 650 {"currentMb":3042,"peakMb":3046,"availableMb":29,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:46.521229 page 700 {"currentMb":3043,"peakMb":3046,"availableMb":28,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:53.145442 page 750 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:36:58.653479 page 800 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:02.306096 page 850 {"currentMb":3040,"peakMb":3046,"availableMb":31,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:09.620705 page 900 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:13.740450 page 950 {"currentMb":3041,"peakMb":3046,"availableMb":30,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:18.196744 page 1000 {"currentMb":3040,"peakMb":3046,"availableMb":31,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:18.201479 oomindex outcome survived
+2026-12-12T18:37:44.163558 worker start oomindex 150 1000
+2026-12-12T18:37:44.173868 ballast 0 MB available 2982 current 89
+2026-12-12T18:37:44.214217 ballast 32 MB available 2929 current 142
+2026-12-12T18:37:44.232207 ballast 64 MB available 2896 current 175
+2026-12-12T18:37:44.254322 ballast 96 MB available 2864 current 207
+2026-12-12T18:37:44.273271 ballast 128 MB available 2831 current 240
+2026-12-12T18:37:44.293675 ballast 160 MB available 2799 current 272
+2026-12-12T18:37:44.312040 ballast 192 MB available 2767 current 304
+2026-12-12T18:37:44.326431 ballast 224 MB available 2735 current 336
+2026-12-12T18:37:44.350445 ballast 256 MB available 2702 current 369
+2026-12-12T18:37:44.368003 ballast 288 MB available 2670 current 401
+2026-12-12T18:37:44.387019 ballast 320 MB available 2638 current 433
+2026-12-12T18:37:44.415439 ballast 352 MB available 2606 current 465
+2026-12-12T18:37:44.449349 ballast 384 MB available 2573 current 498
+2026-12-12T18:37:44.463671 ballast 416 MB available 2540 current 531
+2026-12-12T18:37:44.477080 ballast 448 MB available 2508 current 563
+2026-12-12T18:37:44.488300 ballast 480 MB available 2476 current 595
+2026-12-12T18:37:44.501021 ballast 512 MB available 2444 current 627
+2026-12-12T18:37:44.512401 ballast 544 MB available 2412 current 659
+2026-12-12T18:37:44.523487 ballast 576 MB available 2381 current 690
+2026-12-12T18:37:44.535085 ballast 608 MB available 2349 current 722
+2026-12-12T18:37:44.546435 ballast 640 MB available 2317 current 754
+2026-12-12T18:37:44.561594 ballast 672 MB available 2284 current 787
+2026-12-12T18:37:44.575536 ballast 704 MB available 2252 current 819
+2026-12-12T18:37:44.588005 ballast 736 MB available 2220 current 851
+2026-12-12T18:37:44.601931 ballast 768 MB available 2189 current 882
+2026-12-12T18:37:44.615389 ballast 800 MB available 2157 current 914
+2026-12-12T18:37:44.633310 ballast 832 MB available 2124 current 947
+2026-12-12T18:37:44.649838 ballast 864 MB available 2092 current 979
+2026-12-12T18:37:44.662465 ballast 896 MB available 2060 current 1011
+2026-12-12T18:37:44.675155 ballast 928 MB available 2028 current 1043
+2026-12-12T18:37:44.686812 ballast 960 MB available 1995 current 1076
+2026-12-12T18:37:44.698378 ballast 992 MB available 1963 current 1108
+2026-12-12T18:37:44.714173 ballast 1024 MB available 1931 current 1140
+2026-12-12T18:37:44.770361 ballast 1056 MB available 1900 current 1171
+2026-12-12T18:37:44.848332 ballast 1088 MB available 1868 current 1203
+2026-12-12T18:37:44.890414 ballast 1120 MB available 1835 current 1236
+2026-12-12T18:37:44.903240 ballast 1152 MB available 1803 current 1268
+2026-12-12T18:37:44.915236 ballast 1184 MB available 1771 current 1300
+2026-12-12T18:37:44.926674 ballast 1216 MB available 1738 current 1333
+2026-12-12T18:37:44.940134 ballast 1248 MB available 1706 current 1365
+2026-12-12T18:37:44.952067 ballast 1280 MB available 1674 current 1397
+2026-12-12T18:37:44.966322 ballast 1312 MB available 1641 current 1430
+2026-12-12T18:37:44.977830 ballast 1344 MB available 1609 current 1462
+2026-12-12T18:37:44.990230 ballast 1376 MB available 1576 current 1495
+2026-12-12T18:37:45.001459 ballast 1408 MB available 1544 current 1527
+2026-12-12T18:37:45.013890 ballast 1440 MB available 1515 current 1556
+2026-12-12T18:37:45.028114 ballast 1472 MB available 1482 current 1589
+2026-12-12T18:37:45.040205 ballast 1504 MB available 1450 current 1621
+2026-12-12T18:37:45.060314 ballast 1536 MB available 1417 current 1654
+2026-12-12T18:37:45.076684 ballast 1568 MB available 1385 current 1686
+2026-12-12T18:37:45.090507 ballast 1600 MB available 1352 current 1719
+2026-12-12T18:37:45.107804 ballast 1632 MB available 1320 current 1751
+2026-12-12T18:37:45.159108 ballast 1664 MB available 1291 current 1780
+2026-12-12T18:37:45.176234 ballast 1696 MB available 1259 current 1812
+2026-12-12T18:37:45.188301 ballast 1728 MB available 1226 current 1845
+2026-12-12T18:37:45.202007 ballast 1760 MB available 1194 current 1877
+2026-12-12T18:37:45.217148 ballast 1792 MB available 1161 current 1910
+2026-12-12T18:37:45.230956 ballast 1824 MB available 1129 current 1942
+2026-12-12T18:37:45.242464 ballast 1856 MB available 1096 current 1975
+2026-12-12T18:37:45.259714 ballast 1888 MB available 1064 current 2007
+2026-12-12T18:37:45.274938 ballast 1920 MB available 1034 current 2037
+2026-12-12T18:37:45.288354 ballast 1952 MB available 1001 current 2070
+2026-12-12T18:37:45.301512 ballast 1984 MB available 969 current 2102
+2026-12-12T18:37:45.314083 ballast 2016 MB available 936 current 2135
+2026-12-12T18:37:45.328343 ballast 2048 MB available 904 current 2167
+2026-12-12T18:37:45.342044 ballast 2080 MB available 871 current 2200
+2026-12-12T18:37:45.366459 ballast 2112 MB available 839 current 2232
+2026-12-12T18:37:45.384982 ballast 2144 MB available 810 current 2261
+2026-12-12T18:37:45.399885 ballast 2176 MB available 777 current 2294
+2026-12-12T18:37:45.412671 ballast 2208 MB available 745 current 2326
+2026-12-12T18:37:45.425939 ballast 2240 MB available 712 current 2359
+2026-12-12T18:37:45.437308 ballast 2272 MB available 680 current 2391
+2026-12-12T18:37:45.455586 ballast 2304 MB available 647 current 2424
+2026-12-12T18:37:45.476844 ballast 2336 MB available 615 current 2456
+2026-12-12T18:37:45.494788 ballast 2368 MB available 583 current 2488
+2026-12-12T18:37:45.509242 ballast 2400 MB available 551 current 2520
+2026-12-12T18:37:45.524893 ballast 2432 MB available 518 current 2553
+2026-12-12T18:37:45.537149 ballast 2464 MB available 486 current 2585
+2026-12-12T18:37:45.550752 ballast 2496 MB available 453 current 2618
+2026-12-12T18:37:45.637989 ballast 2528 MB available 425 current 2646
+2026-12-12T18:37:45.663535 ballast 2560 MB available 392 current 2679
+2026-12-12T18:37:45.680089 ballast 2592 MB available 360 current 2711
+2026-12-12T18:37:45.692951 ballast 2624 MB available 332 current 2739
+2026-12-12T18:37:45.704594 ballast 2656 MB available 300 current 2771
+2026-12-12T18:37:45.719990 ballast 2688 MB available 267 current 2804
+2026-12-12T18:37:45.733559 ballast 2720 MB available 235 current 2836
+2026-12-12T18:37:45.746418 ballast 2752 MB available 203 current 2868
+2026-12-12T18:37:45.783857 ballast 2784 MB available 174 current 2897
+2026-12-12T18:37:45.813696 ballast 2816 MB available 141 current 2930
+2026-12-12T18:37:46.566972 loaded {"currentMb":2966,"peakMb":2966,"availableMb":105,"totalMb":null,"activityManager":null}
+2026-12-12T18:37:55.463163 page 50 {"currentMb":2998,"peakMb":3002,"availableMb":73,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:03.810663 page 100 {"currentMb":2998,"peakMb":3004,"availableMb":73,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:12.125733 page 150 {"currentMb":2999,"peakMb":3004,"availableMb":72,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:18.391029 page 200 {"currentMb":3000,"peakMb":3004,"availableMb":71,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:26.322254 page 250 {"currentMb":3003,"peakMb":3006,"availableMb":68,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:35.699717 page 300 {"currentMb":3003,"peakMb":3008,"availableMb":68,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:43.525939 page 350 {"currentMb":3004,"peakMb":3009,"availableMb":67,"totalMb":null,"activityManager":null}
+2026-12-12T18:38:51.607063 page 400 {"currentMb":3006,"peakMb":3009,"availableMb":65,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:00.006670 page 450 {"currentMb":3010,"peakMb":3010,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:08.989925 page 500 {"currentMb":3008,"peakMb":3013,"availableMb":63,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:17.503495 page 550 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:28.897590 page 600 {"currentMb":3008,"peakMb":3014,"availableMb":63,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:35.116946 page 650 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:38.259365 page 700 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:41.933791 page 750 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:45.885179 page 800 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:49.004460 page 850 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:55.854562 page 900 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:39:59.275772 page 950 {"currentMb":3011,"peakMb":3014,"availableMb":60,"totalMb":null,"activityManager":null}
+2026-12-12T18:40:03.690863 page 1000 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:40:03.695109 oomindex outcome survived
+2026-12-12T18:40:49.289151 worker start oomindex 175 1000
+2026-12-12T18:40:49.290144 ballast 0 MB available 3029 current 42
+2026-12-12T18:40:49.302079 ballast 32 MB available 2954 current 117
+2026-12-12T18:40:49.312932 ballast 64 MB available 2898 current 173
+2026-12-12T18:40:49.322986 ballast 96 MB available 2865 current 206
+2026-12-12T18:40:49.332737 ballast 128 MB available 2833 current 238
+2026-12-12T18:40:49.344714 ballast 160 MB available 2800 current 271
+2026-12-12T18:40:49.356687 ballast 192 MB available 2768 current 303
+2026-12-12T18:40:49.370214 ballast 224 MB available 2735 current 336
+2026-12-12T18:40:49.383265 ballast 256 MB available 2703 current 368
+2026-12-12T18:40:49.395318 ballast 288 MB available 2671 current 400
+2026-12-12T18:40:49.407657 ballast 320 MB available 2638 current 433
+2026-12-12T18:40:49.419755 ballast 352 MB available 2606 current 465
+2026-12-12T18:40:49.430374 ballast 384 MB available 2573 current 498
+2026-12-12T18:40:49.440105 ballast 416 MB available 2542 current 529
+2026-12-12T18:40:49.449894 ballast 448 MB available 2510 current 561
+2026-12-12T18:40:49.459711 ballast 480 MB available 2478 current 593
+2026-12-12T18:40:49.469558 ballast 512 MB available 2446 current 625
+2026-12-12T18:40:49.479339 ballast 544 MB available 2414 current 657
+2026-12-12T18:40:49.489111 ballast 576 MB available 2381 current 690
+2026-12-12T18:40:49.498838 ballast 608 MB available 2349 current 722
+2026-12-12T18:40:49.508578 ballast 640 MB available 2317 current 754
+2026-12-12T18:40:49.518774 ballast 672 MB available 2284 current 787
+2026-12-12T18:40:49.528434 ballast 704 MB available 2252 current 819
+2026-12-12T18:40:49.537994 ballast 736 MB available 2220 current 851
+2026-12-12T18:40:49.547550 ballast 768 MB available 2189 current 882
+2026-12-12T18:40:49.557033 ballast 800 MB available 2157 current 914
+2026-12-12T18:40:49.566394 ballast 832 MB available 2124 current 947
+2026-12-12T18:40:49.576218 ballast 864 MB available 2092 current 979
+2026-12-12T18:40:49.585874 ballast 896 MB available 2060 current 1011
+2026-12-12T18:40:49.596635 ballast 928 MB available 2028 current 1043
+2026-12-12T18:40:49.606545 ballast 960 MB available 1995 current 1076
+2026-12-12T18:40:49.617748 ballast 992 MB available 1963 current 1108
+2026-12-12T18:40:49.630101 ballast 1024 MB available 1931 current 1140
+2026-12-12T18:40:49.641031 ballast 1056 MB available 1898 current 1173
+2026-12-12T18:40:49.651143 ballast 1088 MB available 1866 current 1205
+2026-12-12T18:40:49.661341 ballast 1120 MB available 1834 current 1237
+2026-12-12T18:40:49.670835 ballast 1152 MB available 1801 current 1270
+2026-12-12T18:40:49.680703 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:40:49.690152 ballast 1216 MB available 1740 current 1331
+2026-12-12T18:40:49.699873 ballast 1248 MB available 1708 current 1363
+2026-12-12T18:40:49.709301 ballast 1280 MB available 1675 current 1396
+2026-12-12T18:40:49.718837 ballast 1312 MB available 1643 current 1428
+2026-12-12T18:40:49.730398 ballast 1344 MB available 1611 current 1460
+2026-12-12T18:40:49.740027 ballast 1376 MB available 1578 current 1493
+2026-12-12T18:40:49.750012 ballast 1408 MB available 1546 current 1525
+2026-12-12T18:40:49.759878 ballast 1440 MB available 1513 current 1558
+2026-12-12T18:40:49.769506 ballast 1472 MB available 1481 current 1590
+2026-12-12T18:40:49.779271 ballast 1504 MB available 1449 current 1622
+2026-12-12T18:40:49.789130 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:40:49.798953 ballast 1568 MB available 1387 current 1684
+2026-12-12T18:40:49.808612 ballast 1600 MB available 1355 current 1716
+2026-12-12T18:40:49.818390 ballast 1632 MB available 1322 current 1749
+2026-12-12T18:40:49.828727 ballast 1664 MB available 1290 current 1781
+2026-12-12T18:40:49.838765 ballast 1696 MB available 1257 current 1814
+2026-12-12T18:40:49.848891 ballast 1728 MB available 1225 current 1846
+2026-12-12T18:40:49.858532 ballast 1760 MB available 1192 current 1879
+2026-12-12T18:40:49.871238 ballast 1792 MB available 1160 current 1911
+2026-12-12T18:40:49.882046 ballast 1824 MB available 1130 current 1941
+2026-12-12T18:40:49.899582 ballast 1856 MB available 1098 current 1973
+2026-12-12T18:40:50.221255 ballast 1888 MB available 1065 current 2006
+2026-12-12T18:40:50.243271 ballast 1920 MB available 1033 current 2038
+2026-12-12T18:40:50.253590 ballast 1952 MB available 1000 current 2071
+2026-12-12T18:40:50.264461 ballast 1984 MB available 968 current 2103
+2026-12-12T18:40:50.274850 ballast 2016 MB available 938 current 2133
+2026-12-12T18:40:50.286026 ballast 2048 MB available 906 current 2165
+2026-12-12T18:40:50.296627 ballast 2080 MB available 873 current 2198
+2026-12-12T18:40:50.306340 ballast 2112 MB available 841 current 2230
+2026-12-12T18:40:50.315880 ballast 2144 MB available 808 current 2263
+2026-12-12T18:40:50.327542 ballast 2176 MB available 776 current 2295
+2026-12-12T18:40:50.339118 ballast 2208 MB available 743 current 2328
+2026-12-12T18:40:50.376673 ballast 2240 MB available 711 current 2360
+2026-12-12T18:40:50.406606 ballast 2272 MB available 682 current 2389
+2026-12-12T18:40:50.417430 ballast 2304 MB available 650 current 2421
+2026-12-12T18:40:50.427635 ballast 2336 MB available 617 current 2454
+2026-12-12T18:40:50.438543 ballast 2368 MB available 585 current 2486
+2026-12-12T18:40:50.448112 ballast 2400 MB available 552 current 2519
+2026-12-12T18:40:50.459452 ballast 2432 MB available 520 current 2551
+2026-12-12T18:40:50.472034 ballast 2464 MB available 490 current 2581
+2026-12-12T18:40:50.483583 ballast 2496 MB available 458 current 2613
+2026-12-12T18:40:50.494053 ballast 2528 MB available 425 current 2646
+2026-12-12T18:40:50.504169 ballast 2560 MB available 393 current 2678
+2026-12-12T18:40:50.514726 ballast 2592 MB available 360 current 2711
+2026-12-12T18:40:50.525826 ballast 2624 MB available 332 current 2739
+2026-12-12T18:40:50.536892 ballast 2656 MB available 299 current 2772
+2026-12-12T18:40:50.546939 ballast 2688 MB available 272 current 2799
+2026-12-12T18:40:50.558413 ballast 2720 MB available 239 current 2832
+2026-12-12T18:40:50.585340 ballast 2752 MB available 207 current 2864
+2026-12-12T18:40:50.636787 ballast 2784 MB available 174 current 2897
+2026-12-12T18:40:51.276368 loaded {"currentMb":2937,"peakMb":2937,"availableMb":134,"totalMb":null,"activityManager":null}
+2026-12-12T18:40:59.234473 page 50 {"currentMb":2965,"peakMb":2970,"availableMb":106,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:11.574599 page 100 {"currentMb":2966,"peakMb":2971,"availableMb":105,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:20.133494 page 150 {"currentMb":2967,"peakMb":2972,"availableMb":104,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:27.713674 page 200 {"currentMb":2970,"peakMb":2972,"availableMb":101,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:35.505493 page 250 {"currentMb":2973,"peakMb":2973,"availableMb":98,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:42.180349 page 300 {"currentMb":2973,"peakMb":2976,"availableMb":98,"totalMb":null,"activityManager":null}
+2026-12-12T18:41:52.272261 page 350 {"currentMb":2971,"peakMb":2977,"availableMb":100,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:00.165500 page 400 {"currentMb":2973,"peakMb":2977,"availableMb":98,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:07.402850 page 450 {"currentMb":2972,"peakMb":2978,"availableMb":99,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:14.283119 page 500 {"currentMb":2974,"peakMb":2978,"availableMb":97,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:20.572577 page 550 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:26.861058 page 600 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:31.450747 page 650 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:33.991544 page 700 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:37.075024 page 750 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:40.519625 page 800 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:43.070130 page 850 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:47.320369 page 900 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:50.314473 page 950 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:53.995569 page 1000 {"currentMb":2975,"peakMb":2978,"availableMb":96,"totalMb":null,"activityManager":null}
+2026-12-12T18:42:53.998981 oomindex outcome survived
+2026-12-12T18:43:16.739330 worker start oomindex 150 1000
+2026-12-12T18:43:16.742146 ballast 0 MB available 3013 current 58
+2026-12-12T18:43:16.780308 ballast 32 MB available 2929 current 142
+2026-12-12T18:43:16.801447 ballast 64 MB available 2896 current 175
+2026-12-12T18:43:16.822144 ballast 96 MB available 2863 current 208
+2026-12-12T18:43:16.840134 ballast 128 MB available 2831 current 240
+2026-12-12T18:43:16.859306 ballast 160 MB available 2799 current 272
+2026-12-12T18:43:16.877274 ballast 192 MB available 2767 current 304
+2026-12-12T18:43:16.897423 ballast 224 MB available 2735 current 336
+2026-12-12T18:43:16.918555 ballast 256 MB available 2702 current 369
+2026-12-12T18:43:16.939248 ballast 288 MB available 2670 current 401
+2026-12-12T18:43:16.973482 ballast 320 MB available 2638 current 433
+2026-12-12T18:43:16.993390 ballast 352 MB available 2605 current 466
+2026-12-12T18:43:17.012216 ballast 384 MB available 2573 current 498
+2026-12-12T18:43:17.026172 ballast 416 MB available 2541 current 530
+2026-12-12T18:43:17.047352 ballast 448 MB available 2510 current 561
+2026-12-12T18:43:17.062056 ballast 480 MB available 2478 current 593
+2026-12-12T18:43:17.074327 ballast 512 MB available 2445 current 626
+2026-12-12T18:43:17.087081 ballast 544 MB available 2413 current 658
+2026-12-12T18:43:17.100188 ballast 576 MB available 2381 current 690
+2026-12-12T18:43:17.110881 ballast 608 MB available 2349 current 722
+2026-12-12T18:43:17.121852 ballast 640 MB available 2317 current 754
+2026-12-12T18:43:17.132649 ballast 672 MB available 2284 current 787
+2026-12-12T18:43:17.142858 ballast 704 MB available 2252 current 819
+2026-12-12T18:43:17.153887 ballast 736 MB available 2219 current 852
+2026-12-12T18:43:17.164112 ballast 768 MB available 2189 current 882
+2026-12-12T18:43:17.174488 ballast 800 MB available 2157 current 914
+2026-12-12T18:43:17.184471 ballast 832 MB available 2124 current 947
+2026-12-12T18:43:17.194716 ballast 864 MB available 2092 current 979
+2026-12-12T18:43:17.204680 ballast 896 MB available 2060 current 1011
+2026-12-12T18:43:17.214645 ballast 928 MB available 2027 current 1044
+2026-12-12T18:43:17.224715 ballast 960 MB available 1995 current 1076
+2026-12-12T18:43:17.235359 ballast 992 MB available 1963 current 1108
+2026-12-12T18:43:17.245779 ballast 1024 MB available 1930 current 1141
+2026-12-12T18:43:17.255897 ballast 1056 MB available 1898 current 1173
+2026-12-12T18:43:17.265896 ballast 1088 MB available 1866 current 1205
+2026-12-12T18:43:17.276195 ballast 1120 MB available 1833 current 1238
+2026-12-12T18:43:17.286177 ballast 1152 MB available 1801 current 1270
+2026-12-12T18:43:17.297477 ballast 1184 MB available 1769 current 1302
+2026-12-12T18:43:17.310072 ballast 1216 MB available 1740 current 1331
+2026-12-12T18:43:17.320319 ballast 1248 MB available 1707 current 1364
+2026-12-12T18:43:17.330385 ballast 1280 MB available 1675 current 1396
+2026-12-12T18:43:17.340537 ballast 1312 MB available 1643 current 1428
+2026-12-12T18:43:17.350791 ballast 1344 MB available 1610 current 1461
+2026-12-12T18:43:17.361019 ballast 1376 MB available 1578 current 1493
+2026-12-12T18:43:17.371109 ballast 1408 MB available 1546 current 1525
+2026-12-12T18:43:17.381508 ballast 1440 MB available 1513 current 1558
+2026-12-12T18:43:17.392216 ballast 1472 MB available 1481 current 1590
+2026-12-12T18:43:17.402668 ballast 1504 MB available 1448 current 1623
+2026-12-12T18:43:17.412833 ballast 1536 MB available 1416 current 1655
+2026-12-12T18:43:17.423391 ballast 1568 MB available 1387 current 1684
+2026-12-12T18:43:17.433625 ballast 1600 MB available 1354 current 1717
+2026-12-12T18:43:17.444080 ballast 1632 MB available 1322 current 1749
+2026-12-12T18:43:17.454712 ballast 1664 MB available 1289 current 1782
+2026-12-12T18:43:17.475185 ballast 1696 MB available 1257 current 1814
+2026-12-12T18:43:17.486600 ballast 1728 MB available 1224 current 1847
+2026-12-12T18:43:17.497975 ballast 1760 MB available 1192 current 1879
+2026-12-12T18:43:17.508650 ballast 1792 MB available 1160 current 1911
+2026-12-12T18:43:17.520247 ballast 1824 MB available 1130 current 1941
+2026-12-12T18:43:17.531051 ballast 1856 MB available 1098 current 1973
+2026-12-12T18:43:17.542034 ballast 1888 MB available 1065 current 2006
+2026-12-12T18:43:17.553094 ballast 1920 MB available 1033 current 2038
+2026-12-12T18:43:17.563952 ballast 1952 MB available 1000 current 2071
+2026-12-12T18:43:17.575073 ballast 1984 MB available 968 current 2103
+2026-12-12T18:43:17.586002 ballast 2016 MB available 935 current 2136
+2026-12-12T18:43:17.597247 ballast 2048 MB available 906 current 2165
+2026-12-12T18:43:17.608489 ballast 2080 MB available 873 current 2198
+2026-12-12T18:43:17.621121 ballast 2112 MB available 841 current 2230
+2026-12-12T18:43:17.633373 ballast 2144 MB available 808 current 2263
+2026-12-12T18:43:18.010804 ballast 2176 MB available 776 current 2295
+2026-12-12T18:43:18.037487 ballast 2208 MB available 743 current 2328
+2026-12-12T18:43:18.064033 ballast 2240 MB available 711 current 2360
+2026-12-12T18:43:18.122719 ballast 2272 MB available 681 current 2390
+2026-12-12T18:43:18.136652 ballast 2304 MB available 653 current 2418
+2026-12-12T18:43:18.147066 ballast 2336 MB available 621 current 2450
+2026-12-12T18:43:18.162063 ballast 2368 MB available 588 current 2483
+2026-12-12T18:43:18.177208 ballast 2400 MB available 556 current 2515
+2026-12-12T18:43:18.192284 ballast 2432 MB available 523 current 2548
+2026-12-12T18:43:18.207268 ballast 2464 MB available 491 current 2580
+2026-12-12T18:43:18.229620 ballast 2496 MB available 459 current 2612
+2026-12-12T18:43:18.242272 ballast 2528 MB available 426 current 2645
+2026-12-12T18:43:18.257225 ballast 2560 MB available 394 current 2677
+2026-12-12T18:43:18.273178 ballast 2592 MB available 361 current 2710
+2026-12-12T18:43:18.284553 ballast 2624 MB available 333 current 2738
+2026-12-12T18:43:18.296555 ballast 2656 MB available 300 current 2771
+2026-12-12T18:43:18.314039 ballast 2688 MB available 268 current 2803
+2026-12-12T18:43:18.330179 ballast 2720 MB available 235 current 2836
+2026-12-12T18:43:18.345862 ballast 2752 MB available 203 current 2868
+2026-12-12T18:43:18.360039 ballast 2784 MB available 171 current 2900
+2026-12-12T18:43:18.372278 ballast 2816 MB available 138 current 2933
+2026-12-12T18:43:18.938948 loaded {"currentMb":2969,"peakMb":2969,"availableMb":102,"totalMb":null,"activityManager":null}
+2026-12-12T18:43:26.803963 page 50 {"currentMb":3001,"peakMb":3002,"availableMb":70,"totalMb":null,"activityManager":null}
+2026-12-12T18:43:34.163782 page 100 {"currentMb":3002,"peakMb":3007,"availableMb":69,"totalMb":null,"activityManager":null}
+2026-12-12T18:43:41.544198 page 150 {"currentMb":3003,"peakMb":3008,"availableMb":68,"totalMb":null,"activityManager":null}
+2026-12-12T18:43:47.549638 page 200 {"currentMb":3006,"peakMb":3008,"availableMb":65,"totalMb":null,"activityManager":null}
+2026-12-12T18:43:54.098090 page 250 {"currentMb":3009,"peakMb":3009,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:01.142287 page 300 {"currentMb":3008,"peakMb":3012,"availableMb":63,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:08.046287 page 350 {"currentMb":3008,"peakMb":3013,"availableMb":63,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:14.114810 page 400 {"currentMb":3009,"peakMb":3013,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:20.594435 page 450 {"currentMb":3010,"peakMb":3013,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:27.408521 page 500 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:33.495683 page 550 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:39.769271 page 600 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:44.329420 page 650 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:46.856832 page 700 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:49.929594 page 750 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:53.339869 page 800 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:44:55.890900 page 850 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:45:00.136570 page 900 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:45:03.123826 page 950 {"currentMb":3010,"peakMb":3014,"availableMb":61,"totalMb":null,"activityManager":null}
+2026-12-12T18:45:06.952835 page 1000 {"currentMb":3009,"peakMb":3014,"availableMb":62,"totalMb":null,"activityManager":null}
+2026-12-12T18:45:06.956666 oomindex outcome survived
+2026-12-12T18:45:32.384394 worker start oomindex 100 1000 50
+2026-12-12T18:45:32.385698 ballast 0 MB available 3028 current 43
+2026-12-12T18:45:32.411101 ballast 32 MB available 2956 current 115
+2026-12-12T18:45:32.432262 ballast 64 MB available 2900 current 171
+2026-12-12T18:45:32.454387 ballast 96 MB available 2867 current 204
+2026-12-12T18:45:32.474717 ballast 128 MB available 2834 current 237
+2026-12-12T18:45:32.494854 ballast 160 MB available 2802 current 269
+2026-12-12T18:45:32.512029 ballast 192 MB available 2770 current 301
+2026-12-12T18:45:32.528483 ballast 224 MB available 2738 current 333
+2026-12-12T18:45:32.547138 ballast 256 MB available 2705 current 366
+2026-12-12T18:45:32.566913 ballast 288 MB available 2672 current 399
+2026-12-12T18:45:32.591338 ballast 320 MB available 2640 current 431
+2026-12-12T18:45:32.610719 ballast 352 MB available 2608 current 463
+2026-12-12T18:45:32.625952 ballast 384 MB available 2576 current 495
+2026-12-12T18:45:32.641585 ballast 416 MB available 2544 current 527
+2026-12-12T18:45:32.655652 ballast 448 MB available 2511 current 560
+2026-12-12T18:45:32.669182 ballast 480 MB available 2479 current 592
+2026-12-12T18:45:32.680854 ballast 512 MB available 2448 current 623
+2026-12-12T18:45:32.692324 ballast 544 MB available 2416 current 655
+2026-12-12T18:45:32.702793 ballast 576 MB available 2384 current 687
+2026-12-12T18:45:32.712726 ballast 608 MB available 2352 current 719
+2026-12-12T18:45:32.722635 ballast 640 MB available 2320 current 751
+2026-12-12T18:45:32.732275 ballast 672 MB available 2287 current 784
+2026-12-12T18:45:32.741980 ballast 704 MB available 2255 current 816
+2026-12-12T18:45:32.751625 ballast 736 MB available 2224 current 847
+2026-12-12T18:45:32.761105 ballast 768 MB available 2192 current 879
+2026-12-12T18:45:32.770602 ballast 800 MB available 2160 current 911
+2026-12-12T18:45:32.780269 ballast 832 MB available 2127 current 944
+2026-12-12T18:45:32.789880 ballast 864 MB available 2095 current 976
+2026-12-12T18:45:32.799589 ballast 896 MB available 2063 current 1008
+2026-12-12T18:45:32.809251 ballast 928 MB available 2031 current 1040
+2026-12-12T18:45:32.818865 ballast 960 MB available 1998 current 1073
+2026-12-12T18:45:32.828565 ballast 992 MB available 1966 current 1105
+2026-12-12T18:45:32.838194 ballast 1024 MB available 1934 current 1137
+2026-12-12T18:45:32.847923 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:45:32.857579 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:45:32.867408 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:45:32.879651 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:45:32.890066 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:45:32.900191 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:45:32.910275 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:45:32.920171 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:45:32.930222 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:45:32.940025 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:45:32.949832 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:45:32.959737 ballast 1408 MB available 1549 current 1522
+2026-12-12T18:45:32.969455 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:45:32.979188 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:45:32.989008 ballast 1504 MB available 1452 current 1619
+2026-12-12T18:45:32.998975 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:45:33.009170 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:45:33.019550 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:45:33.029697 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:45:33.039751 ballast 1664 MB available 1293 current 1778
+2026-12-12T18:45:33.049836 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:45:33.059932 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:45:33.069863 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:45:33.080302 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:45:33.090573 ballast 1824 MB available 1133 current 1938
+2026-12-12T18:45:33.101288 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:45:33.112505 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:45:33.123915 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:45:33.134722 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:45:33.145048 ballast 1984 MB available 971 current 2100
+2026-12-12T18:45:33.155767 ballast 2016 MB available 939 current 2132
+2026-12-12T18:45:33.166197 ballast 2048 MB available 906 current 2165
+2026-12-12T18:45:33.176871 ballast 2080 MB available 877 current 2194
+2026-12-12T18:45:33.188351 ballast 2112 MB available 844 current 2227
+2026-12-12T18:45:33.199203 ballast 2144 MB available 812 current 2259
+2026-12-12T18:45:33.210104 ballast 2176 MB available 779 current 2292
+2026-12-12T18:45:33.221127 ballast 2208 MB available 747 current 2324
+2026-12-12T18:45:33.235353 ballast 2240 MB available 715 current 2356
+2026-12-12T18:45:33.247566 ballast 2272 MB available 682 current 2389
+2026-12-12T18:45:33.428910 ballast 2304 MB available 650 current 2421
+2026-12-12T18:45:33.441076 ballast 2336 MB available 617 current 2454
+2026-12-12T18:45:33.455080 ballast 2368 MB available 588 current 2483
+2026-12-12T18:45:33.639443 ballast 2400 MB available 556 current 2515
+2026-12-12T18:45:33.732232 ballast 2432 MB available 523 current 2548
+2026-12-12T18:45:33.745129 ballast 2464 MB available 491 current 2580
+2026-12-12T18:45:33.760804 ballast 2496 MB available 459 current 2612
+2026-12-12T18:45:33.774616 ballast 2528 MB available 427 current 2644
+2026-12-12T18:45:33.786036 ballast 2560 MB available 394 current 2677
+2026-12-12T18:45:33.796499 ballast 2592 MB available 362 current 2709
+2026-12-12T18:45:33.806157 ballast 2624 MB available 329 current 2742
+2026-12-12T18:45:33.816607 ballast 2656 MB available 297 current 2774
+2026-12-12T18:45:33.833512 ballast 2688 MB available 268 current 2803
+2026-12-12T18:45:33.846058 ballast 2720 MB available 235 current 2836
+2026-12-12T18:45:33.857054 ballast 2752 MB available 203 current 2868
+2026-12-12T18:45:33.867745 ballast 2784 MB available 171 current 2900
+2026-12-12T18:45:33.877404 ballast 2816 MB available 138 current 2933
+2026-12-12T18:45:33.888327 ballast 2848 MB available 106 current 2965
+2026-12-12T18:45:33.898672 ballast 2880 MB available 74 current 2997
+2026-12-12T18:45:34.586783 loaded {"currentMb":3033,"peakMb":3033,"availableMb":38,"totalMb":null,"activityManager":null}
+2026-12-12T18:45:34.642374 pause at page 1 {"currentMb":3032,"peakMb":3036,"availableMb":39,"totalMb":null,"activityManager":null}
+2026-12-12T18:48:34.823056 stayed paused {"currentMb":3002,"peakMb":3036,"availableMb":69,"totalMb":null,"activityManager":null}
+2026-12-12T18:48:34.839740 oomindex outcome stayed paused
+2026-12-12T18:48:58.045125 worker start oomindex 100 1000 50
+2026-12-12T18:48:58.045586 ballast 0 MB available 3009 current 62
+2026-12-12T18:48:58.059555 ballast 32 MB available 2956 current 115
+2026-12-12T18:48:58.071739 ballast 64 MB available 2924 current 147
+2026-12-12T18:48:58.083050 ballast 96 MB available 2892 current 179
+2026-12-12T18:48:58.094030 ballast 128 MB available 2834 current 237
+2026-12-12T18:48:58.105709 ballast 160 MB available 2802 current 269
+2026-12-12T18:48:58.118521 ballast 192 MB available 2770 current 301
+2026-12-12T18:48:58.130731 ballast 224 MB available 2737 current 334
+2026-12-12T18:48:58.140960 ballast 256 MB available 2705 current 366
+2026-12-12T18:48:58.151715 ballast 288 MB available 2673 current 398
+2026-12-12T18:48:58.161439 ballast 320 MB available 2641 current 430
+2026-12-12T18:48:58.171146 ballast 352 MB available 2608 current 463
+2026-12-12T18:48:58.180938 ballast 384 MB available 2576 current 495
+2026-12-12T18:48:58.191540 ballast 416 MB available 2544 current 527
+2026-12-12T18:48:58.201568 ballast 448 MB available 2513 current 558
+2026-12-12T18:48:58.211197 ballast 480 MB available 2481 current 590
+2026-12-12T18:48:58.220780 ballast 512 MB available 2449 current 622
+2026-12-12T18:48:58.230132 ballast 544 MB available 2416 current 655
+2026-12-12T18:48:58.239718 ballast 576 MB available 2384 current 687
+2026-12-12T18:48:58.249576 ballast 608 MB available 2352 current 719
+2026-12-12T18:48:58.259286 ballast 640 MB available 2320 current 751
+2026-12-12T18:48:58.269074 ballast 672 MB available 2287 current 784
+2026-12-12T18:48:58.278550 ballast 704 MB available 2256 current 815
+2026-12-12T18:48:58.288179 ballast 736 MB available 2224 current 847
+2026-12-12T18:48:58.297762 ballast 768 MB available 2192 current 879
+2026-12-12T18:48:58.307473 ballast 800 MB available 2160 current 911
+2026-12-12T18:48:58.317292 ballast 832 MB available 2127 current 944
+2026-12-12T18:48:58.326798 ballast 864 MB available 2095 current 976
+2026-12-12T18:48:58.337690 ballast 896 MB available 2063 current 1008
+2026-12-12T18:48:58.349090 ballast 928 MB available 2030 current 1041
+2026-12-12T18:48:58.359106 ballast 960 MB available 1998 current 1073
+2026-12-12T18:48:58.368965 ballast 992 MB available 1966 current 1105
+2026-12-12T18:48:58.379065 ballast 1024 MB available 1933 current 1138
+2026-12-12T18:48:58.388303 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:48:58.397424 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:48:58.406715 ballast 1120 MB available 1837 current 1234
+2026-12-12T18:48:58.415892 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:48:58.425328 ballast 1184 MB available 1775 current 1296
+2026-12-12T18:48:58.436047 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:48:58.447122 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:48:58.456262 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:48:58.465473 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:48:58.474790 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:48:58.484400 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:48:58.494091 ballast 1408 MB available 1549 current 1522
+2026-12-12T18:48:58.503342 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:48:58.512438 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:48:58.521453 ballast 1504 MB available 1451 current 1620
+2026-12-12T18:48:58.530705 ballast 1536 MB available 1422 current 1649
+2026-12-12T18:48:58.540152 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:48:58.549318 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:48:58.558487 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:48:58.567652 ballast 1664 MB available 1292 current 1779
+2026-12-12T18:48:58.576916 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:48:58.586050 ballast 1728 MB available 1228 current 1843
+2026-12-12T18:48:58.595078 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:48:58.604169 ballast 1792 MB available 1163 current 1908
+2026-12-12T18:48:58.613378 ballast 1824 MB available 1134 current 1937
+2026-12-12T18:48:58.622446 ballast 1856 MB available 1101 current 1970
+2026-12-12T18:48:58.631551 ballast 1888 MB available 1069 current 2002
+2026-12-12T18:48:58.641140 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:48:58.650291 ballast 1952 MB available 1004 current 2067
+2026-12-12T18:48:58.659349 ballast 1984 MB available 971 current 2100
+2026-12-12T18:48:58.668428 ballast 2016 MB available 939 current 2132
+2026-12-12T18:48:58.677545 ballast 2048 MB available 906 current 2165
+2026-12-12T18:48:58.686817 ballast 2080 MB available 877 current 2194
+2026-12-12T18:48:58.695928 ballast 2112 MB available 845 current 2226
+2026-12-12T18:48:58.705116 ballast 2144 MB available 812 current 2259
+2026-12-12T18:48:58.715295 ballast 2176 MB available 779 current 2292
+2026-12-12T18:48:58.725448 ballast 2208 MB available 747 current 2324
+2026-12-12T18:48:58.745991 ballast 2240 MB available 715 current 2356
+2026-12-12T18:48:58.756541 ballast 2272 MB available 682 current 2389
+2026-12-12T18:48:58.768424 ballast 2304 MB available 650 current 2421
+2026-12-12T18:48:58.777821 ballast 2336 MB available 617 current 2454
+2026-12-12T18:48:58.787928 ballast 2368 MB available 588 current 2483
+2026-12-12T18:48:58.799828 ballast 2400 MB available 556 current 2515
+2026-12-12T18:48:59.163018 ballast 2432 MB available 523 current 2548
+2026-12-12T18:48:59.195426 ballast 2464 MB available 491 current 2580
+2026-12-12T18:48:59.219456 ballast 2496 MB available 459 current 2612
+2026-12-12T18:48:59.232701 ballast 2528 MB available 426 current 2645
+2026-12-12T18:48:59.243311 ballast 2560 MB available 394 current 2677
+2026-12-12T18:48:59.254331 ballast 2592 MB available 362 current 2709
+2026-12-12T18:48:59.264504 ballast 2624 MB available 329 current 2742
+2026-12-12T18:48:59.274869 ballast 2656 MB available 297 current 2774
+2026-12-12T18:48:59.288939 ballast 2688 MB available 264 current 2807
+2026-12-12T18:48:59.299289 ballast 2720 MB available 236 current 2835
+2026-12-12T18:48:59.309739 ballast 2752 MB available 203 current 2868
+2026-12-12T18:48:59.320041 ballast 2784 MB available 171 current 2900
+2026-12-12T18:48:59.330185 ballast 2816 MB available 139 current 2932
+2026-12-12T18:48:59.340591 ballast 2848 MB available 106 current 2965
+2026-12-12T18:48:59.352476 ballast 2880 MB available 74 current 2997
+2026-12-12T18:48:59.879290 loaded {"currentMb":3032,"peakMb":3039,"availableMb":39,"totalMb":null,"activityManager":null}
+2026-12-12T18:48:59.931536 pause at page 1 {"currentMb":3036,"peakMb":3039,"availableMb":35,"totalMb":null,"activityManager":null}
+2026-12-12T18:52:00.253033 stayed paused {"currentMb":3002,"peakMb":3039,"availableMb":69,"totalMb":null,"activityManager":null}
+2026-12-12T18:52:00.264972 oomindex outcome stayed paused
+2026-12-12T18:52:23.097517 worker start oomindex 125 1000 50
+2026-12-12T18:52:23.098644 ballast 0 MB available 3052 current 19
+2026-12-12T18:52:23.122328 ballast 32 MB available 2977 current 94
+2026-12-12T18:52:23.158692 ballast 64 MB available 2900 current 171
+2026-12-12T18:52:23.188014 ballast 96 MB available 2867 current 204
+2026-12-12T18:52:23.211514 ballast 128 MB available 2834 current 237
+2026-12-12T18:52:23.233241 ballast 160 MB available 2802 current 269
+2026-12-12T18:52:23.257959 ballast 192 MB available 2770 current 301
+2026-12-12T18:52:23.275392 ballast 224 MB available 2738 current 333
+2026-12-12T18:52:23.299473 ballast 256 MB available 2705 current 366
+2026-12-12T18:52:23.321608 ballast 288 MB available 2673 current 398
+2026-12-12T18:52:23.356003 ballast 320 MB available 2640 current 431
+2026-12-12T18:52:23.371866 ballast 352 MB available 2608 current 463
+2026-12-12T18:52:23.387847 ballast 384 MB available 2576 current 495
+2026-12-12T18:52:23.406247 ballast 416 MB available 2543 current 528
+2026-12-12T18:52:23.416572 ballast 448 MB available 2511 current 560
+2026-12-12T18:52:23.427453 ballast 480 MB available 2479 current 592
+2026-12-12T18:52:23.437947 ballast 512 MB available 2448 current 623
+2026-12-12T18:52:23.448569 ballast 544 MB available 2416 current 655
+2026-12-12T18:52:23.458505 ballast 576 MB available 2384 current 687
+2026-12-12T18:52:23.469578 ballast 608 MB available 2352 current 719
+2026-12-12T18:52:23.480363 ballast 640 MB available 2319 current 752
+2026-12-12T18:52:23.490858 ballast 672 MB available 2287 current 784
+2026-12-12T18:52:23.501453 ballast 704 MB available 2254 current 817
+2026-12-12T18:52:23.512525 ballast 736 MB available 2224 current 847
+2026-12-12T18:52:23.524359 ballast 768 MB available 2192 current 879
+2026-12-12T18:52:23.536950 ballast 800 MB available 2159 current 912
+2026-12-12T18:52:23.549676 ballast 832 MB available 2127 current 944
+2026-12-12T18:52:23.562214 ballast 864 MB available 2095 current 976
+2026-12-12T18:52:23.575586 ballast 896 MB available 2063 current 1008
+2026-12-12T18:52:23.585964 ballast 928 MB available 2030 current 1041
+2026-12-12T18:52:23.597479 ballast 960 MB available 1998 current 1073
+2026-12-12T18:52:23.608007 ballast 992 MB available 1966 current 1105
+2026-12-12T18:52:23.637045 ballast 1024 MB available 1933 current 1138
+2026-12-12T18:52:23.688759 ballast 1056 MB available 1901 current 1170
+2026-12-12T18:52:23.756590 ballast 1088 MB available 1869 current 1202
+2026-12-12T18:52:23.775790 ballast 1120 MB available 1836 current 1235
+2026-12-12T18:52:23.785897 ballast 1152 MB available 1804 current 1267
+2026-12-12T18:52:23.795912 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:52:23.807434 ballast 1216 MB available 1743 current 1328
+2026-12-12T18:52:23.821669 ballast 1248 MB available 1710 current 1361
+2026-12-12T18:52:23.831992 ballast 1280 MB available 1678 current 1393
+2026-12-12T18:52:23.844221 ballast 1312 MB available 1646 current 1425
+2026-12-12T18:52:23.855982 ballast 1344 MB available 1613 current 1458
+2026-12-12T18:52:23.868333 ballast 1376 MB available 1581 current 1490
+2026-12-12T18:52:23.879779 ballast 1408 MB available 1548 current 1523
+2026-12-12T18:52:23.889756 ballast 1440 MB available 1516 current 1555
+2026-12-12T18:52:23.899655 ballast 1472 MB available 1484 current 1587
+2026-12-12T18:52:23.909666 ballast 1504 MB available 1451 current 1620
+2026-12-12T18:52:23.920481 ballast 1536 MB available 1419 current 1652
+2026-12-12T18:52:23.931671 ballast 1568 MB available 1390 current 1681
+2026-12-12T18:52:23.945059 ballast 1600 MB available 1357 current 1714
+2026-12-12T18:52:23.998511 ballast 1632 MB available 1325 current 1746
+2026-12-12T18:52:24.011715 ballast 1664 MB available 1292 current 1779
+2026-12-12T18:52:24.023836 ballast 1696 MB available 1260 current 1811
+2026-12-12T18:52:24.035034 ballast 1728 MB available 1227 current 1844
+2026-12-12T18:52:24.049516 ballast 1760 MB available 1195 current 1876
+2026-12-12T18:52:24.061356 ballast 1792 MB available 1162 current 1909
+2026-12-12T18:52:24.072566 ballast 1824 MB available 1133 current 1938
+2026-12-12T18:52:24.084293 ballast 1856 MB available 1100 current 1971
+2026-12-12T18:52:24.095149 ballast 1888 MB available 1068 current 2003
+2026-12-12T18:52:24.105482 ballast 1920 MB available 1036 current 2035
+2026-12-12T18:52:24.116030 ballast 1952 MB available 1003 current 2068
+2026-12-12T18:52:24.127813 ballast 1984 MB available 971 current 2100
+2026-12-12T18:52:24.139904 ballast 2016 MB available 938 current 2133
+2026-12-12T18:52:24.157124 ballast 2048 MB available 909 current 2162
+2026-12-12T18:52:24.170386 ballast 2080 MB available 876 current 2195
+2026-12-12T18:52:24.195945 ballast 2112 MB available 843 current 2228
+2026-12-12T18:52:24.211302 ballast 2144 MB available 811 current 2260
+2026-12-12T18:52:24.225564 ballast 2176 MB available 778 current 2293
+2026-12-12T18:52:24.243207 ballast 2208 MB available 746 current 2325
+2026-12-12T18:52:24.264385 ballast 2240 MB available 714 current 2357
+2026-12-12T18:52:24.283204 ballast 2272 MB available 684 current 2387
+2026-12-12T18:52:24.294222 ballast 2304 MB available 652 current 2419
+2026-12-12T18:52:24.306096 ballast 2336 MB available 620 current 2451
+2026-12-12T18:52:24.347549 ballast 2368 MB available 587 current 2484
+2026-12-12T18:52:24.375925 ballast 2400 MB available 555 current 2516
+2026-12-12T18:52:24.386934 ballast 2432 MB available 523 current 2548
+2026-12-12T18:52:24.410086 ballast 2464 MB available 495 current 2576
+2026-12-12T18:52:24.425009 ballast 2496 MB available 463 current 2608
+2026-12-12T18:52:24.440373 ballast 2528 MB available 431 current 2640
+2026-12-12T18:52:24.464916 ballast 2560 MB available 398 current 2673
+2026-12-12T18:52:24.485723 ballast 2592 MB available 366 current 2705
+2026-12-12T18:52:24.497633 ballast 2624 MB available 333 current 2738
+2026-12-12T18:52:24.509773 ballast 2656 MB available 304 current 2767
+2026-12-12T18:52:24.522006 ballast 2688 MB available 272 current 2799
+2026-12-12T18:52:24.532759 ballast 2720 MB available 240 current 2831
+2026-12-12T18:52:24.560185 ballast 2752 MB available 207 current 2864
+2026-12-12T18:52:24.609187 ballast 2784 MB available 175 current 2896
+2026-12-12T18:52:24.635132 ballast 2816 MB available 142 current 2929
+2026-12-12T18:52:24.651401 ballast 2848 MB available 110 current 2961
+2026-12-12T18:52:25.282092 loaded {"currentMb":2998,"peakMb":2998,"availableMb":73,"totalMb":null,"activityManager":null}
+2026-12-12T18:52:25.560943 pause at page 2 {"currentMb":3026,"peakMb":3026,"availableMb":45,"totalMb":null,"activityManager":null}
+2026-12-12T18:55:25.910951 stayed paused {"currentMb":2971,"peakMb":3026,"availableMb":100,"totalMb":null,"activityManager":null}
+2026-12-12T18:55:25.921823 oomindex outcome stayed paused
+2026-12-12T18:55:50.644095 worker start oomindex 100 1000 50
+2026-12-12T18:55:50.644936 ballast 0 MB available 3022 current 49
+2026-12-12T18:55:50.674701 ballast 32 MB available 2930 current 141
+2026-12-12T18:55:50.707068 ballast 64 MB available 2896 current 175
+2026-12-12T18:55:50.735946 ballast 96 MB available 2864 current 207
+2026-12-12T18:55:50.757052 ballast 128 MB available 2831 current 240
+2026-12-12T18:55:50.788780 ballast 160 MB available 2799 current 272
+2026-12-12T18:55:50.816861 ballast 192 MB available 2767 current 304
+2026-12-12T18:55:50.829362 ballast 224 MB available 2735 current 336
+2026-12-12T18:55:50.851480 ballast 256 MB available 2702 current 369
+2026-12-12T18:55:50.907412 ballast 288 MB available 2669 current 402
+2026-12-12T18:55:50.926990 ballast 320 MB available 2637 current 434
+2026-12-12T18:55:50.941940 ballast 352 MB available 2605 current 466
+2026-12-12T18:55:50.955734 ballast 384 MB available 2573 current 498
+2026-12-12T18:55:50.972430 ballast 416 MB available 2541 current 530
+2026-12-12T18:55:50.984270 ballast 448 MB available 2508 current 563
+2026-12-12T18:55:50.994924 ballast 480 MB available 2478 current 593
+2026-12-12T18:55:51.005552 ballast 512 MB available 2446 current 625
+2026-12-12T18:55:51.017183 ballast 544 MB available 2413 current 658
+2026-12-12T18:55:51.028408 ballast 576 MB available 2381 current 690
+2026-12-12T18:55:51.040361 ballast 608 MB available 2349 current 722
+2026-12-12T18:55:51.052755 ballast 640 MB available 2317 current 754
+2026-12-12T18:55:51.066633 ballast 672 MB available 2284 current 787
+2026-12-12T18:55:51.086146 ballast 704 MB available 2253 current 818
+2026-12-12T18:55:51.111272 ballast 736 MB available 2222 current 849
+2026-12-12T18:55:51.134199 ballast 768 MB available 2189 current 882
+2026-12-12T18:55:51.223734 ballast 800 MB available 2157 current 914
+2026-12-12T18:55:51.238747 ballast 832 MB available 2125 current 946
+2026-12-12T18:55:51.249562 ballast 864 MB available 2092 current 979
+2026-12-12T18:55:51.272421 ballast 896 MB available 2060 current 1011
+2026-12-12T18:55:51.293168 ballast 928 MB available 2028 current 1043
+2026-12-12T18:55:51.303660 ballast 960 MB available 1996 current 1075
+2026-12-12T18:55:51.314628 ballast 992 MB available 1963 current 1108
+2026-12-12T18:55:51.328512 ballast 1024 MB available 1931 current 1140
+2026-12-12T18:55:51.340270 ballast 1056 MB available 1899 current 1172
+2026-12-12T18:55:51.351397 ballast 1088 MB available 1866 current 1205
+2026-12-12T18:55:51.362509 ballast 1120 MB available 1834 current 1237
+2026-12-12T18:55:51.373669 ballast 1152 MB available 1803 current 1268
+2026-12-12T18:55:51.388180 ballast 1184 MB available 1772 current 1299
+2026-12-12T18:55:51.403003 ballast 1216 MB available 1740 current 1331
+2026-12-12T18:55:51.416787 ballast 1248 MB available 1708 current 1363
+2026-12-12T18:55:51.431261 ballast 1280 MB available 1675 current 1396
+2026-12-12T18:55:51.452619 ballast 1312 MB available 1643 current 1428
+2026-12-12T18:55:51.479742 ballast 1344 MB available 1611 current 1460
+2026-12-12T18:55:51.507298 ballast 1376 MB available 1578 current 1493
+2026-12-12T18:55:51.533119 ballast 1408 MB available 1546 current 1525
+2026-12-12T18:55:51.544489 ballast 1440 MB available 1514 current 1557
+2026-12-12T18:55:51.557561 ballast 1472 MB available 1482 current 1589
+2026-12-12T18:55:51.570868 ballast 1504 MB available 1449 current 1622
+2026-12-12T18:55:51.582687 ballast 1536 MB available 1417 current 1654
+2026-12-12T18:55:51.594234 ballast 1568 MB available 1387 current 1684
+2026-12-12T18:55:51.606523 ballast 1600 MB available 1355 current 1716
+2026-12-12T18:55:51.617326 ballast 1632 MB available 1322 current 1749
+2026-12-12T18:55:51.629073 ballast 1664 MB available 1290 current 1781
+2026-12-12T18:55:51.641748 ballast 1696 MB available 1257 current 1814
+2026-12-12T18:55:51.653469 ballast 1728 MB available 1225 current 1846
+2026-12-12T18:55:51.667796 ballast 1760 MB available 1193 current 1878
+2026-12-12T18:55:51.679233 ballast 1792 MB available 1160 current 1911
+2026-12-12T18:55:51.691883 ballast 1824 MB available 1128 current 1943
+2026-12-12T18:55:51.706132 ballast 1856 MB available 1099 current 1972
+2026-12-12T18:55:51.717366 ballast 1888 MB available 1066 current 2005
+2026-12-12T18:55:51.728661 ballast 1920 MB available 1034 current 2037
+2026-12-12T18:55:51.741726 ballast 1952 MB available 1001 current 2070
+2026-12-12T18:55:51.759465 ballast 1984 MB available 968 current 2103
+2026-12-12T18:55:51.771742 ballast 2016 MB available 936 current 2135
+2026-12-12T18:55:51.784127 ballast 2048 MB available 907 current 2164
+2026-12-12T18:55:51.796218 ballast 2080 MB available 874 current 2197
+2026-12-12T18:55:51.868704 ballast 2112 MB available 841 current 2230
+2026-12-12T18:55:51.884671 ballast 2144 MB available 809 current 2262
+2026-12-12T18:55:51.904907 ballast 2176 MB available 776 current 2295
+2026-12-12T18:55:51.916510 ballast 2208 MB available 744 current 2327
+2026-12-12T18:55:51.927757 ballast 2240 MB available 711 current 2360
+2026-12-12T18:55:51.948236 ballast 2272 MB available 682 current 2389
+2026-12-12T18:55:51.977812 ballast 2304 MB available 650 current 2421
+2026-12-12T18:55:51.994577 ballast 2336 MB available 617 current 2454
+2026-12-12T18:55:52.009081 ballast 2368 MB available 585 current 2486
+2026-12-12T18:55:52.023278 ballast 2400 MB available 553 current 2518
+2026-12-12T18:55:52.044581 ballast 2432 MB available 520 current 2551
+2026-12-12T18:55:52.073192 ballast 2464 MB available 488 current 2583
+2026-12-12T18:55:52.092870 ballast 2496 MB available 455 current 2616
+2026-12-12T18:55:52.110084 ballast 2528 MB available 423 current 2648
+2026-12-12T18:55:52.150218 ballast 2560 MB available 394 current 2677
+2026-12-12T18:55:52.188659 ballast 2592 MB available 362 current 2709
+2026-12-12T18:55:52.201861 ballast 2624 MB available 329 current 2742
+2026-12-12T18:55:52.223818 ballast 2656 MB available 297 current 2774
+2026-12-12T18:55:52.242727 ballast 2688 MB available 264 current 2807
+2026-12-12T18:55:52.261516 ballast 2720 MB available 232 current 2839
+2026-12-12T18:55:52.274187 ballast 2752 MB available 200 current 2871
+2026-12-12T18:55:52.290831 ballast 2784 MB available 167 current 2904
+2026-12-12T18:55:52.329503 ballast 2816 MB available 135 current 2936
+2026-12-12T18:55:52.354156 ballast 2848 MB available 106 current 2965
+2026-12-12T18:55:52.374184 ballast 2880 MB available 73 current 2998
+2026-12-12T18:55:53.184856 loaded {"currentMb":3031,"peakMb":3031,"availableMb":40,"totalMb":null,"activityManager":null}
+2026-12-12T18:55:53.287569 pause at page 1 {"currentMb":3034,"peakMb":3034,"availableMb":37,"totalMb":null,"activityManager":null}
+2026-12-12T18:58:53.718559 stayed paused {"currentMb":3004,"peakMb":3034,"availableMb":67,"totalMb":null,"activityManager":null}
+2026-12-12T18:58:53.741732 oomindex outcome stayed paused

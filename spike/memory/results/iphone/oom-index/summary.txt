@@ -1,0 +1,18 @@
+2026-12-12T18:19:54 target  400 pause None survived       load 358 pages 1000 lowest 317 last 317 pauses 0 lowMemory False
+2026-12-12T18:22:11 target  300 pause None survived       load 264 pages 1000 lowest 221 last 221 pauses 0 lowMemory False
+2026-12-12T18:24:10 target  200 pause None survived       load 168 pages 1000 lowest 124 last 124 pauses 0 lowMemory False
+2026-12-12T18:26:50 target  150 pause None survived       load 101 pages 1000 lowest 60 last 62 pauses 0 lowMemory False
+2026-12-12T18:29:34 target  100 pause None killed         load 40 pages   50 lowest 9 last 9 pauses 0 lowMemory False
+2026-12-12T18:30:02 target  100 pause None killed         load 39 pages  250 lowest 1 last 1 pauses 0 lowMemory False
+2026-12-12T18:31:18 target   75 pause None killed         load 38 pages  100 lowest 8 last 8 pauses 0 lowMemory False
+2026-12-12T18:31:58 target   50 pause None killed         load 9 pages    0 lowest None last 9 pauses 0 lowMemory False
+2026-12-12T18:32:28 target   25 pause None killed         load None pages    0 lowest None last None pauses 0 lowMemory False
+2026-12-12T18:33:45 target   75 pause None killed         load 10 pages    0 lowest None last 10 pauses 0 lowMemory False
+2026-12-12T18:34:52 target  125 pause None survived       load 73 pages 1000 lowest 28 last 31 pauses 0 lowMemory False
+2026-12-12T18:37:44 target  150 pause None survived       load 105 pages 1000 lowest 60 last 62 pauses 0 lowMemory False
+2026-12-12T18:40:49 target  175 pause None survived       load 134 pages 1000 lowest 96 last 96 pauses 0 lowMemory False
+2026-12-12T18:43:16 target  150 pause None survived       load 102 pages 1000 lowest 61 last 62 pauses 0 lowMemory False
+2026-12-12T18:45:32 target  100 pause 50   stayed paused  load 38 pages   50 lowest 69 last 69 pauses 1 lowMemory False
+2026-12-12T18:48:58 target  100 pause 50   stayed paused  load 39 pages   50 lowest 69 last 69 pauses 1 lowMemory False
+2026-12-12T18:52:23 target  125 pause 50   stayed paused  load 73 pages   50 lowest 100 last 100 pauses 1 lowMemory False
+2026-12-12T18:55:50 target  100 pause 50   stayed paused  load 40 pages   50 lowest 67 last 67 pauses 1 lowMemory False
