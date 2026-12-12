@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.2] - 2026-12-12
+
+### Added
+
+- `SemanticCapability.minIndexingMemoryMb`: iOS 50 MB, from a
+  full-indexing out-of-memory sweep on an iPhone 14 Pro with the split
+  model. Pausing there and closing the worker kept 4 of 4 runs alive at
+  levels that killed 3 of 3 without it.
+
+### Unchanged
+
+- The iOS load floor stays at 400 MB; the lowest run that survived full
+  indexing loaded with 110 MB available.
+
 ## [0.2.1] - 2026-12-12
 
 ### Added

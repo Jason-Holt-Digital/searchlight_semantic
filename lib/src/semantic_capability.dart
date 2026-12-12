@@ -135,9 +135,16 @@ abstract final class SemanticCapability {
   /// [minAvailableMemoryMb]. Android: in full-indexing sweeps on the Nothing
   /// A142 with the split model, the last reading before each kill during
   /// indexing was 284 to 388 MB, and pausing here and closing the worker left 2 of 3 runs
-  /// alive at a level that killed 3 of 4 without it. Other platforms have
-  /// not been measured and do not pause for memory.
-  static const minIndexingMemoryMb = {DevicePlatform.android: 400};
+  /// alive at a level that killed 3 of 4 without it. iOS: in the same sweep
+  /// on an iPhone 14 Pro, runs were killed only once
+  /// `os_proc_available_memory` reached 1 to 10 MB; pausing at 50 MB and
+  /// closing the worker left 4 of 4 runs alive at levels that killed 3 of 3
+  /// without it. Desktop platforms have not been measured and do not pause
+  /// for memory.
+  static const minIndexingMemoryMb = {
+    DevicePlatform.iOS: 50,
+    DevicePlatform.android: 400,
+  };
 
   /// The oldest supported OS: a major version, or the Android API level.
   static const minOsVersion = {
